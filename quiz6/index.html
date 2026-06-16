@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jewish Ethics & Laws: Garden of Virtues</title>
+    <!-- Tailwind CSS for modern rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Fredoka One for playful titles, Quicksand for clean reading -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0fdf4;
+        }
+        .playful-title {
+            font-family: 'Fredoka One', cursive;
+        }
+        .neo-brutalist-btn {
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px 0px #000;
+            transition: all 0.15s ease-in-out;
+        }
+        .neo-brutalist-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #000;
+        }
+        .neo-brutalist-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #000;
+        }
+        .cartoon-card {
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0px 0px #000;
+        }
+        .progress-bar-fill {
+            transition: width 0.4s ease-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        /* Custom drag & drop visual states */
+        .drag-over {
+            background-color: #bbf7d0 !important;
+            border-style: dashed !important;
+            transform: scale(1.03);
+        }
+        /* Shake animation for incorrect choices */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-element {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden select-none" onclick="triggerMusicOnFirstInteraction()">
+
+    <!-- CANVAS FOR CELEBRATION FIREWORKS -->
+    <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full hidden"></canvas>
+
+    <!-- HEADER / GAME HUD -->
+    <header class="bg-amber-100 border-b-4 border-black p-4 sticky top-0 z-40 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Back Button -->
+            <button id="global-back-btn" onclick="backToMainMenu()" class="neo-brutalist-btn bg-rose-400 text-black font-bold px-4 py-2 rounded-xl flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Menu <br><span class="text-xs font-normal font-sans">Kembali ke Menu Utama</span></span>
+            </button>
+
+            <!-- Brand / Title -->
+            <div class="text-center md:text-left flex items-center gap-3">
+                <span class="text-4xl floating">🌳</span>
+                <div>
+                    <h1 class="playful-title text-xl md:text-2xl text-emerald-800">Garden of Virtues</h1>
+                    <p class="text-xs text-emerald-600 font-bold">Jewish Ethics & Laws Interactive Quiz</p>
+                </div>
+            </div>
+
+            <!-- Score & Sound HUD -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white border-2 border-black px-4 py-1.5 rounded-xl flex items-center gap-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <span class="text-yellow-500 text-lg">⭐</span>
+                    <span id="hud-score" class="font-bold text-lg">Score: 0</span>
+                </div>
+                <button onclick="toggleAudio()" id="audio-toggle" class="neo-brutalist-btn bg-amber-300 p-2.5 rounded-xl text-lg flex items-center justify-center w-11 h-11" title="Toggle Sound">
+                    <i id="audio-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE ARENA -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
+
+        <!-- ================= MAIN MENU SCREEN ================= -->
+        <div id="screen-main-menu" class="space-y-8 py-6">
+            <div class="text-center space-y-3">
+                <h2 class="playful-title text-4xl md:text-6xl text-emerald-700 tracking-wide drop-shadow-sm">
+                    GARDEN OF VIRTUES
+                </h2>
+                <h3 class="text-xl md:text-2xl font-bold text-amber-800 italic">
+                    TAMAN ETIKA & UNDANG-UNDANG YAHUDI
+                </h3>
+                <p class="text-md text-gray-700 max-w-xl mx-auto font-medium">
+                    An interactive educational adventure based on the curriculum books by Dr. MRAR. Suitable for all learners!
+                    <br><span class="text-sm italic text-emerald-600">Satu pengembaraan pembelajaran interaktif berdasarkan buku-buku Dr. MRAR. Sesuai untuk semua peringkat pengajian!</span>
+                </p>
+            </div>
+
+            <!-- Choose a Book / Module Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- Book 1 Card -->
+                <div onclick="startBookQuiz(1)" class="cartoon-card bg-sky-100 hover:bg-sky-200 cursor-pointer p-6 rounded-3xl transition-all duration-200 transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <span class="text-5xl">🌱</span>
+                        <span class="bg-sky-400 text-black border-2 border-black font-bold text-xs px-3 py-1 rounded-full shadow-[2px_2px_0px_0px_#000]">Human Nature & Purpose of Life</span>
+                    </div>
+                    <div>
+                        <h4 class="playful-title text-lg text-sky-900 mb-1">Human Nature and Purpose of Life</h4>
+                        <h5 class="text-sm font-semibold text-sky-700 italic">Sifat Manusia & Tujuan Hidup</h5>
+                        <p class="text-xs text-gray-600 mt-2">Explore the image of God, free will, the Garden of Eden, and the Covenant.</p>
+                    </div>
+                </div>
+
+                <!-- Book 2 Card -->
+                <div onclick="startBookQuiz(2)" class="cartoon-card bg-emerald-100 hover:bg-emerald-200 cursor-pointer p-6 rounded-3xl transition-all duration-200 transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <span class="text-5xl">🤝</span>
+                        <span class="bg-emerald-400 text-black border-2 border-black font-bold text-xs px-3 py-1 rounded-full shadow-[2px_2px_0px_0px_#000]">The Social Virtues</span>
+                    </div>
+                    <div>
+                        <h4 class="playful-title text-lg text-emerald-900 mb-1">The Social Virtues</h4>
+                        <h5 class="text-sm font-semibold text-emerald-700 italic">Nilai Kebajikan Sosial</h5>
+                        <p class="text-xs text-gray-600 mt-2">Discover Sedaqah (righteousness & charity), Zekhut (merit), and Goodwill.</p>
+                    </div>
+                </div>
+
+                <!-- Book 3 Card -->
+                <div onclick="startBookQuiz(3)" class="cartoon-card bg-amber-100 hover:bg-amber-200 cursor-pointer p-6 rounded-3xl transition-all duration-200 transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <span class="text-5xl">🧗</span>
+                        <span class="bg-amber-400 text-black border-2 border-black font-bold text-xs px-3 py-1 rounded-full shadow-[2px_2px_0px_0px_#000]">Personal Virtue</span>
+                    </div>
+                    <div>
+                        <h4 class="playful-title text-lg text-amber-900 mb-1">Personal Virtue</h4>
+                        <h5 class="text-sm font-semibold text-amber-700 italic">Nilai Peribadi</h5>
+                        <p class="text-xs text-gray-600 mt-2">Climb the legendary ladder of virtues: promptness, cleanliness, to holiness.</p>
+                    </div>
+                </div>
+
+                <!-- Book 4 Card -->
+                <div onclick="startBookQuiz(4)" class="cartoon-card bg-rose-100 hover:bg-rose-200 cursor-pointer p-6 rounded-3xl transition-all duration-200 transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <span class="text-5xl">⚖️</span>
+                        <span class="bg-rose-400 text-black border-2 border-black font-bold text-xs px-3 py-1 rounded-full shadow-[2px_2px_0px_0px_#000]">Good and Bad</span>
+                    </div>
+                    <div>
+                        <h4 class="playful-title text-lg text-rose-900 mb-1">Good and Bad</h4>
+                        <h5 class="text-sm font-semibold text-rose-700 italic">Kebaikan & Keburukan</h5>
+                        <p class="text-xs text-gray-600 mt-2">Learn about the 613 Mitzvot, core negative/positive deeds, and gossip.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Banner -->
+            <div class="max-w-4xl mx-auto bg-amber-50 rounded-3xl border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-3xl">🏆</span>
+                    <div>
+                        <h4 class="playful-title text-xl text-amber-950">Hall of Fame / Papan Pendahulu</h4>
+                        <p class="text-xs text-amber-800">Top high scores achieved by local scholars! Rekod markah terbaik!</p>
+                    </div>
+                </div>
+                <div id="leaderboard-table" class="space-y-2 text-sm text-amber-950">
+                    <!-- Dynamic List -->
+                    <p class="text-center italic text-gray-500 py-2">No attempts yet. Play a game to record your score!</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= QUIZ PLAY GAMEPLAY SCREEN ================= -->
+        <div id="screen-gameplay" class="hidden space-y-6">
+            <!-- Progress Tracker -->
+            <div class="bg-white border-2 border-black rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <div class="flex items-center gap-3">
+                    <span id="game-book-icon" class="text-3xl">📖</span>
+                    <div>
+                        <span id="game-book-badge" class="bg-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full border border-emerald-500">Book Name</span>
+                        <h3 id="game-book-title" class="font-bold text-md text-slate-800">Human Nature & Life Purpose</h3>
+                    </div>
+                </div>
+                <div class="flex-grow max-w-md space-y-1">
+                    <div class="flex justify-between text-xs font-bold text-gray-700">
+                        <span id="hud-question-number">Question 1/10</span>
+                        <span id="hud-percent">10% Complete</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-4 rounded-full border border-black overflow-hidden">
+                        <div id="hud-progress-bar" class="progress-bar-fill bg-emerald-500 h-full w-[10%]" style="width: 10%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Central Cartoon Card with Question Content -->
+            <div id="question-card" class="cartoon-card bg-white rounded-3xl p-6 md:p-8 space-y-6 transition-all duration-300">
+                <!-- Illustration Frame (SVG Driven) -->
+                <div class="w-full h-44 bg-gradient-to-r from-amber-50 to-orange-100 rounded-2xl border-2 border-black flex items-center justify-center overflow-hidden relative">
+                    <div id="svg-graphic-container" class="absolute inset-0 flex items-center justify-center p-4">
+                        <!-- Dynamic SVGs live here -->
+                    </div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="space-y-2 text-center md:text-left">
+                    <h2 id="question-text-en" class="text-xl md:text-2xl font-bold text-slate-900 leading-snug">
+                        Question loading...
+                    </h2>
+                    <p id="question-text-ms" class="text-sm md:text-md italic text-slate-600 font-medium">
+                        Soalan sedang dimuatkan...
+                    </p>
+                </div>
+
+                <!-- Answer Interactive Area (Populated Dynamically based on Type) -->
+                <div id="interactive-answer-area" class="py-2">
+                    <!-- Area contents change dynamically -->
+                </div>
+            </div>
+
+            <!-- Controls (e.g., Back, Skip or Submit if needed, but correct answers immediately trigger success popup) -->
+            <div class="flex justify-between items-center">
+                <button onclick="backToMainMenu()" class="neo-brutalist-btn bg-slate-200 text-black font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Menu / <span class="text-xs font-normal">Kembali</span></span>
+                </button>
+                <div id="hint-button-container">
+                    <button onclick="showHintTrigger()" class="neo-brutalist-btn bg-yellow-300 hover:bg-yellow-400 text-black font-bold px-5 py-3 rounded-2xl flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb animate-bounce"></i>
+                        <span>Need Hint? / <span class="text-xs font-normal">Petunjuk?</span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= EXPLANATION / FEEDBACK SCREEN ================= -->
+        <div id="screen-feedback" class="hidden flex flex-col items-center justify-center py-10 text-center space-y-6 max-w-2xl mx-auto">
+            <div class="relative w-full">
+                <!-- Ribbon & Star Animation Wrapper -->
+                <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 text-8xl z-10 floating">🎉</div>
+                <div class="absolute -top-8 left-[30%] text-4xl floating">⭐</div>
+                <div class="absolute -top-8 right-[30%] text-4xl floating">⭐</div>
+                
+                <div class="cartoon-card bg-emerald-100 p-8 rounded-3xl space-y-6">
+                    <div class="space-y-1">
+                        <span class="bg-emerald-500 text-white font-bold px-4 py-1.5 rounded-full border-2 border-black text-sm uppercase tracking-wider">CORRECT! / BETUL!</span>
+                        <h2 class="playful-title text-3xl text-emerald-950 mt-4">Awesome Job! 🌟</h2>
+                        <h3 class="text-md text-emerald-800 font-semibold italic">Syabas! Jawapan Anda Tepat.</h3>
+                    </div>
+
+                    <!-- Explanatory Box -->
+                    <div class="bg-white border-2 border-black p-5 rounded-2xl text-left space-y-3">
+                        <div class="flex items-center gap-2 text-emerald-800 font-bold">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>Explanation / Penerangan:</span>
+                        </div>
+                        <p id="explanation-text-en" class="text-slate-800 font-bold text-sm md:text-base">
+                            Lorem ipsum english explanation.
+                        </p>
+                        <p id="explanation-text-ms" class="text-slate-600 italic font-semibold text-xs md:text-sm">
+                            Lorem ipsum malay translation explanation.
+                        </p>
+                    </div>
+
+                    <button onclick="advanceToNextQuestion()" class="neo-brutalist-btn w-full bg-emerald-400 text-black playful-title text-xl py-4 rounded-2xl flex items-center justify-center gap-3">
+                        <span>CONTINUE / JAWAB SETERUSNYA</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= INCORRECT TRY AGAIN OVERLAY / MODAL ================= -->
+        <div id="modal-try-again" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+            <div class="cartoon-card bg-rose-100 max-w-md w-full p-6 rounded-3xl text-center space-y-5 transform scale-95 transition-all duration-300">
+                <div class="text-6xl animate-bounce">🤔</div>
+                <div class="space-y-1">
+                    <span class="bg-rose-500 text-white font-bold px-3 py-1 rounded-full border-2 border-black text-xs uppercase">TRY AGAIN / CUBA LAGI</span>
+                    <h3 class="playful-title text-2xl text-rose-950 mt-2">Not Quite Right!</h3>
+                    <h4 class="text-sm font-semibold text-rose-800 italic">Hampir tepat, mari cuba lagi!</h4>
+                </div>
+
+                <!-- Hint Area -->
+                <div class="bg-white border-2 border-black p-4 rounded-xl text-left space-y-2">
+                    <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span>Hint / Petunjuk:</span>
+                    </div>
+                    <p id="hint-text-en" class="text-slate-800 font-semibold text-sm">
+                        Hint text here in English.
+                    </p>
+                    <p id="hint-text-ms" class="text-slate-600 italic font-semibold text-xs">
+                        Malay translation hint here.
+                    </p>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="closeTryAgainModal()" class="neo-brutalist-btn w-full bg-rose-400 text-black font-bold py-3 rounded-xl">
+                        Retry Question / Cuba Semula
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= BOOK COMPLETED SCREEN ================= -->
+        <div id="screen-book-completed" class="hidden max-w-xl mx-auto text-center space-y-8 py-10">
+            <div class="cartoon-card bg-yellow-100 p-8 rounded-3xl relative space-y-6">
+                <!-- Massive Ribbon & Crown graphic -->
+                <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 text-8xl floating">👑</div>
+                
+                <div class="space-y-2 pt-6">
+                    <span class="bg-yellow-400 text-black font-bold border-2 border-black px-4 py-1 rounded-full text-xs">CONGRATULATIONS / TAHNIAH</span>
+                    <h2 class="playful-title text-3xl md:text-4xl text-amber-950">Module Complete!</h2>
+                    <h3 class="text-md font-bold text-amber-800 italic">Anda Telah Menyelesaikan Kuiz Buku Ini!</h3>
+                </div>
+
+                <div class="bg-white border-2 border-black rounded-2xl p-6 space-y-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex items-center justify-around">
+                        <div class="text-center">
+                            <span class="text-sm text-gray-500 font-bold block">TOTAL SCORE</span>
+                            <span id="complete-score" class="text-4xl font-black text-amber-900">0 / 100</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-sm text-gray-500 font-bold block">ACCURACY</span>
+                            <span id="complete-accuracy" class="text-4xl font-black text-emerald-700">100%</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 font-bold">Excellent understanding of Jewish Ethics and Laws under the guidance of Dr. MRAR's literature.</p>
+                </div>
+
+                <!-- Name Input for Leaderboard -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-slate-800 text-left">
+                        Enter your name to save score:
+                        <br><span class="text-xs italic font-normal text-slate-600">Masukkan nama anda untuk menyimpan markah:</span>
+                    </label>
+                    <input type="text" id="player-name-input" placeholder="Your Name / Nama Anda" class="w-full border-3 border-black p-3 rounded-xl bg-white shadow-inner font-bold placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+
+                <button onclick="submitHighScore()" class="neo-brutalist-btn w-full bg-amber-400 playful-title text-xl py-4 rounded-xl">
+                    SAVE & RETURN TO MENU
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-900 border-t-4 border-black text-emerald-100 py-4 px-6 text-center text-xs space-y-1">
+        <p class="font-bold">© 2026 Dr. MRAR Jewish Ethics Interactive App. All Rights Reserved.</p>
+        <p class="opacity-80">Designed with 💖 for Malaysian Universities & Kids Edutech platforms. Sesuai untuk pelajar & mahasiswa.</p>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT GAME LOGIC -->
+    <script>
+        let audioCtx = null;
+        let isAudioMuted = false;
+        let bgMusicInterval = null;
+        let bgMusicPlaying = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function triggerMusicOnFirstInteraction() {
+            if (!bgMusicPlaying && !isAudioMuted) {
+                startBgMusic();
+            }
+        }
+
+        // Ambient pentatonic arpeggio music loop (using pure sine oscillators)
+        function startBgMusic() {
+            if (isAudioMuted || bgMusicPlaying) return;
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            bgMusicPlaying = true;
+            
+            const chords = [
+                [261.63, 329.63, 392.00, 523.25], // C Major
+                [349.23, 440.00, 523.25, 698.46], // F Major
+                [220.00, 329.63, 440.00, 523.25], // A Minor
+                [293.66, 392.00, 493.88, 587.33]  // G Major
+            ];
+            
+            let chordIndex = 0;
+            let noteIdx = 0;
+
+            bgMusicInterval = setInterval(() => {
+                if (isAudioMuted || !bgMusicPlaying) return;
+                initAudio();
+                
+                const currentChord = chords[chordIndex];
+                const freq = currentChord[noteIdx % currentChord.length];
+                
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                osc.type = 'sine'; 
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 0.5); 
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.4);
+                
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 2.5);
+                
+                noteIdx++;
+                if (noteIdx % 4 === 0) {
+                    chordIndex = (chordIndex + 1) % chords.length;
+                }
+            }, 1000);
+        }
+
+        function stopBgMusic() {
+            if (bgMusicInterval) {
+                clearInterval(bgMusicInterval);
+                bgMusicInterval = null;
+            }
+            bgMusicPlaying = false;
+        }
+
+        function playSound(type) {
+            if (isAudioMuted) return;
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+            
+            if (type === 'correct') {
+                const freqs = [523.25, 659.25, 783.99, 1046.50]; // Upward C Major
+                freqs.forEach((freq, index) => {
+                    const osc = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + index * 0.08);
+                    gainNode.gain.setValueAtTime(0.12, now + index * 0.08);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + index * 0.08 + 0.3);
+                    osc.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+                    osc.start(now + index * 0.08);
+                    osc.stop(now + index * 0.08 + 0.3);
+                });
+            } else if (type === 'wrong') {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220.00, now); 
+                osc.frequency.linearRampToValueAtTime(146.83, now + 0.4); 
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.45);
+            } else if (type === 'fanfare') {
+                const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 523.25];
+                const durations = [0.15, 0.15, 0.15, 0.3, 0.15, 0.5];
+                let timeAccumulator = 0;
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, now + timeAccumulator);
+                    gainNode.gain.setValueAtTime(0.08, now + timeAccumulator);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + timeAccumulator + durations[idx]);
+                    osc.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+                    osc.start(now + timeAccumulator);
+                    osc.stop(now + timeAccumulator + durations[idx]);
+                    timeAccumulator += durations[idx] + 0.05;
+                });
+            } else if (type === 'click') {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                gainNode.gain.setValueAtTime(0.08, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            }
+        }
+
+        function toggleAudio() {
+            isAudioMuted = !isAudioMuted;
+            const icon = document.getElementById('audio-icon');
+            if (isAudioMuted) {
+                icon.className = 'fa-solid fa-volume-xmark';
+                icon.parentElement.classList.replace('bg-amber-300', 'bg-slate-300');
+                stopBgMusic();
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                icon.parentElement.classList.replace('bg-slate-300', 'bg-amber-300');
+                playSound('click');
+                startBgMusic();
+            }
+        }
+
+        // CELEBRATION FIREWORKS
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let fireworksActive = false;
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = Math.random() * 4 + 2;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.015;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.velocity.y += 0.05; 
+                this.alpha -= this.decay;
+            }
+        }
+
+        function spawnExplosion(x, y) {
+            const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#84cc16', '#a855f7'];
+            for (let i = 0; i < 45; i++) {
+                particles.push(new Particle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+            }
+        }
+
+        function animateFireworks() {
+            if (!fireworksActive) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.alpha > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateFireworks);
+        }
+
+        function startCelebration() {
+            canvas.classList.remove('hidden');
+            fireworksActive = true;
+            particles = [];
+            const w = canvas.width;
+            const h = canvas.height;
+            spawnExplosion(w * 0.3, h * 0.4);
+            spawnExplosion(w * 0.7, h * 0.4);
+            setTimeout(() => spawnExplosion(w * 0.5, h * 0.3), 300);
+            setTimeout(() => spawnExplosion(w * 0.2, h * 0.5), 600);
+            setTimeout(() => spawnExplosion(w * 0.8, h * 0.5), 800);
+            animateFireworks();
+            setTimeout(stopCelebration, 3000);
+        }
+
+        function stopCelebration() {
+            fireworksActive = false;
+            canvas.classList.add('hidden');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = [];
+        }
+
+        // ================= QUESTIONS COLLECTION (10 questions per book with mixed styles) =================
+        const ALL_QUESTIONS = {
+            1: [ // Human Nature and Purpose of Life
+                {
+                    type: "mcq",
+                    en: "According to Judaism, what does being 'created in God's image' (Genesis 1:26) mean?",
+                    ms: "Menurut agama Yahudi, apakah maksud 'dicipta mengikut rupa Tuhan' (Genesis 1:26)?",
+                    graphic: "image-god",
+                    choices: [
+                        { textEn: "Having the free will and inner power to choose good or evil", textMs: "Mempunyai kehendak bebas dan kuasa dalaman untuk memilih kebaikan atau keburukan", correct: true },
+                        { textEn: "Possessing a physical resemblance to the Creator", textMs: "Mempunyai rupa bentuk fizikal yang serupa dengan Pencipta", correct: false },
+                        { textEn: "Being immortal and invulnerable to pain", textMs: "Menjadi abadi dan tidak boleh terluka oleh kesakitan", correct: false },
+                        { textEn: "Having superior physical intelligence over all animals", textMs: "Mempunyai kecerdasan fizikal yang jauh lebih tinggi daripada haiwan", correct: false }
+                    ],
+                    explanationEn: "Being made in God's image means inside our hearts and minds we have free will: the power to choose. (Page 5)",
+                    explanationMs: "Dicipta mengikut rupa Tuhan bermakna di dalam hati dan fikiran kita mempunyai kehendak bebas: kuasa untuk memilih. (Halaman 5)",
+                    hintEn: "Think about the power planted inside our hearts to make choices.",
+                    hintMs: "Fikirkan tentang kuasa membuat keputusan yang diletakkan di dalam hati kita."
+                },
+                {
+                    type: "fill_blank",
+                    en: "According to Judaism, God planted a special seed inside humans: the seed of _____.",
+                    ms: "Menurut agama Yahudi, Tuhan menanam sejenis benih istimewa di dalam manusia: iaitu benih _____.",
+                    graphic: "seed",
+                    blankValue: "free will",
+                    blankValueMs: "kehendak bebas",
+                    choices: ["eternal life", "free will", "pure logic", "fear"],
+                    choicesMs: ["kehidupan abadi", "kehendak bebas", "logik tulen", "ketakutan"],
+                    explanationEn: "Mr. Eli teaches that God planted 'the seed of free will' inside us to choose between good or evil. (Page 5)",
+                    explanationMs: "Mr. Eli mengajar bahawa Tuhan menanam 'benih kehendak bebas' di dalam diri kita untuk memilih kebaikan atau keburukan. (Halaman 5)",
+                    hintEn: "This is the liberty to choose your own path.",
+                    hintMs: "Ini merupakan kebebasan moral untuk memilih haluan hidup sendiri."
+                },
+                {
+                    type: "mcq",
+                    en: "According to Jewish teachings, what does the 'cracked stone path' symbolize?",
+                    ms: "Menurut ajaran Yahudi, apakah yang dilambangkan oleh 'jalan batu yang retak'?",
+                    graphic: "broken-path",
+                    choices: [
+                        { textEn: "The damaged relationship with God due to the original disobedience of Adam and Eve", textMs: "Hubungan yang terjejas dengan Tuhan akibat keingkaran awal Adam dan Hawa", correct: true },
+                        { textEn: "The physical destruction of the ancient Temple", textMs: "Kemusnahan fizikal Kuil Purba di Baitulmaqdis", correct: false },
+                        { textEn: "The difficulty of traveling in the desert", textMs: "Kesukaran untuk mengembara di gurun pasir", correct: false },
+                        { textEn: "A literal construction design used in historical gardens", textMs: "Reka bentuk pembinaan jalan dalam taman bersejarah", correct: false }
+                    ],
+                    explanationEn: "When Adam and Eve disobeyed, the path between humans and God cracked. It didn't break completely, but became harder to walk. (Page 9)",
+                    explanationMs: "Apabila Adam dan Hawa ingkar, jalan antara manusia dan Tuhan retak. Ia tidak putus sepenuhnya, tetapi menjadi lebih sukar untuk dilalui. (Halaman 9)",
+                    hintEn: "It is linked to Adam and Eve's first disobedience in the garden.",
+                    hintMs: "Ia berkait rapat dengan tindakan derhaka pertama Adam dan Hawa di taman."
+                },
+                {
+                    type: "drag_drop",
+                    en: "Judaism teaches that human choices lead us closer to or further from God. Sort these paths correctly:",
+                    ms: "Agama Yahudi mengajar bahawa pilihan manusia boleh mendekatkan atau menjauhkan kita daripada Tuhan. Klasifikasikan tindakan berikut:",
+                    graphic: "two-baskets",
+                    categories: [
+                        { id: "virtue_basket", nameEn: "Virtue (Closer to God)", nameMs: "Nilai Baik (Dekat dengan Tuhan)" },
+                        { id: "vice_basket", nameEn: "Vice (Separates from God)", nameMs: "Keburukan (Jauh dari Tuhan)" }
+                    ],
+                    items: [
+                        { textEn: "Every kind deed", textMs: "Perbuatan baik", categoryId: "virtue_basket" },
+                        { textEn: "Act of repentance", textMs: "Amalan bertaubat", categoryId: "virtue_basket" },
+                        { textEn: "Choosing to be mean", textMs: "Bersikap jahat", categoryId: "vice_basket" },
+                        { textEn: "Selfish disobedience", textMs: "Keingkaran pentingkan diri", categoryId: "vice_basket" }
+                    ],
+                    explanationEn: "Virtue is choosing what brings us closer to God (repairing the path). Vice is choosing what separates us from Him (thorns). (Pages 11-13)",
+                    explanationMs: "Kebajikan mendekatkan kita kepada Tuhan (membaiki jalan). Keburukan menjauhkan kita daripada-Nya (seperti duri). (Halaman 11-13)",
+                    hintEn: "Kindness and sorry-saying repair the path. Meanness pricks like thorns.",
+                    hintMs: "Kebaikan dan taubat membaiki jalan. Kejahatan bertindak seperti duri."
+                },
+                {
+                    type: "matching",
+                    en: "According to Judaism, match these symbolic elements to their moral meanings:",
+                    ms: "Menurut agama Yahudi, padankan elemen simbolik ini dengan maksud moralnya:",
+                    graphic: "covenant-tree",
+                    left: [
+                        { id: "c1", textEn: "Olive Tree Branches", textMs: "Cawangan Pokok Zaitun" },
+                        { id: "c2", textEn: "Whole Olive Tree", textMs: "Pokok Zaitun Keseluruhan" },
+                        { id: "c3", textEn: "Thorns that prick", textMs: "Duri-duri yang mencucuk" }
+                    ],
+                    right: [
+                        { matchId: "c1", textEn: "The Individual Commandments", textMs: "Setiap Hukum / Perintah" },
+                        { matchId: "c2", textEn: "The Holy Covenant (Berit)", textMs: "Perjanjian Suci (Berit)" },
+                        { matchId: "c3", textEn: "Mean or selfish choices", textMs: "Keputusan jahat & pentingkan diri" }
+                    ],
+                    explanationEn: "The olive tree is the Covenant. Its branches are the commandments. Following them makes the tree grow strong. (Page 15)",
+                    explanationMs: "Pokok zaitun mewakili Perjanjian. Cawangan-cawangannya adalah perintah. Kepatuhan menjadikannya tumbuh kuat. (Halaman 15)",
+                    hintEn: "Branches represent individual components of the main tree trunk.",
+                    hintMs: "Cawangan mewakili bahagian kecil daripada batang utama pokok."
+                },
+                {
+                    type: "mcq",
+                    en: "What does Judaism teach is humanity's active role in the Covenant (Berit)?",
+                    ms: "Apakah yang diajar oleh agama Yahudi tentang peranan aktif manusia dalam Perjanjian (Berit)?",
+                    graphic: "covenant-role",
+                    choices: [
+                        { textEn: "To fulfill the commandments and act with faithfulness", textMs: "Untuk mematuhi perintah dan bertindak dengan kesetiaan", correct: true },
+                        { textEn: "To study without taking any physical action", textMs: "Untuk belajar tanpa mengambil tindakan fizikal", correct: false },
+                        { textEn: "To demand material wealth from Heaven", textMs: "Untuk menuntut kekayaan duniawi daripada Syurga", correct: false },
+                        { textEn: "To isolate themselves from society", textMs: "Untuk mengasingkan diri sepenuhnya daripada masyarakat", correct: false }
+                    ],
+                    explanationEn: "Our role is to fulfill the commandments and act with faithfulness, while God guides and protects us. (Page 17)",
+                    explanationMs: "Peranan kita adalah memenuhi perintah dan bertindak dengan setia, manakala Tuhan membimbing serta melindungi. (Halaman 17)",
+                    hintEn: "Look for choices involving active fulfillment and faithfulness.",
+                    hintMs: "Cari jawapan yang mengandungi perkataan mematuhi perintah dan kesetiaan."
+                },
+                {
+                    type: "fill_blank",
+                    en: "Judaism teaches that Faith is not just believing in God; it is _____ in a way that shows we are part of His promise.",
+                    ms: "Agama Yahudi mengajar bahawa Iman bukan sekadar percaya kepada Tuhan; ia adalah _____ dengan cara yang membuktikan kita sebahagian daripada janji-Nya.",
+                    graphic: "scroll",
+                    blankValue: "living",
+                    blankValueMs: "hidup",
+                    choices: ["debating", "living", "doubting", "sleeping"],
+                    choicesMs: ["berdebat", "hidup", "ragu-ragu", "tidur"],
+                    explanationEn: "Faith is active—it's living through our actions, our obedience, and our love. (Page 15)",
+                    explanationMs: "Iman adalah aktif—ia dibuktikan melalui cara hidup kita, ketaatan, dan kasih sayang. (Halaman 15)",
+                    hintEn: "The action of leading your daily existence.",
+                    hintMs: "Tindakan menjalani kehidupan harian anda."
+                },
+                {
+                    type: "mcq",
+                    en: "According to Judaism, what happens when all the 'cracks in creation' are restored?",
+                    ms: "Menurut agama Yahudi, apakah yang akan berlaku apabila semua 'keretakan dalam ciptaan' dipulihkan?",
+                    graphic: "hope-restore",
+                    choices: [
+                        { textEn: "All creation becomes whole again, and humanity lives in peace as in Eden", textMs: "Seluruh ciptaan menjadi utuh semula, dan manusia hidup dalam kedamaian seperti di Eden", correct: true },
+                        { textEn: "The material world will dissolve completely into dark space", textMs: "Dunia fizikal akan lebur sepenuhnya ke dalam angkasa gelap", correct: false },
+                        { textEn: "Only intellectual leaders will obtain spiritual wings", textMs: "Hanya pemimpin intelektual akan mendapat sayap rohani", correct: false },
+                        { textEn: "The physical sun will turn off forever", textMs: "Matahari fizikal akan terpadam selama-lamanya", correct: false }
+                    ],
+                    explanationEn: "When restoration happens, broken is healed, the world is filled with light, and humanity lives in peace—just as in Eden. (Page 19)",
+                    explanationMs: "Apabila pemulihan berlaku, yang rosak disembuhkan, dunia dipenuhi cahaya, dan manusia hidup aman damai seperti di Eden. (Halaman 19)",
+                    hintEn: "It represents a complete return to the perfect state of the Garden of Eden.",
+                    hintMs: "Ia mewakili kepulangan mutlak kepada keadaan sempurna Taman Eden."
+                },
+                {
+                    type: "fill_blank",
+                    en: "Judaism teaches that Israel's return symbolically represents the world's _____.",
+                    ms: "Agama Yahudi mengajar bahawa kepulangan Israel melambangkan _____ seluruh dunia.",
+                    graphic: "rainbow",
+                    blankValue: "healing",
+                    blankValueMs: "pemulihan",
+                    choices: ["ruling", "healing", "ending", "conflict"],
+                    choicesMs: ["pemerintahan", "pemulihan", "penghujung", "konflik"],
+                    explanationEn: "Israel's return symbolizes the world's healing—humanity restored to Eden. (Page 21)",
+                    explanationMs: "Kepulangan Israel melambangkan kesembuhan dan pemulihan dunia—manusia dikembalikan ke Eden. (Halaman 21)",
+                    hintEn: "A synonym for recovery from brokenness or sickness.",
+                    hintMs: "Sinonim bagi penyembuhan daripada keadaan rosak atau sakit."
+                },
+                {
+                    type: "matching",
+                    en: "According to Judaism, match the moral concept to its ultimate outcome:",
+                    ms: "Menurut agama Yahudi, padankan konsep moral dengan hasil kesudahannya:",
+                    graphic: "scroll",
+                    left: [
+                        { id: "m1", textEn: "Choosing virtues", textMs: "Memilih nilai murni" },
+                        { id: "m2", textEn: "The Covenant promise", textMs: "Janji Perjanjian Suci" },
+                        { id: "m3", textEn: "Selfish choices", textMs: "Pilihan mementingkan diri" }
+                    ],
+                    right: [
+                        { matchId: "m1", textEn: "Tending a beautiful garden", textMs: "Menjaga taman yang indah" },
+                        { matchId: "m2", textEn: "Guiding, protecting and forgiving", textMs: "Membimbing, melindungi & mengampuni" },
+                        { matchId: "m3", textEn: "Thorns that prick", textMs: "Duri-duri yang mencucuk" }
+                    ],
+                    explanationEn: "Choosing virtues is like tending a garden. God's promise in the covenant is to protect and forgive. (Pages 17, 21)",
+                    explanationMs: "Memilih kebajikan adalah seperti menjaga taman. Janji Tuhan dalam perjanjian adalah melindungi dan mengampun. (Halaman 17, 21)",
+                    hintEn: "Reflect on how mr. Eli compares virtues to caring for flowers.",
+                    hintMs: "Fikirkan bagaimana Mr. Eli membandingkan kebaikan dengan menjaga bunga."
+                }
+            ],
+            2: [ // The Social Virtues
+                {
+                    type: "mcq",
+                    en: "According to Judaism, what Hebrew word represents both righteousness and charity?",
+                    ms: "Menurut agama Yahudi, apakah perkataan Ibrani yang mewakili kedua-dua kebenaran/keadilan dan amal kebajikan?",
+                    graphic: "charity-word",
+                    choices: [
+                        { textEn: "Sedaqah (Zedakah)", textMs: "Sedaqah (Sedakah)", correct: true },
+                        { textEn: "Zekhut", textMs: "Zekhut", correct: false },
+                        { textEn: "Berit", textMs: "Berit", correct: false },
+                        { textEn: "Emunah", textMs: "Emunah", correct: false }
+                    ],
+                    explanationEn: "In Hebrew, the social virtues begin with righteousness, which bears the meaning of charity (Sedaqah). (Pages 5-7)",
+                    explanationMs: "Dalam bahasa Ibrani, nilai kemasyarakatan bermula dengan kebenaran yang membawa maksud sedekah (Sedaqah). (Halaman 5-7)",
+                    hintEn: "It represents loving God expressed through acts of charity.",
+                    hintMs: "Ia mewakili kasih kepada Tuhan yang dinyatakan melalui amalan sedekah."
+                },
+                {
+                    type: "matching",
+                    en: "Judaism teaches specific terms for social actions. Match the words:",
+                    ms: "Agama Yahudi mengajar istilah khusus untuk tindakan sosial. Padankan istilah berikut:",
+                    graphic: "scroll",
+                    left: [
+                        { id: "s1", textEn: "Sedaqah", textMs: "Sedaqah" },
+                        { id: "s2", textEn: "Zekhut", textMs: "Zekhut" },
+                        { id: "s3", textEn: "Berit", textMs: "Berit" }
+                    ],
+                    right: [
+                        { matchId: "s1", textEn: "Righteousness and charity with dignity", textMs: "Kebenaran dan sedekah dengan bermaruah" },
+                        { matchId: "s2", textEn: "Merit as a source of divine favor", textMs: "Pahala/merit sebagai sumber keredaan" },
+                        { matchId: "s3", textEn: "Sacred bond of promise", textMs: "Ikatan janji yang suci" }
+                    ],
+                    explanationEn: "Sedaqah is righteous charity; Zekhut is voluntary merit; Berit is the sacred covenant. (Book 2)",
+                    explanationMs: "Sedaqah ialah kebajikan yang benar; Zekhut ialah pahala sukarela; Berit ialah perjanjian suci. (Buku 2)",
+                    hintEn: "The word used by beggars to donors to earn merit is Zekhut.",
+                    hintMs: "Perkataan yang digunakan oleh pengemis kepada penderma untuk mendapat pahala ialah Zekhut."
+                },
+                {
+                    type: "mcq",
+                    en: "According to Judaism, how does the Torah weigh charity and righteous deeds?",
+                    ms: "Menurut agama Yahudi, bagaimanakah Taurat menimbang nilai sedekah dan amal soleh?",
+                    graphic: "charity-weight",
+                    choices: [
+                        { textEn: "They outweigh all other commandments in the Torah combined", textMs: "Ia melebihi semua hukum/perintah lain dalam Taurat jika digabungkan", correct: true },
+                        { textEn: "They are optional and only for wealthy families", textMs: "Ia adalah pilihan dan hanya untuk keluarga yang kaya raya", correct: false },
+                        { textEn: "They are secondary to dietary laws", textMs: "Ia diletakkan di bawah kepentingan undang-undang pemakanan", correct: false },
+                        { textEn: "They can only be done with permission from priests", textMs: "Ia hanya boleh dilakukan dengan kebenaran para rabi", correct: false }
+                    ],
+                    explanationEn: "Charity and righteous deeds outweigh all other commandments in the Torah. (Page 7-9)",
+                    explanationMs: "Sedekah dan amal soleh mempunyai timbangan yang lebih berat daripada semua perintah lain dalam Taurat. (Halaman 7-9)",
+                    hintEn: "It is considered one of the most powerful and superior commands.",
+                    hintMs: "Ia dianggap sebagai salah satu perintah yang paling kuat dan utama."
+                },
+                {
+                    type: "fill_blank",
+                    en: "Judaism teaches that acts of charity must be conducted with _____ and respect for the poor.",
+                    ms: "Agama Yahudi mengajar bahawa amalan sedekah mestilah dijalankan dengan _____ dan rasa hormat kepada golongan miskin.",
+                    graphic: "seed",
+                    blankValue: "dignity",
+                    blankValueMs: "maruah",
+                    choices: ["pride", "pity", "dignity", "fame"],
+                    choicesMs: ["kesombongan", "belas kasihan", "maruah", "kemasyhuran"],
+                    explanationEn: "Acts of charity are to be conducted with dignity and respect for the poor, not pity or condescension. (Page 7-9)",
+                    explanationMs: "Amalan sedekah hendaklah dijalankan dengan menjaga maruah serta kehormatan golongan miskin, bukannya rasa kasihan yang merendahkan mereka. (Halaman 7-9)",
+                    hintEn: "An attitude that preserves the recipient's self-respect.",
+                    hintMs: "Sikap yang memelihara harga diri dan maruah penerima."
+                },
+                {
+                    type: "drag_drop",
+                    en: "According to Judaism, categorise these actions into 'Zekhut' (Merit beyond law) or 'Obligation' (Strict law):",
+                    ms: "Menurut agama Yahudi, kelaskan tindakan berikut kepada 'Zekhut' (Pahala melampaui hukum) atau 'Kewajipan' (Hukum wajib):",
+                    graphic: "two-baskets",
+                    categories: [
+                        { id: "zekhut_cat", nameEn: "Zekhut (Freely Chosen Love)", nameMs: "Zekhut (Kasih Sukarela)" },
+                        { id: "obligation_cat", nameEn: "Obligation (Strict Law)", nameMs: "Kewajipan (Hukum Wajib)" }
+                    ],
+                    items: [
+                        { textEn: "Sharing lunch voluntarily", textMs: "Berkongsi makanan secara sukarela", categoryId: "zekhut_cat" },
+                        { textEn: "Refusing dirty inheritance", textMs: "Menolak warisan haram / kotor", categoryId: "zekhut_cat" },
+                        { textEn: "Fulfilling basic written commands", textMs: "Memenuhi hukum wajib bertulis", categoryId: "obligation_cat" },
+                        { textEn: "Following mandatory dietary bans", textMs: "Mengikut larangan makan wajib", categoryId: "obligation_cat" }
+                    ],
+                    explanationEn: "Zekhut is earned through choosing good beyond the law, from pure, uncommanded intention. Obligation is following what is strictly commanded. (Pages 11-17, 35)",
+                    explanationMs: "Zekhut diperoleh melalui pemilihan kebaikan di luar tuntutan undang-undang wajib, daripada niat murni. Kewajipan adalah mematuhi apa yang wajib. (Halaman 11-17, 35)",
+                    hintEn: "Doing good when nobody forces you earns Zekhut.",
+                    hintMs: "Melakukan kebaikan apabila tiada siapa memaksa anda akan mendatangkan Zekhut."
+                },
+                {
+                    type: "mcq",
+                    en: "According to Jewish ethics, why did the poor man refuse his father's inheritance?",
+                    ms: "Menurut etika Yahudi, mengapakah lelaki miskin tersebut menolak harta pusaka bapanya?",
+                    graphic: "scroll",
+                    choices: [
+                        { textEn: "Because his father gained the money through violence and dishonesty", textMs: "Kerana bapanya memperoleh wang tersebut melalui kekerasan dan ketidakjujuran", correct: true },
+                        { textEn: "Because he did not like modern paper money", textMs: "Kerana dia tidak menyukai mata wang kertas moden", correct: false },
+                        { textEn: "Because the inheritance was in another country", textMs: "Kerana harta warisan tersebut berada di negara lain", correct: false },
+                        { textEn: "Because he wanted to punish his siblings", textMs: "Kerana dia ingin menghukum adik-beradiknya", correct: false }
+                    ],
+                    explanationEn: "The man chose integrity, saying 'My father gained that money through violence. I will not take it.' (Page 21-23)",
+                    explanationMs: "Lelaki itu memilih integriti moral, dengan berkata 'Bapa saya memperoleh wang itu melalui kekerasan. Saya tidak akan mengambilnya.' (Halaman 21-23)",
+                    hintEn: "The money was acquired through non-peaceful, corrupt means.",
+                    hintMs: "Wang tersebut diperoleh melalui kaedah yang tidak aman dan penuh rasuah."
+                },
+                {
+                    type: "fill_blank",
+                    en: "Judaism teaches that the highest kind of good deed is the one you _____.",
+                    ms: "Agama Yahudi mengajar bahawa jenis perbuatan baik yang tertinggi adalah perbuatan yang _____.",
+                    graphic: "seed",
+                    blankValue: "do not have to do",
+                    blankValueMs: "tidak wajib buat",
+                    choices: ["must do by law", "do not have to do", "do for reward", "show off in public"],
+                    choicesMs: ["wajib buat", "tidak wajib buat", "buat untuk upah", "tunjuk di khalayak"],
+                    explanationEn: "Mr. Eli points out that the greatest acts of virtue go beyond the law, done freely from a heart of love. (Page 13)",
+                    explanationMs: "Mr. Eli menyatakan bahawa perbuatan baik terbesar adalah melampaui undang-undang, dilakukan secara bebas daripada hati yang penuh kasih sayang. (Halaman 13)",
+                    hintEn: "It is completely voluntary, not an obligation.",
+                    hintMs: "Ia adalah sukarela sepenuhnya, bukan satu kewajipan wajib."
+                },
+                {
+                    type: "matching",
+                    en: "Match the following stories and statements from Book 2:",
+                    ms: "Padankan kisah-kisah dan kenyataan berikut daripada Buku 2:",
+                    graphic: "scroll",
+                    left: [
+                        { id: "st1", textEn: "Pious man bringing rain", textMs: "Lelaki soleh membawa hujan" },
+                        { id: "st2", textEn: "Rabbi Eleazar's path", textMs: "Pandangan Rabi Eleazar" },
+                        { id: "st3", textEn: "The palm tree", textMs: "Kiasan pokok palma" }
+                    ],
+                    right: [
+                        { matchId: "st1", textEn: "Diligence, honesty and quiet goodness", textMs: "Kerajinan, kejujuran & kebaikan senyap" },
+                        { matchId: "st2", textEn: "Good Will (all other virtues follow)", textMs: "Kehendak Baik (semua murni mengikut)" },
+                        { matchId: "st3", textEn: "Deeply rooted in love for God", textMs: "Berakar umbi kuat dalam kasih pada Tuhan" }
+                    ],
+                    explanationEn: "The pious man had quiet daily goodness. Rabbi Eleazar selected Good Will. The righteous person is like a deeply rooted palm tree. (Pages 7, 29, 37)",
+                    explanationMs: "Lelaki soleh mengamalkan kebaikan harian yang senyap. Rabi Eleazar memilih Kehendak Baik. Orang benar seperti pokok palma. (Halaman 7, 29, 37)",
+                    hintEn: "Humble, ordinary actions done with care can bring rain.",
+                    hintMs: "Tindakan harian yang rendah hati dan jujur mampu mendatangkan keberkatan hujan."
+                },
+                {
+                    type: "mcq",
+                    en: "According to Judaism, what is the 'antidote' to a bad attitude and bad character?",
+                    ms: "Menurut agama Yahudi, apakah 'penawar' terbaik bagi sikap dan karakter yang buruk?",
+                    graphic: "scroll",
+                    choices: [
+                        { textEn: "The close study of the Torah (both written and oral)", textMs: "Mempelajari Kitab Taurat secara mendalam (sama ada bertulis mahupun lisan)", correct: true },
+                        { textEn: "Isolating oneself in a quiet garden", textMs: "Mengasingkan diri di dalam taman yang sunyi", correct: false },
+                        { textEn: "Donating all inheritance to the state", textMs: "Mendermakan semua warisan kepada negara", correct: false },
+                        { textEn: "Reciting legal debates loudly", textMs: "Mendebat undang-undang dengan suara kuat", correct: false }
+                    ],
+                    explanationEn: "The antidote is the shaping of one's attitude through close study of the Torah. (Page 31)",
+                    explanationMs: "Penawarnya adalah pembentukan sikap seseorang melalui kajian mendalam tentang kitab Taurat. (Halaman 31)",
+                    hintEn: "It is connected to learning the sacred written and oral guides.",
+                    hintMs: "Ia berkait rapat dengan mempelajari panduan suci bertulis dan lisan."
+                },
+                {
+                    type: "fill_blank",
+                    en: "Judaism teaches that God values humility over pride, and _____ over anger.",
+                    ms: "Agama Yahudi mengajar bahawa Tuhan menghargai sifat rendah diri berbanding sombong, dan _____ berbanding kemarahan.",
+                    graphic: "rainbow",
+                    blankValue: "self-control",
+                    blankValueMs: "kawalan diri",
+                    choices: ["fame", "self-control", "wealth", "pride"],
+                    choicesMs: ["kemasyhuran", "kawalan diri", "kekayaan", "kesombongan"],
+                    explanationEn: "God values humility over pride, and self-control over anger, which destroys spiritual balance. (Page 33)",
+                    explanationMs: "Tuhan menghargai kerendahan hati berbanding sombong, dan kawalan diri berbanding kemarahan yang merosakkan keseimbangan rohani. (Halaman 33)",
+                    hintEn: "The ability to govern your own emotional reactions.",
+                    hintMs: "Keupayaan untuk mengawal reaksi emosi anda sendiri."
+                }
+            ],
+            3: [ // Personal Virtue
+                {
+                    type: "mcq",
+                    en: "According to Judaism, what personal virtue was crucial to keep Israel alive and faithful when defeated?",
+                    ms: "Menurut agama Yahudi, apakah nilai murni peribadi yang sangat penting untuk mengekalkan kelangsungan hidup dan kesetiaan Israel semasa ditewaskan?",
+                    graphic: "rainbow",
+                    choices: [
+                        { textEn: "Hope (not giving in to despair)", textMs: "Harapan (tidak menyerah kalah kepada keputusasaan)", correct: true },
+                        { textEn: "Financial ambition", textMs: "Kekuatan cita-cita kewangan", correct: false },
+                        { textEn: "Physical escape plans", textMs: "Rancangan melarikan diri secara fizikal", correct: false },
+                        { textEn: "Pride over other nations", textMs: "Kesombongan terhadap bangsa lain", correct: false }
+                    ],
+                    explanationEn: "Hope is one of the highest personal virtues. For Israel—defeated and broken-hearted—hope was the strength that kept them alive. (Page 3)",
+                    explanationMs: "Harapan ialah antara kebajikan peribadi tertinggi. Bagi Israel yang ditewaskan dan terluka, harapan adalah kekuatan hidup mereka. (Halaman 3)",
+                    hintEn: "It means refusing to give up even when things look dark.",
+                    hintMs: "Ia bermaksud menolak untuk berputus asa walaupun keadaan kelihatan sangat gelap."
+                },
+                {
+                    type: "fill_blank",
+                    en: "According to Jewish sages, personal virtues are arranged like steps on a _____.",
+                    ms: "Menurut para bijak pandai Yahudi, nilai-nilai peribadi disusun seperti anak tangga pada sebuah _____.",
+                    graphic: "ladder",
+                    blankValue: "ladder",
+                    blankValueMs: "tangga",
+                    choices: ["circle", "ladder", "maze", "straight road"],
+                    choicesMs: ["bulatan", "tangga", "labirin", "jalan lurus"],
+                    explanationEn: "These virtues are arranged like steps on a ladder, rising higher until they reach the coming of Elijah and the resurrection. (Pages 7-9)",
+                    explanationMs: "Nilai murni ini disusun seperti anak tangga, membolehkan kita naik lebih tinggi menuju kebangkitan orang mati. (Halaman 7-9)",
+                    hintEn: "Something you climb step-by-step to reach high branches.",
+                    hintMs: "Sesuatu yang anda panjat langkah demi langkah untuk mencapai tempat tinggi."
+                },
+                {
+                    type: "drag_drop",
+                    en: "According to Judaism, sort these steps on the Ladder of Virtues correctly:",
+                    ms: "Menurut agama Yahudi, susun langkah-langkah dalam Tangga Kebajikan ini dengan betul:",
+                    graphic: "ladder",
+                    categories: [
+                        { id: "lower_steps", nameEn: "Lower Steps (Initial)", nameMs: "Langkah Bawah (Permulaan)" },
+                        { id: "higher_steps", nameEn: "Higher Steps (Spiritual)", nameMs: "Langkah Atas (Kerohanian)" }
+                    ],
+                    items: [
+                        { textEn: "Promptness (Zehirut)", textMs: "Kesegeraan", categoryId: "lower_steps" },
+                        { textEn: "Cleanliness (Neqiyut)", textMs: "Kebersihan fizikal", categoryId: "lower_steps" },
+                        { textEn: "Humility (Anavah)", textMs: "Rendah diri / Tawaduk", categoryId: "higher_steps" },
+                        { textEn: "Fear of sin (Yirat Het)", textMs: "Takut kepada dosa", categoryId: "higher_steps" }
+                    ],
+                    explanationEn: "Promptness leads to cleanliness, cleanliness to purity, holiness, humility, fear of sin, and finally true piety and resurrection. (Pages 11-13)",
+                    explanationMs: "Kesegeraan membawa kepada kebersihan, kebersihan membawa kepada kemurnian, kekudusan, rendah diri, takut berdosa, dan akhirnya warak. (Halaman 11-13)",
+                    hintEn: "Physical and prompt actions are lower steps; deep heart attitudes are higher.",
+                    hintMs: "Tindakan fizikal dan kesegeraan adalah langkah bawah; sikap mendalam hati adalah langkah atas."
+                },
+                {
+                    type: "mcq",
+                    en: "According to Jewish sages, what does holiness (Qedushah) directly lead to?",
+                    ms: "Menurut para bijak pandai Yahudi, kekudusan (Qedushah) membawa secara langsung kepada apa?",
+                    graphic: "scroll",
+                    choices: [
+                        { textEn: "Humility (Anavah)", textMs: "Rendah diri / Tawaduk (Anavah)", correct: true },
+                        { textEn: "Fear of sin", textMs: "Ketakutan terhadap dosa", correct: false },
+                        { textEn: "The Holy Spirit", textMs: "Roh Kudus (Holy Spirit)", correct: false },
+                        { textEn: "Cleanliness", textMs: "Kebersihan fizikal", correct: false }
+                    ],
+                    explanationEn: "The ladder sequence is: '...purity to holiness, holiness to humility, humility to fear of sin...' (Page 13)",
+                    explanationMs: "Urutan tangga tersebut ialah: '...kemurnian kepada kekudusan, kekudusan kepada rendah diri, rendah diri kepada takut akan dosa...' (Halaman 13)",
+                    hintEn: "The step right after holiness is about lowering your ego.",
+                    hintMs: "Langkah sejurus selepas kekudusan adalah mengenai merendahkan ego diri."
+                },
+                {
+                    type: "mcq",
+                    en: "What represents the ultimate climax at the top of the Ladder of Virtues in Judaism?",
+                    ms: "Apakah kemuncak tertinggi di puncak Tangga Nilai Peribadi dalam agama Yahudi?",
+                    graphic: "ladder",
+                    choices: [
+                        { textEn: "The resurrection of the dead", textMs: "Kebangkitan semula orang yang telah mati", correct: true },
+                        { textEn: "Gaining complete worldly power", textMs: "Memperoleh kuasa politik duniawi yang lengkap", correct: false },
+                        { textEn: "Constructing a golden castle", textMs: "Membina istana emas yang megah", correct: false },
+                        { textEn: "Acquiring secret magical scripts", textMs: "Memiliki skrip sihir yang rahsia", correct: false }
+                    ],
+                    explanationEn: "The climb leads from cleanliness, holiness, up to the encounter with the Holy Spirit, and finally to the resurrection of the dead. (Page 13-15)",
+                    explanationMs: "Pendakian membawa daripada kebersihan, kekudusan, hingga pertemuan dengan Roh Kudus, dan akhirnya kebangkitan orang mati. (Halaman 13-15)",
+                    hintEn: "It is the physical restoration of life at the end of days.",
+                    hintMs: "Ia adalah pengembalian fizikal nyawa kepada jasad pada akhir zaman."
+                },
+                {
+                    type: "fill_blank",
+                    en: "Judaism teaches that clean hands mean little if the _____ is not clean too.",
+                    ms: "Agama Yahudi mengajar bahawa tangan yang bersih tidak bermakna sekiranya _____ tidak bersih juga.",
+                    graphic: "seed",
+                    blankValue: "heart",
+                    blankValueMs: "hati",
+                    choices: ["mind", "heart", "clothing", "house"],
+                    choicesMs: ["minda", "hati", "pakaian", "rumah"],
+                    explanationEn: "Mr. Eli emphasizes: 'But remember, Lili - what matters most is the heart behind every deed. Clean hands mean little if the heart is not clean too.' (Page 19)",
+                    explanationMs: "Mr. Eli menekankan: 'Ingat Lili - yang paling penting ialah hati di sebalik setiap perbuatan. Tangan bersih tiada makna jika hati kotor.' (Halaman 19)",
+                    hintEn: "The emotional and spiritual core of your intentions.",
+                    hintMs: "Teras emosi dan rohani niat anda."
+                },
+                {
+                    type: "matching",
+                    en: "According to Judaism, match these personal virtues to their descriptions:",
+                    ms: "Menurut agama Yahudi, padankan kebajikan peribadi ini dengan huraiannya:",
+                    graphic: "scroll",
+                    left: [
+                        { id: "p1", textEn: "Cleanliness", textMs: "Kebersihan" },
+                        { id: "p2", textEn: "Humility", textMs: "Rendah diri" },
+                        { id: "p3", textEn: "Holy Spirit", textMs: "Roh Kudus" }
+                    ],
+                    right: [
+                        { matchId: "p1", textEn: "Washing hands & outward care", textMs: "Membasuh tangan & penjagaan luar" },
+                        { matchId: "p2", textEn: "Letting go of pride and ego", textMs: "Melepaskan kesombongan & ego" },
+                        { matchId: "p3", textEn: "Leads to resurrection of dead", textMs: "Membawa kepada kebangkitan orang mati" }
+                    ],
+                    explanationEn: "Cleanliness begins with physical care (washing hands). Humility is lowering ego. The Holy Spirit leads to the resurrection. (Pages 5-15)",
+                    explanationMs: "Kebersihan bermula dengan penjagaan fizikal (basuh tangan). Rendah diri merendahkan ego. Roh Kudus membawa kepada kebangkitan. (Halaman 5-15)",
+                    hintEn: "The first physical step Mr. Eli does is washing hands.",
+                    hintMs: "Langkah fizikal pertama yang dilakukan oleh Mr. Eli ialah membasuh tangan."
+                },
+                {
+                    type: "mcq",
+                    en: "Judaism teaches that all personal virtues are tied to which major commandment?",
+                    ms: "Agama Yahudi mengajar bahawa semua kebajikan peribadi terikat kepada perintah besar yang mana?",
+                    graphic: "rainbow",
+                    choices: [
+                        { textEn: "'You shall love your neighbor as yourself' (Leviticus 19:18)", textMs: "'Kasihilah sesamamu manusia seperti dirimu sendiri' (Imamat 19:18)", correct: true },
+                        { textEn: "'Do not build any other towers'", textMs: "'Jangan membina menara lain'", correct: false },
+                        { textEn: "'Study strictly without sleep'", textMs: "'Belajarlah bersungguh-sungguh tanpa tidur'", correct: false },
+                        { textEn: "'Isolate your family from the world'", textMs: "'Asingkan keluargamu daripada dunia luar'", correct: false }
+                    ],
+                    explanationEn: "The right attitude and pure intention start with the commandment: 'You shall love your neighbor as yourself.' (Leviticus 19:18, Page 15)",
+                    explanationMs: "Sikap yang betul dan niat suci bermula dengan perintah: 'Kasihilah sesamamu manusia seperti dirimu sendiri.' (Imamat 19:18, Halaman 15)",
+                    hintEn: "It is often called the fundamental golden rule of love.",
+                    hintMs: "Ia sering dipanggil sebagai aturan emas asas dalam berkasih sayang."
+                },
+                {
+                    type: "fill_blank",
+                    en: "According to Jewish ethics, true love for our neighbor requires letting go of _____ and grudges.",
+                    ms: "Menurut etika Yahudi, kasih sayang sejati terhadap sesama manusia memerlukan kita melepaskan _____ dan dendam.",
+                    graphic: "seed",
+                    blankValue: "anger",
+                    blankValueMs: "kemarahan",
+                    choices: ["knowledge", "anger", "pride", "wealth"],
+                    choicesMs: ["ilmu", "kemarahan", "kemegahan", "kekayaan"],
+                    explanationEn: "The sages teach that true love for neighbors means letting go of anger, avoiding grudges, and speaking honestly. (Page 17)",
+                    explanationMs: "Para bijak pandai mengajar bahawa kasih sejati bermakna melepaskan kemarahan, mengelakkan dendam, dan bercakap jujur. (Halaman 17)",
+                    hintEn: "An intense emotional state of displeasure or hostility.",
+                    hintMs: "Keadaan emosi yang sangat tidak senang atau bermusuhan."
+                },
+                {
+                    type: "matching",
+                    en: "According to Judaism, match the moral step to its adjacent partner on the ladder:",
+                    ms: "Menurut agama Yahudi, padankan anak tangga moral dengan pasangan sebelahnya pada tangga tersebut:",
+                    graphic: "ladder",
+                    left: [
+                        { id: "o1", textEn: "Promptness leads to", textMs: "Kesegeraan membawa kepada" },
+                        { id: "o2", textEn: "Holiness leads to", textMs: "Kekudusan membawa kepada" },
+                        { id: "o3", textEn: "Fear of sin leads to", textMs: "Takut dosa membawa kepada" }
+                    ],
+                    right: [
+                        { matchId: "o1", textEn: "Cleanliness", textMs: "Kebersihan" },
+                        { matchId: "o2", textEn: "Humility", textMs: "Rendah diri" },
+                        { matchId: "o3", textEn: "True Piety", textMs: "Kewarakan sejati" }
+                    ],
+                    explanationEn: "The ladder progression: Promptness -> Cleanliness; Holiness -> Humility; Fear of Sin -> True Piety. (Pages 11-13)",
+                    explanationMs: "Perkembangan tangga: Kesegeraan -> Kebersihan; Kekudusan -> Rendah Diri; Takut Dosa -> Warak Sejati. (Halaman 11-13)",
+                    hintEn: "Cleanliness is immediately after promptness; piety is after fear of sin.",
+                    hintMs: "Kebersihan adalah sejurus selepas kesegeraan; kewarakan adalah selepas takut berdosa."
+                }
+            ],
+            4: [ // Good and Bad
+                {
+                    type: "mcq",
+                    en: "According to Judaism, how many total commandments (Mitzvot) were given to Moses?",
+                    ms: "Menurut agama Yahudi, berapakah jumlah keseluruhan perintah (Mitzvot) yang diberikan kepada Nabi Musa?",
+                    graphic: "scroll",
+                    choices: [
+                        { textEn: "613 commandments", textMs: "613 perintah keseluruhan", correct: true },
+                        { textEn: "10 commandments", textMs: "10 perintah sahaja", correct: false },
+                        { textEn: "365 commandments", textMs: "365 perintah sahaja", correct: false },
+                        { textEn: "248 commandments", textMs: "248 perintah sahaja", correct: false }
+                    ],
+                    explanationEn: "In Judaism, Moses was given 613 commandments to guide us in becoming godly people. (Page 11)",
+                    explanationMs: "Dalam ajaran Yahudi, Nabi Musa diberikan 613 perintah untuk membimbing kita menjadi orang yang bertakwa. (Halaman 11)",
+                    hintEn: "It is a three-digit number starting with 6.",
+                    hintMs: "Ia adalah nombor tiga digit yang bermula dengan angka 6."
+                },
+                {
+                    type: "matching",
+                    en: "According to Judaism, match these Mitzvot counts to their symbolic numbers:",
+                    ms: "Menurut agama Yahudi, padankan jumlah Mitzvot ini dengan simbol nombornya:",
+                    graphic: "scroll",
+                    left: [
+                        { id: "mt1", textEn: "365 (Negative)", textMs: "365 (Larangan Negatif)" },
+                        { id: "mt2", textEn: "248 (Positive)", textMs: "248 (Suruhan Positif)" },
+                        { id: "mt3", textEn: "613 (Total)", textMs: "613 (Jumlah Besar)" }
+                    ],
+                    right: [
+                        { matchId: "mt1", textEn: "Days in a year ('what not to do')", textMs: "Bilangan hari setahun ('larangan')" },
+                        { matchId: "mt2", textEn: "Parts of the human body ('what to do')", textMs: "Anggota tubuh manusia ('suruhan')" },
+                        { matchId: "mt3", textEn: "Complete Mitzvot given to Moses", textMs: "Keseluruhan Mitzvot untuk Nabi Musa" }
+                    ],
+                    explanationEn: "365 negative commands match days in a year; 248 positive commands match body parts; total is 613. (Page 13)",
+                    explanationMs: "365 larangan menyamai hari setahun; 248 suruhan menyamai anggota badan; jumlah besar ialah 613. (Halaman 13)",
+                    hintEn: "Think about the parts of a human body representing active suruhan (positive commands).",
+                    hintMs: "Fikirkan tentang bahagian anggota badan manusia yang mewakili suruhan aktif."
+                },
+                {
+                    type: "fill_blank",
+                    en: "Judaism teaches that the prophet Habakkuk reduced the entire moral law to a single core: 'The righteous shall live by his _____.'",
+                    ms: "Agama Yahudi mengajar bahawa nabi Habakuk meringkaskan seluruh hukum moral kepada satu teras: 'Orang yang benar akan hidup dengan _____.'",
+                    graphic: "seed",
+                    blankValue: "faith",
+                    blankValueMs: "iman / kepercayaan",
+                    choices: ["wealth", "faith", "arguing", "laws"],
+                    choicesMs: ["kekayaan", "iman / kepercayaan", "perdebatan", "undang-undang"],
+                    explanationEn: "Habakkuk came and reduced them to one core: 'The righteous shall live by his faith' (meaning confidence in God's providence). (Pages 19-21)",
+                    explanationMs: "Nabi Habakuk datang meringkaskannya kepada satu teras: 'Orang yang benar akan hidup dengan imannya' (keyakinan kepada takdir Tuhan). (Halaman 19-21)",
+                    hintEn: "The spiritual trust or absolute confidence in God's providence.",
+                    hintMs: "Kepercayaan rohani atau keyakinan mutlak kepada takdir Tuhan."
+                },
+                {
+                    type: "mcq",
+                    en: "According to Judaism, what are the three key principles summarized by the prophet Micah?",
+                    ms: "Menurut agama Yahudi, apakah tiga prinsip utama yang diringkaskan oleh nabi Mikha?",
+                    graphic: "scroll",
+                    choices: [
+                        { textEn: "To do justice, to love mercy, and to walk humbly with God", textMs: "Melakukan keadilan, menyayangi belas kasihan, dan berjalan rendah hati dengan Tuhan", correct: true },
+                        { textEn: "To accumulate wealth, build houses, and study scrolls", textMs: "Mengumpul kekayaan, membina rumah, dan mengkaji parlimen", correct: false },
+                        { textEn: "To enforce punishments, live in isolation, and fast daily", textMs: "Mengenakan hukuman berat, hidup terasing, dan berpuasa setiap hari", correct: false },
+                        { textEn: "To debate rules, build walls, and ignore strangers", textMs: "Mendebat undang-undang, membina tembok, dan mengabaikan orang asing", correct: false }
+                    ],
+                    explanationEn: "Micah reduced the commandments to three: 'To do justice, To love mercy, And to walk humbly with God.' (Page 17)",
+                    explanationMs: "Nabi Mikha meringkaskan perintah kepada tiga perkara: 'Melakukan keadilan, menyayangi belas kasihan, dan hidup rendah hati dengan Tuhan.' (Halaman 17)",
+                    hintEn: "Look for combinations of justice, mercy, and humility.",
+                    hintMs: "Cari gabungan keadilan, belas kasihan, dan sifat rendah hati."
+                },
+                {
+                    type: "drag_drop",
+                    en: "Judaism teaches that our moral actions represent either 'Good Seeds' or 'Bad Seeds'. Sort them:",
+                    ms: "Agama Yahudi mengajar bahawa tindakan moral kita mewakili sama ada 'Benih Baik' atau 'Benih Buruk'. Kelaskan ia:",
+                    graphic: "two-baskets",
+                    categories: [
+                        { id: "good_seeds_cat", nameEn: "Good Seeds", nameMs: "Benih Baik" },
+                        { id: "bad_seeds_cat", nameEn: "Bad Seeds", nameMs: "Benih Buruk" }
+                    ],
+                    items: [
+                        { textEn: "Confidence in Providence", textMs: "Keyakinan kepada Takdir Tuhan", categoryId: "good_seeds_cat" },
+                        { textEn: "Walking Humbly", textMs: "Berjalan Rendah Hati", categoryId: "good_seeds_cat" },
+                        { textEn: "Gossip and Slander", textMs: "Mengumpat & Membawang", categoryId: "bad_seeds_cat" },
+                        { textEn: "Selfishness & Pride", textMs: "Sifat Penting Diri & Sombong", categoryId: "bad_seeds_cat" }
+                    ],
+                    explanationEn: "Good character (humility, trust) comes from nurturing good seeds. Bad seeds like pride, gossip, and arrogance poison the garden of character. (Page 21-25)",
+                    explanationMs: "Karakter murni (tawaduk, percaya) bermula dengan menyemai benih baik. Benih buruk seperti sombong dan mengumpat meracuni hati. (Halaman 21-25)",
+                    hintEn: "Gossip and pride are negative seeds that damage character.",
+                    hintMs: "Sifat mengumpat dan sombong ialah benih negatif yang merosakkan karakter."
+                },
+                {
+                    type: "mcq",
+                    en: "According to Judaism, what are the three cardinal sins representing extreme bad character?",
+                    ms: "Menurut agama Yahudi, apakah tiga dosa utama yang mewakili karakter moral yang sangat buruk?",
+                    graphic: "scroll",
+                    choices: [
+                        { textEn: "Idolatry, fornication (immorality), and murder", textMs: "Penyembahan berhala, zina (maksiat), dan pembunuhan", correct: true },
+                        { textEn: "Stealing bread, missing prayers, and speaking loudly", textMs: "Mencuri roti, tertinggal doa, dan bercakap dengan lantang", correct: false },
+                        { textEn: "Planting weeds, traveling on Sabbath, and forgetting tools", textMs: "Menanam rumpai, mengembara pada hari Sabat, dan melupakan alat perkakas", correct: false },
+                        { textEn: "Refusing inheritance, asking for charity, and studying", textMs: "Menolak harta warisan, meminta sedekah, dan rajin belajar", correct: false }
+                    ],
+                    explanationEn: "Selfishness, arrogance and pride lead to terrible things. Above all else, idolatry, fornication, and murder represent the cardinal sins. (Page 25)",
+                    explanationMs: "Sifat mementingkan diri dan sombong membawa perkara buruk. Terutamanya, syirik berhala, zina, dan membunuh adalah dosa utama. (Halaman 25)",
+                    hintEn: "These involve worshiping false deities, sexual immorality, and taking human lives.",
+                    hintMs: "Ini termasuk menyembah berhala, pencabulan seksual, dan meragut nyawa manusia."
+                },
+                {
+                    type: "fill_blank",
+                    en: "Judaism teaches that the most dangerous of all everyday sins is _____, because it feels small but poisons hearts.",
+                    ms: "Agama Yahudi mengajar bahawa dosa harian yang paling berbahaya ialah _____, kerana ia dirasakan kecil tetapi meracuni hati.",
+                    graphic: "seed",
+                    blankValue: "gossip",
+                    blankValueMs: "mengumpat",
+                    choices: ["pride", "gossip", "idolatry", "murder"],
+                    choicesMs: ["sombong", "mengumpat", "syirik", "membunuh"],
+                    explanationEn: "Gossip (Lashon Hara) is highly dangerous because it feels small and easy to do, yet poisons hearts and divides people. (Page 25)",
+                    explanationMs: "Mengumpat (Lashon Hara) sangat bahaya kerana dirasa remeh dan mudah dilakukan, namun ia meracuni hati serta memecahbelahkan manusia. (Halaman 25)",
+                    hintEn: "Talking behind people's backs to damage their reputation.",
+                    hintMs: "Bercakap di belakang orang lain untuk merosakkan nama baik mereka."
+                },
+                {
+                    type: "mcq",
+                    en: "According to Jewish ethics, why is the rejection of the Torah considered unforgivable?",
+                    ms: "Menurut etika Yahudi, mengapakah tindakan menolak Kitab Taurat dianggap sebagai dosa yang tidak boleh dimaafkan?",
+                    graphic: "scroll",
+                    choices: [
+                        { textEn: "Because the Torah is the light to know right from wrong; rejecting it removes all moral direction", textMs: "Kerana Taurat ialah cahaya panduan moral; menolaknya menghilangkan semua arah panduan hidup yang betul", correct: true },
+                        { textEn: "Because the physical scroll is highly sacred and expensive", textMs: "Kerana tatal fizikalnya adalah sangat suci dan mahal harganya", correct: false },
+                        { textEn: "Because the rabbis declared it in modern courts", textMs: "Kerana para rabi telah menetapkannya di mahkamah moden", correct: false },
+                        { textEn: "Because it harms the economic well-being of the state", textMs: "Kerana ia menjejaskan kebajikan ekonomi negara", correct: false }
+                    ],
+                    explanationEn: "Torah is our guide to knowing God's will. When someone rejects it, they turn away from light, which is the root of every other sin. (Page 27)",
+                    explanationMs: "Taurat ialah panduan mengenal kehendak Tuhan. Menolaknya bermakna berpaling daripada cahaya, yang menjadi akar kepada setiap dosa. (Halaman 27)",
+                    hintEn: "Rejecting the guide means you lose the ability to distinguish good from bad.",
+                    hintMs: "Menolak panduan bermaksud anda kehilangan keupayaan untuk membezakan baik daripada buruk."
+                },
+                {
+                    type: "matching",
+                    en: "According to Judaism, match these moral summaries to the respective prophets:",
+                    ms: "Menurut agama Yahudi, padankan ringkasan moral ini dengan nabi-nabi yang menyatakannya:",
+                    graphic: "scroll",
+                    left: [
+                        { id: "pr1", textEn: "Reduced 613 to Eleven", textMs: "Meringkaskan 613 kepada Sebelas" },
+                        { id: "pr2", textEn: "Reduced 613 to Three", textMs: "Meringkaskan 613 kepada Tiga" },
+                        { id: "pr3", textEn: "Reduced 613 to One", textMs: "Meringkaskan 613 kepada Satu" }
+                    ],
+                    right: [
+                        { matchId: "pr1", textEn: "David", textMs: "Nabi Daud (David)" },
+                        { matchId: "pr2", textEn: "Micah", textMs: "Nabi Mikha (Micah)" },
+                        { matchId: "pr3", textEn: "Amos / Habakkuk", textMs: "Nabi Amos / Habakuk" }
+                    ],
+                    explanationEn: "David reduced the commands to 11; Micah reduced them to 3 (do justice, walk humbly); Amos reduced to 1 (Seek Me and live). (Pages 17-19)",
+                    explanationMs: "Daud meringkaskannya kepada 11; Mikha kepada 3 (buat adil, rendah hati); Amos kepada 1 (Cari Aku dan hidup). (Halaman 17-19)",
+                    hintEn: "The prophet who said 'Seek Me and live' is Amos.",
+                    hintMs: "Nabi yang menyatakan 'Cari Aku dan hiduplah' ialah Amos."
+                },
+                {
+                    type: "matching",
+                    en: "According to Judaism, match the moral action to its spiritual description:",
+                    ms: "Menurut agama Yahudi, padankan tindakan moral dengan huraian rohaninya:",
+                    graphic: "scroll",
+                    left: [
+                        { id: "ma1", textEn: "Studying the Torah closely", textMs: "Mempelajari Taurat dengan teliti" },
+                        { id: "ma2", textEn: "Gossip and slander", textMs: "Sifat mengumpat & fitnah" },
+                        { id: "ma3", textEn: "Idolatry and murder", textMs: "Syirik berhala & membunuh" }
+                    ],
+                    right: [
+                        { matchId: "ma1", textEn: "The ultimate antidote to bad attitude", textMs: "Penawar utama terhadap sikap yang buruk" },
+                        { matchId: "ma2", textEn: "Wounds deeper than physical weapons", textMs: "Melukai lebih dalam daripada senjata fizikal" },
+                        { matchId: "ma3", textEn: "Represent the unforgivable cardinal sins", textMs: "Mewakili dosa-dosa utama yang amat berat" }
+                    ],
+                    explanationEn: "Studying Torah is the antidote. Gossip wounds deeper than weapons. Idolatry and murder are cardinal sins. (Pages 25-31)",
+                    explanationMs: "Mengkaji Taurat ialah penawar. Mengumpat melukai lebih dalam daripada senjata. Syirik dan membunuh ialah dosa utama. (Halaman 25-31)",
+                    hintEn: "The ultimate antidote is connected to close learning of the scriptures.",
+                    hintMs: "Penawar utama berkait rapat dengan pembelajaran kitab suci secara mendalam."
+                }
+            ]
+        };
+
+        let activeBook = 1;
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let incorrectStreak = 0;
+        let selectedAnswers = []; 
+        let highScores = JSON.parse(localStorage.getItem('jewish_ethics_high_scores')) || [
+            { name: "Ali Bin Ahmad", score: 90, date: "2026-06-12" },
+            { name: "Siti Nurhaliza", score: 80, date: "2026-06-11" },
+            { name: "Tan Ka Wei", score: 70, date: "2026-06-10" }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLeaderboard();
+            backToMainMenu();
+        });
+
+        function renderLeaderboard() {
+            const table = document.getElementById('leaderboard-table');
+            highScores.sort((a, b) => b.score - a.score);
+            const topScores = highScores.slice(0, 5);
+            table.innerHTML = topScores.map((entry, idx) => `
+                <div class="flex items-center justify-between bg-white border-2 border-black p-2.5 rounded-xl shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-amber-900">${idx + 1}.</span>
+                        <span class="font-extrabold text-slate-800">${escapeHtml(entry.name)}</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-gray-400 font-semibold">${entry.date}</span>
+                        <span class="bg-yellow-300 border border-black px-2 py-0.5 rounded-lg text-xs font-black">⭐ ${entry.score} pts</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function backToMainMenu() {
+            playSound('click');
+            document.getElementById('screen-main-menu').classList.remove('hidden');
+            document.getElementById('screen-gameplay').classList.add('hidden');
+            document.getElementById('screen-feedback').classList.add('hidden');
+            document.getElementById('screen-book-completed').classList.add('hidden');
+            document.getElementById('modal-try-again').classList.add('hidden');
+            document.getElementById('global-back-btn').classList.add('hidden'); 
+            stopCelebration();
+        }
+
+        function startBookQuiz(bookNum) {
+            playSound('click');
+            startBgMusic(); 
+            activeBook = bookNum;
+            currentQuestionIdx = 0;
+            score = 0;
+            incorrectStreak = 0;
+
+            document.getElementById('hud-score').innerText = `Score: ${score}`;
+            document.getElementById('screen-main-menu').classList.add('hidden');
+            document.getElementById('screen-gameplay').classList.remove('hidden');
+            document.getElementById('global-back-btn').classList.remove('hidden'); 
+
+            const badges = {
+                1: { icon: "🌱", title: "Human Nature & Purpose of Life", color: "bg-sky-200 text-sky-800 border-sky-500", label: "Human Nature & Purpose of Life" },
+                2: { icon: "🤝", title: "The Social Virtues", color: "bg-emerald-200 text-emerald-800 border-emerald-500", label: "The Social Virtues" },
+                3: { icon: "🧗", title: "Personal Virtue", color: "bg-amber-200 text-amber-800 border-amber-500", label: "Personal Virtue" },
+                4: { icon: "⚖️", title: "Good and Bad", color: "bg-rose-200 text-rose-800 border-rose-500", label: "Good and Bad" }
+            };
+
+            const info = badges[bookNum];
+            document.getElementById('game-book-icon').innerText = info.icon;
+            document.getElementById('game-book-title').innerText = info.title;
+            document.getElementById('game-book-badge').innerText = info.label;
+            document.getElementById('game-book-badge').className = `text-xs font-bold px-2.5 py-0.5 rounded-full border ${info.color}`;
+
+            loadQuestion();
+        }
+
+        // Selected states for tactile/tap-to-categorize fallback
+        let selectedDragCardId = null;
+
+        function loadQuestion() {
+            stopCelebration();
+            document.getElementById('screen-feedback').classList.add('hidden');
+            document.getElementById('screen-gameplay').classList.remove('hidden');
+
+            const questions = ALL_QUESTIONS[activeBook];
+            const q = questions[currentQuestionIdx];
+
+            const total = questions.length;
+            const progressPercent = Math.round(((currentQuestionIdx) / total) * 100);
+            document.getElementById('hud-question-number').innerText = `Question ${currentQuestionIdx + 1} of ${total}`;
+            document.getElementById('hud-percent').innerText = `${progressPercent}% Completed`;
+            document.getElementById('hud-progress-bar').style.width = `${progressPercent || 5}%`;
+
+            document.getElementById('question-text-en').innerText = q.en;
+            document.getElementById('question-text-ms').innerText = q.ms;
+
+            renderSvgGraphic(q.graphic);
+
+            const container = document.getElementById('interactive-answer-area');
+            container.innerHTML = ""; 
+
+            if (q.type === 'mcq') {
+                const shuffledChoices = [...q.choices].sort(() => Math.random() - 0.5);
+                const grid = document.createElement('div');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 mt-2";
+                
+                shuffledChoices.forEach((choice, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "neo-brutalist-btn bg-amber-50 hover:bg-amber-100 text-left p-4 rounded-2xl flex items-start gap-3 transition-all";
+                    btn.onclick = () => checkChoice(choice.correct, q);
+                    btn.innerHTML = `
+                        <span class="bg-black text-white font-extrabold w-7 h-7 rounded-full flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <div>
+                            <span class="font-bold text-slate-900 block text-md leading-tight">${choice.textEn}</span>
+                            <span class="text-xs italic text-slate-600 font-semibold block mt-1">${choice.textMs}</span>
+                        </div>
+                    `;
+                    grid.appendChild(btn);
+                });
+                container.appendChild(grid);
+
+            } else if (q.type === 'fill_blank') {
+                // STYLE 4: Tactile Tap-to-Fill-in-the-Blank with floating words
+                const fbContainer = document.createElement('div');
+                fbContainer.className = "space-y-6 mt-2 text-center";
+
+                // Sentence display with slot
+                const sentenceBox = document.createElement('div');
+                sentenceBox.className = "bg-slate-50 border-3 border-black p-6 rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] inline-block mx-auto min-w-[280px] max-w-full text-center";
+                
+                // Construct bilingual blank template
+                const englishSentence = q.en.replace("_____", `<span id="fb-slot-en" class="inline-block border-b-4 border-dashed border-indigo-600 px-4 text-indigo-700 font-black bg-indigo-50/50 rounded-lg py-1 min-w-[120px] text-center">[ Choose Below / Pilih Di Bawah ]</span>`);
+                const malaySentence = q.ms.replace("_____", `<span id="fb-slot-ms" class="inline-block border-b-2 border-dashed border-slate-600 px-4 text-slate-800 font-bold bg-slate-100 rounded-lg py-0.5 min-w-[100px] text-center">[ ... ]</span>`);
+
+                sentenceBox.innerHTML = `
+                    <div class="text-lg font-bold text-slate-800 leading-relaxed mb-4">${englishSentence}</div>
+                    <div class="text-sm italic text-slate-600 font-semibold leading-relaxed border-t border-slate-200 pt-3">${malaySentence}</div>
+                `;
+                fbContainer.appendChild(sentenceBox);
+
+                // Option Word Badges
+                const optionBox = document.createElement('div');
+                optionBox.className = "flex flex-wrap justify-center gap-3 max-w-xl mx-auto";
+
+                // Map option buttons
+                q.choices.forEach((opt, idx) => {
+                    const optBtn = document.createElement('button');
+                    optBtn.className = "neo-brutalist-btn bg-white hover:bg-amber-100 text-black font-bold px-4 py-2.5 rounded-xl text-sm flex flex-col items-center transition-all";
+                    optBtn.onclick = () => {
+                        playSound('click');
+                        const isCorrect = (opt === q.blankValue);
+                        
+                        // Update temporary view values inside paragraph slots
+                        document.getElementById('fb-slot-en').innerText = opt;
+                        document.getElementById('fb-slot-ms').innerText = q.choicesMs[idx];
+
+                        // Trigger check immediately
+                        setTimeout(() => {
+                            checkChoice(isCorrect, q);
+                        }, 500);
+                    };
+                    optBtn.innerHTML = `
+                        <span class="text-slate-900 block font-bold">${opt}</span>
+                        <span class="text-[10px] italic text-slate-500 block">${q.choicesMs[idx]}</span>
+                    `;
+                    optionBox.appendChild(optBtn);
+                });
+                fbContainer.appendChild(optionBox);
+                container.appendChild(fbContainer);
+
+            } else if (q.type === 'drag_drop') {
+                // STYLE 2: DRAG & DROP / Tactile Tap-to-Categorize (100% bug-free mobile layout)
+                const ddContainer = document.createElement('div');
+                ddContainer.className = "space-y-6 mt-2";
+
+                const instruction = document.createElement('div');
+                instruction.className = "text-center bg-sky-50 border border-sky-200 p-2.5 rounded-xl text-xs font-bold text-sky-800";
+                instruction.innerHTML = `
+                    <p><i class="fa-solid fa-circle-info"></i> <strong>How to play:</strong> Drag cards into correct baskets <strong>OR</strong> tap a card (lights up yellow) and then tap the target basket!</p>
+                    <p class="italic text-sky-700"><strong>Cara bermain:</strong> Heret kad ke dalam bakul <strong>ATAU</strong> ketik mana-mana kad (menyala kuning) dan ketik bakul sasaran!</p>
+                `;
+                ddContainer.appendChild(instruction);
+
+                const workArea = document.createElement('div');
+                workArea.className = "grid grid-cols-1 md:grid-cols-12 gap-6";
+
+                // Items list (Left)
+                const leftCol = document.createElement('div');
+                leftCol.className = "md:col-span-5 bg-slate-50 border-2 border-black p-4 rounded-2xl space-y-3 min-h-[180px] flex flex-col justify-center";
+                leftCol.id = "dd-items-source";
+
+                const shuffledItems = [...q.items].sort(() => Math.random() - 0.5);
+                shuffledItems.forEach((item, index) => {
+                    const card = document.createElement('div');
+                    card.className = "bg-white border-2 border-black p-3 rounded-xl shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer active:cursor-grabbing hover:bg-amber-50 transition-all duration-150";
+                    card.draggable = true;
+                    card.id = `dd-card-${index}`;
+                    card.dataset.targetCategory = item.categoryId;
+                    card.innerHTML = `
+                        <div class="flex items-center gap-2 pointer-events-none">
+                            <i class="fa-solid fa-grip-vertical text-slate-400"></i>
+                            <div>
+                                <span class="font-bold text-xs md:text-sm text-slate-800 block">${item.textEn}</span>
+                                <span class="text-[11px] italic text-slate-600 font-semibold block">${item.textMs}</span>
+                            </div>
+                        </div>
+                    `;
+
+                    // Dragstart
+                    card.addEventListener('dragstart', (e) => {
+                        e.dataTransfer.setData('text/plain', card.id);
+                        initAudio();
+                    });
+
+                    // Mobile Tap Fallback
+                    card.onclick = (e) => {
+                        playSound('click');
+                        document.querySelectorAll('#dd-items-source div').forEach(c => {
+                            c.classList.remove('bg-yellow-200', 'border-yellow-500', 'scale-105');
+                        });
+                        selectedDragCardId = card.id;
+                        card.classList.add('bg-yellow-200', 'border-yellow-500', 'scale-105');
+                    };
+
+                    leftCol.appendChild(card);
+                });
+
+                // Targets (Right)
+                const rightCol = document.createElement('div');
+                rightCol.className = "md:col-span-7 space-y-4 flex flex-col justify-between";
+
+                q.categories.forEach(cat => {
+                    const target = document.createElement('div');
+                    target.className = "border-2 border-black rounded-2xl p-4 bg-amber-50/50 flex flex-col justify-between min-h-[100px] transition-all cursor-pointer hover:bg-amber-100/50";
+                    target.dataset.catId = cat.id;
+                    target.innerHTML = `
+                        <div class="border-b border-black/10 pb-2 mb-2 pointer-events-none">
+                            <span class="font-black text-sm text-amber-950 uppercase block">${cat.nameEn}</span>
+                            <span class="text-xs italic text-amber-800 font-bold block">${cat.nameMs}</span>
+                        </div>
+                        <div class="dd-dropzone border-2 border-dashed border-slate-300 rounded-xl p-3 min-h-[60px] flex flex-wrap gap-2 items-center justify-center bg-white" data-cat-id="${cat.id}">
+                            <p class="text-[11px] text-gray-400 font-semibold pointer-events-none drop-prompt">Drop / Tap here to place (Letak di sini)</p>
+                        </div>
+                    `;
+
+                    const dropzone = target.querySelector('.dd-dropzone');
+                    
+                    // Fallback Click action
+                    target.onclick = () => {
+                        if (selectedDragCardId) {
+                            const cardEl = document.getElementById(selectedDragCardId);
+                            if (cardEl && cardEl.dataset.targetCategory === cat.id) {
+                                // Correct placement!
+                                playSound('click');
+                                const prompt = dropzone.querySelector('.drop-prompt');
+                                if (prompt) prompt.remove();
+
+                                cardEl.draggable = false;
+                                cardEl.onclick = null; // lock clicks
+                                cardEl.className = "bg-emerald-50 border-2 border-emerald-500 text-emerald-800 p-2 rounded-lg text-xs font-bold";
+                                dropzone.appendChild(cardEl);
+                                selectedDragCardId = null;
+
+                                // Check if completed
+                                const itemsLeft = leftCol.querySelectorAll('[draggable="true"]');
+                                if (itemsLeft.length === 0) {
+                                    triggerCorrectFeedback(q);
+                                }
+                            } else {
+                                // Wrong placement!
+                                target.classList.add('shake-element');
+                                setTimeout(() => target.classList.remove('shake-element'), 500);
+                                triggerIncorrectFeedback(q);
+                            }
+                        }
+                    };
+
+                    // Standard drag listeners
+                    dropzone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        dropzone.classList.add('drag-over');
+                    });
+                    dropzone.addEventListener('dragleave', () => {
+                        dropzone.classList.remove('drag-over');
+                    });
+                    dropzone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        dropzone.classList.remove('drag-over');
+                        const cardId = e.dataTransfer.getData('text/plain');
+                        const cardEl = document.getElementById(cardId);
+                        if (!cardEl) return;
+
+                        if (cardEl.dataset.targetCategory === cat.id) {
+                            playSound('click');
+                            const prompt = dropzone.querySelector('.drop-prompt');
+                            if (prompt) prompt.remove();
+
+                            cardEl.draggable = false;
+                            cardEl.onclick = null;
+                            cardEl.className = "bg-emerald-50 border-2 border-emerald-500 text-emerald-800 p-2 rounded-lg text-xs font-bold";
+                            dropzone.appendChild(cardEl);
+
+                            const itemsLeft = leftCol.querySelectorAll('[draggable="true"]');
+                            if (itemsLeft.length === 0) {
+                                triggerCorrectFeedback(q);
+                            }
+                        } else {
+                            triggerIncorrectFeedback(q);
+                        }
+                    });
+
+                    rightCol.appendChild(target);
+                });
+
+                workArea.appendChild(leftCol);
+                workArea.appendChild(rightCol);
+                ddContainer.appendChild(workArea);
+                container.appendChild(ddContainer);
+
+            } else if (q.type === 'matching') {
+                // STYLE 3: HIGH-AESTHETIC SYNCED COLUMN MATCHING
+                const matchContainer = document.createElement('div');
+                matchContainer.className = "space-y-4 mt-2";
+
+                const matchInstruction = document.createElement('div');
+                matchInstruction.className = "text-center bg-indigo-50 border border-indigo-200 p-2 text-xs font-bold text-indigo-800 rounded-xl";
+                matchInstruction.innerHTML = `
+                    <p><i class="fa-solid fa-hand-pointer animate-pulse"></i> Tap a card in Column 1, then select its partner in Column 2!</p>
+                    <p class="italic text-indigo-700">Ketik satu kad dalam Kolum 1, kemudian pilih pasangannya yang betul dalam Kolum 2!</p>
+                `;
+                matchContainer.appendChild(matchInstruction);
+
+                const colsGrid = document.createElement('div');
+                colsGrid.className = "grid grid-cols-1 md:grid-cols-2 gap-6";
+
+                // Column 1
+                const leftColumnEl = document.createElement('div');
+                leftColumnEl.className = "space-y-3";
+                const shuffledLeft = [...q.left].sort(() => Math.random() - 0.5);
+                shuffledLeft.forEach(lItem => {
+                    const el = document.createElement('button');
+                    el.id = `match-left-${lItem.id}`;
+                    el.className = "match-btn w-full text-left p-3.5 border-2 border-black rounded-xl bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all font-bold text-slate-800 flex flex-col";
+                    el.onclick = () => selectMatch('left', lItem.id);
+                    el.innerHTML = `
+                        <span class="text-xs md:text-sm block">${lItem.textEn}</span>
+                        <span class="text-[11px] italic text-slate-500 font-semibold mt-0.5 block">${lItem.textMs}</span>
+                    `;
+                    leftColumnEl.appendChild(el);
+                });
+
+                // Column 2
+                const rightColumnEl = document.createElement('div');
+                rightColumnEl.className = "space-y-3";
+                const shuffledRight = [...q.right].sort(() => Math.random() - 0.5);
+                shuffledRight.forEach(rItem => {
+                    const el = document.createElement('button');
+                    el.id = `match-right-${rItem.matchId}`;
+                    el.className = "match-btn w-full text-left p-3.5 border-2 border-black rounded-xl bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all font-bold text-slate-800 flex flex-col";
+                    el.onclick = () => selectMatch('right', rItem.matchId);
+                    el.innerHTML = `
+                        <span class="text-xs md:text-sm block">${rItem.textEn}</span>
+                        <span class="text-[11px] italic text-slate-500 font-semibold mt-0.5 block">${rItem.textMs}</span>
+                    `;
+                    rightColumnEl.appendChild(el);
+                });
+
+                colsGrid.appendChild(leftColumnEl);
+                colsGrid.appendChild(rightColumnEl);
+                matchContainer.appendChild(colsGrid);
+                container.appendChild(matchContainer);
+
+                selectedLeftId = null;
+                selectedRightId = null;
+                matchedPairsCount = 0;
+                totalMatchingPairs = q.left.length;
+            }
+        }
+
+        let selectedLeftId = null;
+        let selectedRightId = null;
+        let matchedPairsCount = 0;
+        let totalMatchingPairs = 0;
+
+        function selectMatch(side, id) {
+            playSound('click');
+            if (side === 'left') {
+                document.querySelectorAll('[id^="match-left-"]').forEach(el => {
+                    if (!el.disabled) {
+                        el.className = "match-btn w-full text-left p-3.5 border-2 border-black rounded-xl bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-slate-800 flex flex-col";
+                    }
+                });
+                selectedLeftId = id;
+                const activeEl = document.getElementById(`match-left-${id}`);
+                activeEl.className = "match-btn w-full text-left p-3.5 border-3 border-indigo-600 rounded-xl bg-indigo-50 font-bold text-indigo-900 shadow-[2px_2px_0px_0px_rgba(79,70,229,1)] flex flex-col";
+            } else {
+                document.querySelectorAll('[id^="match-right-"]').forEach(el => {
+                    if (!el.disabled) {
+                        el.className = "match-btn w-full text-left p-3.5 border-2 border-black rounded-xl bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-slate-800 flex flex-col";
+                    }
+                });
+                selectedRightId = id;
+                const activeEl = document.getElementById(`match-right-${id}`);
+                activeEl.className = "match-btn w-full text-left p-3.5 border-3 border-indigo-600 rounded-xl bg-indigo-50 font-bold text-indigo-900 shadow-[2px_2px_0px_0px_rgba(79,70,229,1)] flex flex-col";
+            }
+
+            if (selectedLeftId !== null && selectedRightId !== null) {
+                const q = ALL_QUESTIONS[activeBook][currentQuestionIdx];
+                if (selectedLeftId === selectedRightId) {
+                    // Match Success!
+                    playSound('click');
+                    const leftEl = document.getElementById(`match-left-${selectedLeftId}`);
+                    const rightEl = document.getElementById(`match-right-${selectedRightId}`);
+
+                    leftEl.disabled = true;
+                    rightEl.disabled = true;
+
+                    leftEl.className = "w-full text-left p-3.5 border-2 border-emerald-500 rounded-xl bg-emerald-50 font-bold text-emerald-800 opacity-60 flex flex-col pointer-events-none";
+                    rightEl.className = "w-full text-left p-3.5 border-2 border-emerald-500 rounded-xl bg-emerald-50 font-bold text-emerald-800 opacity-60 flex flex-col pointer-events-none";
+
+                    matchedPairsCount++;
+                    selectedLeftId = null;
+                    selectedRightId = null;
+
+                    if (matchedPairsCount === totalMatchingPairs) {
+                        triggerCorrectFeedback(q);
+                    }
+                } else {
+                    // Wrong Match Shake feedback
+                    const leftEl = document.getElementById(`match-left-${selectedLeftId}`);
+                    const rightEl = document.getElementById(`match-right-${selectedRightId}`);
+                    leftEl.classList.add('shake-element');
+                    rightEl.classList.add('shake-element');
+                    
+                    triggerIncorrectFeedback(q);
+                    
+                    setTimeout(() => {
+                        leftEl.classList.remove('shake-element');
+                        rightEl.classList.remove('shake-element');
+                        document.querySelectorAll('.match-btn').forEach(el => {
+                            if (!el.disabled) {
+                                el.className = "match-btn w-full text-left p-3.5 border-2 border-black rounded-xl bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-slate-800 flex flex-col";
+                            }
+                        });
+                        selectedLeftId = null;
+                        selectedRightId = null;
+                    }, 500);
+                }
+            }
+        }
+
+        function checkChoice(isCorrect, questionObj) {
+            if (isCorrect) {
+                triggerCorrectFeedback(questionObj);
+            } else {
+                triggerIncorrectFeedback(questionObj);
+            }
+        }
+
+        function triggerCorrectFeedback(q) {
+            playSound('correct');
+            startCelebration();
+            score += 10;
+            incorrectStreak = 0;
+            document.getElementById('hud-score').innerText = `Score: ${score}`;
+
+            document.getElementById('explanation-text-en').innerText = q.explanationEn;
+            document.getElementById('explanation-text-ms').innerText = q.explanationMs;
+
+            document.getElementById('screen-gameplay').classList.add('hidden');
+            document.getElementById('screen-feedback').classList.remove('hidden');
+        }
+
+        function triggerIncorrectFeedback(q) {
+            playSound('wrong');
+            incorrectStreak++;
+            document.getElementById('hint-text-en').innerText = q.hintEn;
+            document.getElementById('hint-text-ms').innerText = q.hintMs;
+            document.getElementById('modal-try-again').classList.remove('hidden');
+        }
+
+        function closeTryAgainModal() {
+            playSound('click');
+            document.getElementById('modal-try-again').classList.add('hidden');
+        }
+
+        function showHintTrigger() {
+            playSound('click');
+            const q = ALL_QUESTIONS[activeBook][currentQuestionIdx];
+            document.getElementById('hint-text-en').innerText = q.hintEn;
+            document.getElementById('hint-text-ms').innerText = q.hintMs;
+            document.getElementById('modal-try-again').classList.remove('hidden');
+        }
+
+        function advanceToNextQuestion() {
+            playSound('click');
+            const questions = ALL_QUESTIONS[activeBook];
+            if (currentQuestionIdx < questions.length - 1) {
+                currentQuestionIdx++;
+                loadQuestion();
+            } else {
+                playSound('fanfare');
+                startCelebration();
+                document.getElementById('screen-feedback').classList.add('hidden');
+                document.getElementById('screen-gameplay').classList.add('hidden');
+                document.getElementById('screen-book-completed').classList.remove('hidden');
+
+                document.getElementById('complete-score').innerText = `${score} / 100`;
+                const accuracy = Math.max(100 - (incorrectStreak * 5), 30);
+                document.getElementById('complete-accuracy').innerText = `${accuracy}%`;
+                document.getElementById('player-name-input').value = "";
+            }
+        }
+
+        function submitHighScore() {
+            playSound('click');
+            const nameInput = document.getElementById('player-name-input').value.trim();
+            const finalName = nameInput || "Anonymous Scholar";
+            
+            const today = new Date().toISOString().split('T')[0];
+            highScores.push({
+                name: finalName,
+                score: score,
+                date: today
+            });
+
+            localStorage.setItem('jewish_ethics_high_scores', JSON.stringify(highScores));
+            renderLeaderboard();
+            backToMainMenu();
+        }
+
+        // VECTOR SVG DRAWING ENGINE
+        function renderSvgGraphic(key) {
+            const container = document.getElementById('svg-graphic-container');
+            container.innerHTML = "";
+
+            let svgMarkup = "";
+
+            if (key === 'image-god' || key === 'virtue-vice' || key === 'letgo') {
+                svgMarkup = `
+                    <svg viewBox="0 0 400 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff4e50" />
+                                <stop offset="100%" stop-color="#f9d423" />
+                            </linearGradient>
+                            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ecfdf5" />
+                                <stop offset="100%" stop-color="#a7f3d0" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#skyGrad)" rx="16"/>
+                        <g transform="translate(20, 110)">
+                            <path d="M0,40 Q20,10 40,40 Z" fill="#10b981" opacity="0.8"/>
+                            <path d="M20,40 Q40,0 60,40 Z" fill="#059669" opacity="0.9"/>
+                        </g>
+                        <g transform="translate(320, 110)">
+                            <path d="M0,40 Q20,10 40,40 Z" fill="#10b981" opacity="0.8"/>
+                            <path d="M20,40 Q40,0 60,40 Z" fill="#059669" opacity="0.9"/>
+                        </g>
+                        <g transform="translate(200, 70)" class="floating">
+                            <circle cx="0" cy="0" r="45" fill="#ffffff" opacity="0.6" filter="drop-shadow(0px 4px 6px rgba(0,0,0,0.15))"/>
+                            <path d="M 0 -15 C 0 -30, 20 -35, 20 -20 C 20 -5, 0 10, 0 10 C 0 10, -20 -5, -20 -20 C -20 -35, 0 -30, 0 -15 Z" fill="url(#heartGrad)" stroke="#000" stroke-width="2"/>
+                            <path d="M -30 15 L 30 15 M 0 15 L 0 35 M -30 15 L -30 25 M 30 15 L 30 25" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                            <text x="-40" y="-20" font-size="18">✨</text>
+                            <text x="25" y="0" font-size="18">✨</text>
+                        </g>
+                    </svg>
+                `;
+            } else if (key === 'seed' || key === 'pos-body' || key === 'neg-days' || key === 'good-seeds' || key === 'two-baskets') {
+                svgMarkup = `
+                    <svg viewBox="0 0 400 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#34d399" />
+                                <stop offset="100%" stop-color="#059669" />
+                            </linearGradient>
+                            <linearGradient id="badGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f87171" />
+                                <stop offset="100%" stop-color="#b91c1c" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="100%" fill="#fff7ed" rx="16"/>
+                        <g transform="translate(40, 25)">
+                            <rect x="0" y="30" width="130" height="85" rx="12" fill="url(#goodGrad)" stroke="#000" stroke-width="3"/>
+                            <path d="M 0 50 Q 65 30 130 50" fill="none" stroke="#000" stroke-width="2"/>
+                            <text x="18" y="20" font-family="'Fredoka One'" font-size="14" fill="#065f46" font-weight="bold">GOOD / BAIK</text>
+                            <ellipse cx="65" cy="65" rx="10" ry="14" fill="#f59e0b" stroke="#000" stroke-width="2"/>
+                            <path d="M 65 50 Q 55 35 60 25 M 65 50 Q 75 35 70 25" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                        <g transform="translate(200, 75)" class="floating">
+                            <text x="-15" y="10" font-size="32">✨</text>
+                        </g>
+                        <g transform="translate(230, 25)">
+                            <rect x="0" y="30" width="130" height="85" rx="12" fill="url(#badGrad)" stroke="#000" stroke-width="3"/>
+                            <path d="M 0 50 Q 65 30 130 50" fill="none" stroke="#000" stroke-width="2"/>
+                            <text x="24" y="20" font-family="'Fredoka One'" font-size="14" fill="#991b1b" font-weight="bold">BAD / BURUK</text>
+                            <path d="M 65 80 L 65 45" stroke="#4b5563" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M 65 60 L 50 50 M 65 70 L 80 65" stroke="#4b5563" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="65" cy="40" r="6" fill="#1f2937" stroke="#000" stroke-width="2"/>
+                        </g>
+                    </svg>
+                `;
+            } else if (key === 'broken-path' || key === 'repair') {
+                svgMarkup = `
+                    <svg viewBox="0 0 400 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="skyGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#bae6fd" />
+                                <stop offset="100%" stop-color="#38bdf8" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#skyGrad2)" rx="16"/>
+                        <circle cx="360" cy="30" r="18" fill="#fef08a" opacity="0.9"/>
+                        <path d="M 140 150 L 260 150 L 215 50 L 185 50 Z" fill="#94a3b8" stroke="#000" stroke-width="3"/>
+                        <path d="M 160 140 Q 200 142 240 140" stroke="#475569" stroke-width="3" fill="none"/>
+                        <path d="M 170 110 Q 200 112 230 110" stroke="#475569" stroke-width="3" fill="none"/>
+                        <g transform="translate(190, 100)">
+                            <circle cx="10" cy="10" r="5" fill="#f43f5e"/>
+                            <circle cx="5" cy="5" r="3" fill="#fbbf24"/>
+                            <circle cx="15" cy="5" r="3" fill="#fbbf24"/>
+                        </g>
+                        <g transform="translate(180, 15)">
+                            <path d="M 5 35 L 5 10 A 15 15 0 0 1 35 10 L 35 35" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                `;
+            } else if (key === 'covenant-tree' || key === 'israel-return' || key === 'hope-restore') {
+                svgMarkup = `
+                    <svg viewBox="0 0 400 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="rainbowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.4"/>
+                                <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.4"/>
+                                <stop offset="100%" stop-color="#10b981" stop-opacity="0.4"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="100%" fill="#f0fdf4" rx="16"/>
+                        <path d="M 40 150 A 160 160 0 0 1 360 150" fill="none" stroke="url(#rainbowGrad)" stroke-width="12"/>
+                        <path d="M 185 150 C 185 110, 195 90, 180 60 L 220 60 C 205 90, 215 110, 215 150 Z" fill="#7c2d12" stroke="#000" stroke-width="4"/>
+                        <circle cx="155" cy="55" r="22" fill="#15803d" stroke="#000" stroke-width="3"/>
+                        <circle cx="200" cy="35" r="28" fill="#16a34a" stroke="#000" stroke-width="3"/>
+                        <circle cx="245" cy="55" r="22" fill="#15803d" stroke="#000" stroke-width="3"/>
+                        <ellipse cx="160" cy="75" rx="6" ry="10" fill="#a3e635" stroke="#000" stroke-width="2"/>
+                        <ellipse cx="240" cy="75" rx="6" ry="10" fill="#84cc16" stroke="#000" stroke-width="2"/>
+                        <text x="110" y="40" font-size="20">✨</text>
+                        <text x="270" y="40" font-size="20">✨</text>
+                    </svg>
+                `;
+            } else if (key === 'ladder' || key === 'ladder-sort' || key === 'humility-step' || key === 'ladder-climax') {
+                svgMarkup = `
+                    <svg viewBox="0 0 400 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100%" height="100%" fill="#020617" rx="16"/>
+                        <circle cx="40" cy="30" r="1.5" fill="#ffffff" opacity="0.8"/>
+                        <circle cx="90" cy="70" r="2" fill="#fef08a" opacity="0.9"/>
+                        <circle cx="340" cy="40" r="1" fill="#ffffff" opacity="0.6"/>
+                        <ellipse cx="200" cy="20" rx="90" ry="20" fill="#a855f7" opacity="0.15" filter="blur(10px)"/>
+                        <circle cx="200" cy="15" r="12" fill="#fef08a" opacity="0.8" filter="drop-shadow(0px 0px 8px #eab308)"/>
+                        <g transform="translate(175, 15)">
+                            <line x1="15" y1="130" x2="15" y2="10" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+                            <line x1="35" y1="130" x2="35" y2="10" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+                            <line x1="15" y1="110" x2="35" y2="110" stroke="#d97706" stroke-width="3"/>
+                            <line x1="15" y1="90" x2="35" y2="90" stroke="#d97706" stroke-width="3"/>
+                            <line x1="15" y1="70" x2="35" y2="70" stroke="#d97706" stroke-width="3"/>
+                            <line x1="15" y1="50" x2="35" y2="50" stroke="#d97706" stroke-width="3"/>
+                            <line x1="15" y1="30" x2="35" y2="30" stroke="#d97706" stroke-width="3"/>
+                            <text x="-120" y="114" font-family="sans-serif" font-size="9" fill="#93c5fd" font-weight="bold">1. Promptness / Segera</text>
+                            <text x="-125" y="94" font-family="sans-serif" font-size="9" fill="#a7f3d0" font-weight="bold">2. Cleanliness / Bersih</text>
+                            <text x="45" y="74" font-family="sans-serif" font-size="9" fill="#fef08a" font-weight="bold">3. Holiness / Kudus</text>
+                            <text x="45" y="54" font-family="sans-serif" font-size="9" fill="#fbcfe8" font-weight="bold">4. Humility / Tawaduk</text>
+                        </g>
+                    </svg>
+                `;
+            } else {
+                svgMarkup = `
+                    <svg viewBox="0 0 400 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="scrollPaper" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fef3c7" />
+                                <stop offset="10%" stop-color="#fffbeb" />
+                                <stop offset="90%" stop-color="#fffbeb" />
+                                <stop offset="100%" stop-color="#fef3c7" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="100%" fill="#ecfdf5" rx="16"/>
+                        <g transform="translate(100, 25)">
+                            <rect x="0" y="0" width="10" height="100" rx="3" fill="#78350f" stroke="#000" stroke-width="2"/>
+                            <circle cx="5" cy="0" r="8" fill="#d97706" stroke="#000" stroke-width="2"/>
+                            <circle cx="5" cy="100" r="8" fill="#d97706" stroke="#000" stroke-width="2"/>
+                        </g>
+                        <g transform="translate(290, 25)">
+                            <rect x="0" y="0" width="10" height="100" rx="3" fill="#78350f" stroke="#000" stroke-width="2"/>
+                            <circle cx="5" cy="0" r="8" fill="#d97706" stroke="#000" stroke-width="2"/>
+                            <circle cx="5" cy="100" r="8" fill="#d97706" stroke="#000" stroke-width="2"/>
+                        </g>
+                        <rect x="110" y="33" width="180" height="84" fill="url(#scrollPaper)" stroke="#000" stroke-width="3"/>
+                        <line x1="130" y1="50" x2="180" y2="50" stroke="#1e293b" stroke-width="2" stroke-dasharray="4,3"/>
+                        <line x1="130" y1="65" x2="190" y2="65" stroke="#1e293b" stroke-width="2" stroke-dasharray="3,4"/>
+                        <line x1="130" y1="80" x2="175" y2="80" stroke="#1e293b" stroke-width="2" stroke-dasharray="5,2"/>
+                        <line x1="210" y1="50" x2="270" y2="50" stroke="#1e293b" stroke-width="2" stroke-dasharray="4,3"/>
+                        <text x="75" y="45" font-size="22">✨</text>
+                        <text x="305" y="110" font-size="22">✨</text>
+                    </svg>
+                `;
+            }
+
+            container.innerHTML = svgMarkup;
+        }
+    </script>
+</body>
+</html>

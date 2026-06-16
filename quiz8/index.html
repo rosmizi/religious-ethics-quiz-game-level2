@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindu Ethics & Laws Interactive Quiz Game</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle, #fffbeb 0%, #fef3c7 100%);
+        }
+        .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+        /* Custom transitions & animations */
+        .bounce-hover:hover {
+            transform: scale(1.05) translateY(-4px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .correct-sparkle {
+            animation: sparkle 1s ease-in-out infinite;
+        }
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.1); filter: brightness(1.25); }
+        }
+        /* Shaking animation for error */
+        .shake-element {
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden text-amber-900 select-none">
+
+    <!-- CANVAS FOR FIREWORKS -->
+    <canvas id="fireworksCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-50 hidden"></canvas>
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="bg-amber-500 text-white shadow-lg p-4 sticky top-0 z-40 flex justify-between items-center rounded-b-3xl">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="backToMainMenu()">
+            <!-- Beautiful Lotus SVG Icon -->
+            <svg class="w-10 h-10 fill-current text-yellow-200" viewBox="0 0 24 24">
+                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4C13.25,6.5 15,8.5 17.5,9.75C15,11 13.25,13 12,15.5C10.75,13 9,11 6.5,9.75C9,8.5 10.75,6.5 12,4M12,18A1,1 0 0,1 11,17A1,1 0 0,1 12,16A1,1 0 0,1 13,17A1,1 0 0,1 12,18Z" />
+            </svg>
+            <div>
+                <h1 class="text-xl md:text-2xl title-font tracking-wide">HINDU ETHICS & LAWS</h1>
+                <p class="text-xs text-amber-100 italic">Interactive Edutech Quiz Game</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3">
+            <!-- Music Button with updated pulse effect when active -->
+            <button id="musicToggleBtn" onclick="toggleBackgroundMusic()" class="bg-amber-600 hover:bg-amber-700 p-2.5 rounded-full transition-transform active:scale-95 shadow-md flex items-center space-x-1">
+                <span id="musicIcon" class="text-sm font-bold">🎵 MUSIC: OFF</span>
+            </button>
+            <!-- Back to Menu button (Always accessible) -->
+            <button onclick="backToMainMenu()" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-2xl font-bold text-sm shadow-md transition-transform active:scale-95 flex items-center space-x-1">
+                <span>🏠 Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow container mx-auto px-4 py-6 max-w-5xl">
+
+        <!-- SCREEN 1: MAIN MENU / BOOK SELECTOR -->
+        <div id="mainMenuScreen" class="space-y-8 py-4">
+            <div class="text-center space-y-3">
+                <h2 class="text-3xl md:text-5xl title-font text-amber-600 drop-shadow-sm">Jom Belajar Etika & Falsafah Hindu!</h2>
+                <p class="text-base md:text-lg max-w-2xl mx-auto font-medium text-amber-800">
+                    Explore the depth of Hindu philosophy across four beautiful educational stories. Choose your quiz set below!
+                    <br><span class="text-xs text-amber-600 italic">Terokai kedalaman falsafah Hindu melalui empat kisah pendidikan. Pilih set kuiz anda di bawah!</span>
+                </p>
+            </div>
+
+            <!-- Quiz Book Selector Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                <!-- Book 1 Card -->
+                <div onclick="startQuizSet(1)" class="bounce-hover cursor-pointer bg-white rounded-3xl p-6 border-4 border-amber-300 shadow-xl flex flex-col justify-between space-y-4 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center opacity-40">
+                        <span class="text-3xl">🕉️</span>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="bg-amber-200 text-amber-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wide">Story Book 1</span>
+                        <h3 class="text-xl md:text-2xl title-font text-amber-700">Human Nature & Purpose of Life</h3>
+                        <p class="text-xs text-amber-600 italic font-semibold">Sifat Semula Jadi Manusia dan Tujuan Kehidupan dalam Agama Hindu</p>
+                        <p class="text-sm text-gray-600 pt-2 line-clamp-2">Learn about Guru Anand & Arjun, the Two Selves (Atman and Jiva), Samskaras, Upanayana, Karma, and Moksha.</p>
+                    </div>
+                    <div class="pt-4 border-t border-amber-100 flex justify-between items-center">
+                        <span class="text-xs font-bold text-amber-600">Progress: <span id="progressText1">0/10</span></span>
+                        <div class="w-32 bg-amber-100 rounded-full h-3 overflow-hidden">
+                            <div id="progressBar1" class="bg-amber-500 h-full w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 2 Card -->
+                <div onclick="startQuizSet(2)" class="bounce-hover cursor-pointer bg-white rounded-3xl p-6 border-4 border-emerald-300 shadow-xl flex flex-col justify-between space-y-4 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center opacity-40">
+                        <span class="text-3xl">🤝</span>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="bg-emerald-200 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wide">Story Book 2</span>
+                        <h3 class="text-xl md:text-2xl title-font text-emerald-700">The Social Virtues</h3>
+                        <p class="text-xs text-emerald-600 italic font-semibold">Kebajikan Sosial dalam Agama Hindu</p>
+                        <p class="text-sm text-gray-600 pt-2 line-clamp-2">Discover Dharma, General (Universal) Dharma, Svadharma, Adharma, Gunas (Sattva, Rajas, Tamas), and the Varna Classes.</p>
+                    </div>
+                    <div class="pt-4 border-t border-emerald-100 flex justify-between items-center">
+                        <span class="text-xs font-bold text-emerald-600">Progress: <span id="progressText2">0/10</span></span>
+                        <div class="w-32 bg-emerald-100 rounded-full h-3 overflow-hidden">
+                            <div id="progressBar2" class="bg-emerald-500 h-full w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 3 Card -->
+                <div onclick="startQuizSet(3)" class="bounce-hover cursor-pointer bg-white rounded-3xl p-6 border-4 border-sky-300 shadow-xl flex flex-col justify-between space-y-4 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center opacity-40">
+                        <span class="text-3xl">❤️</span>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="bg-sky-200 text-sky-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wide">Story Book 3</span>
+                        <h3 class="text-xl md:text-2xl title-font text-sky-700">Personal Virtue</h3>
+                        <p class="text-xs text-sky-600 italic font-semibold">Kebajikan Peribadi dalam Agama Hindu</p>
+                        <p class="text-sm text-gray-600 pt-2 line-clamp-2">Master personal attitude, discipline, detachment from results (Bhagavad Gita), containment of ego, and liberation from karma cycle.</p>
+                    </div>
+                    <div class="pt-4 border-t border-sky-100 flex justify-between items-center">
+                        <span class="text-xs font-bold text-sky-600">Progress: <span id="progressText3">0/10</span></span>
+                        <div class="w-32 bg-sky-100 rounded-full h-3 overflow-hidden">
+                            <div id="progressBar3" class="bg-sky-500 h-full w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book 4 Card -->
+                <div onclick="startQuizSet(4)" class="bounce-hover cursor-pointer bg-white rounded-3xl p-6 border-4 border-purple-300 shadow-xl flex flex-col justify-between space-y-4 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center opacity-40">
+                        <span class="text-3xl">☯️</span>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="bg-purple-200 text-purple-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wide">Story Book 4</span>
+                        <h3 class="text-xl md:text-2xl title-font text-purple-700">Good and Bad</h3>
+                        <p class="text-xs text-purple-600 italic font-semibold">Baik dan Buruk dalam Agama Hindu</p>
+                        <p class="text-sm text-gray-600 pt-2 line-clamp-2">Understand Adhikara (inborn ability), good character vs bad character, hypocrisy, self-knowledge (Atman), and the morals of Great Souls.</p>
+                    </div>
+                    <div class="pt-4 border-t border-purple-100 flex justify-between items-center">
+                        <span class="text-xs font-bold text-purple-600">Progress: <span id="progressText4">0/10</span></span>
+                        <div class="w-32 bg-purple-100 rounded-full h-3 overflow-hidden">
+                            <div id="progressBar4" class="bg-purple-500 h-full w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEADERBOARD & GAME STATISTICS -->
+            <div class="bg-amber-100/60 rounded-3xl p-6 border-2 border-amber-200 max-w-3xl mx-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl title-font text-amber-800 flex items-center space-x-2">
+                        <span>🏆</span> <span>Leaderboard / Kedudukan Teratas</span>
+                    </h3>
+                    <button onclick="resetLeaderboard()" class="text-xs bg-red-100 hover:bg-red-200 text-red-700 font-bold px-3 py-1 rounded-full transition-colors">Reset</button>
+                </div>
+                <div class="overflow-hidden rounded-2xl bg-white shadow-md">
+                    <table class="min-w-full text-left">
+                        <thead class="bg-amber-500 text-white font-bold text-sm">
+                            <tr>
+                                <th class="py-3 px-4">Rank / Kedudukan</th>
+                                <th class="py-3 px-4">Name / Nama</th>
+                                <th class="py-3 px-4 text-right">Score / Markah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody" class="text-sm text-amber-900 font-semibold divide-y divide-amber-100">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: ACTIVE QUIZ WORKSPACE -->
+        <div id="quizScreen" class="hidden space-y-6">
+            <!-- Progress, Score and Controls Top Info Bar -->
+            <div class="bg-white rounded-3xl p-4 border-2 border-amber-200 shadow-md flex flex-wrap justify-between items-center gap-4">
+                <div class="flex items-center space-x-3">
+                    <span id="quizBadge" class="bg-amber-500 text-white font-bold text-xs px-3 py-1 rounded-full uppercase">Set 1</span>
+                    <span class="text-sm font-bold text-amber-700">Question <span id="currentQNum">1</span>/10</span>
+                </div>
+                <!-- Game Progress Visual -->
+                <div class="flex-grow max-w-md bg-amber-100 rounded-full h-4 overflow-hidden shadow-inner">
+                    <div id="activeQuizProgress" class="bg-amber-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+                <!-- Score Indicator -->
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">⭐</span>
+                    <span class="text-lg font-black text-amber-700" id="currentScoreDisplay">0</span>
+                    <span class="text-xs text-amber-500 font-bold">pts</span>
+                </div>
+            </div>
+
+            <!-- THE MAIN QUESTION CONTAINER CARD -->
+            <div id="questionCard" class="bg-white rounded-3xl p-6 md:p-8 border-4 border-amber-300 shadow-2xl space-y-6 relative overflow-hidden">
+                <!-- Watermark Background Lotus SVG -->
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 opacity-5 pointer-events-none">
+                    <svg class="w-full h-full fill-current text-amber-900" viewBox="0 0 24 24">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4C13.25,6.5 15,8.5 17.5,9.75C15,11 13.25,13 12,15.5C10.75,13 9,11 6.5,9.75C9,8.5 10.75,6.5 12,4M12,18A1,1 0 0,1 11,17A1,1 0 0,1 12,16A1,1 0 0,1 13,17A1,1 0 0,1 12,18Z" />
+                    </svg>
+                </div>
+
+                <!-- QUESTION AREA -->
+                <div class="space-y-2">
+                    <h3 id="questionTextEng" class="text-xl md:text-2xl title-font text-amber-800 leading-relaxed">According to Hinduism...</h3>
+                    <p id="questionTextMly" class="text-sm md:text-base text-amber-600 italic font-semibold leading-relaxed">Menurut agama Hindu...</p>
+                </div>
+
+                <!-- WORKSPACE FOR SPECIFIC QUESTION STYLES (DYNAMIC INJECT) -->
+                <div id="interactionWorkspace" class="pt-4 min-h-[180px]">
+                    <!-- Injected dynamically by type of question (MCQ, Drag/Drop, Match, Blank) -->
+                </div>
+
+                <!-- Explanation Area (Initially Hidden) -->
+                <div id="explanationBox" class="hidden bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200 space-y-2 text-emerald-900">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xl">💡</span>
+                        <span class="font-bold text-sm uppercase tracking-wide text-emerald-800">Explanation / Penerangan:</span>
+                    </div>
+                    <p id="explanationEng" class="text-sm font-bold">Great job!</p>
+                    <p id="explanationMly" class="text-xs italic font-semibold text-emerald-700">Syabas!</p>
+                </div>
+            </div>
+
+            <!-- Navigation buttons -->
+            <div class="flex justify-between items-center">
+                <button onclick="backToMainMenu()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-6 py-3 rounded-2xl transition-all shadow-md active:scale-95 text-sm">
+                    ⬅️ Exit Game / Kembali ke Menu
+                </button>
+                <div class="text-xs text-amber-600 italic font-bold">Answer correctly to advance instantly! / Jawab dengan betul untuk terus maju!</div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: COMPLETION / CELEBRATION CONGRATS -->
+        <div id="congratsScreen" class="hidden text-center space-y-6 py-12 max-w-xl mx-auto">
+            <div class="relative inline-block">
+                <!-- Big sparkling star icon -->
+                <div class="text-8xl correct-sparkle">⭐</div>
+                <div class="text-4xl absolute -bottom-2 -right-2">🎖️</div>
+            </div>
+            <div class="space-y-3">
+                <h2 class="text-3xl md:text-5xl title-font text-amber-500">CONGRATULATIONS!</h2>
+                <h3 class="text-xl md:text-2xl font-bold text-amber-700">Tahniah! Anda Hebat!</h3>
+                <p class="text-sm text-gray-600 font-semibold">
+                    You have successfully completed this interactive set based on our storybooks on Hindu Philosophy!
+                    <br><span class="text-xs text-amber-500 italic">Anda berjaya menyelesaikan kuiz interaktif ini berdasarkan buku cerita Falsafah Hindu!</span>
+                </p>
+            </div>
+
+            <!-- Score panel card -->
+            <div class="bg-white rounded-3xl p-6 border-4 border-amber-300 shadow-xl space-y-3">
+                <p class="text-sm uppercase font-black text-amber-600">Your Final Score / Markah Akhir</p>
+                <p class="text-5xl font-black text-amber-800" id="finalScoreText">1000</p>
+                <p class="text-xs text-gray-500">Based on speed and correct retry attempts</p>
+            </div>
+
+            <!-- Name Input to register into Leaderboard -->
+            <div class="bg-amber-100/80 rounded-2xl p-4 space-y-3">
+                <label for="playerNameInput" class="block text-sm font-bold text-amber-800">Enter your name to register on Leaderboard:</label>
+                <input type="text" id="playerNameInput" placeholder="Siti / Muthu / Danial / Arjun..." class="w-full px-4 py-2 rounded-xl text-center border-2 border-amber-300 font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <button onclick="registerScoreOnLeaderboard()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl transition-all shadow-md active:scale-95">
+                    🏅 Submit Score / Hantar Markah
+                </button>
+            </div>
+
+            <div>
+                <button onclick="backToMainMenu()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-8 py-3 rounded-2xl shadow-lg transition-transform active:scale-95 text-base bounce-hover w-full md:w-auto">
+                    🏠 Back to Main Menu / Kembali ke Menu Utama
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FLOATING POPUP NOTIFICATIONS FOR HINTS AND TRIALS -->
+    <div id="trialModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-4 border-red-400 shadow-2xl text-center space-y-4 transform transition-all duration-300 scale-95" id="trialModalContent">
+            <div class="text-6xl animate-bounce">❌</div>
+            <h3 class="text-2xl title-font text-red-600">Cuba Lagi! / Try Again!</h3>
+            <p class="text-sm font-semibold text-gray-600">Don't worry, every mistake is a learning opportunity. Here is a helpful hint:</p>
+            <div class="bg-red-50 p-4 rounded-2xl border-2 border-red-200 text-left">
+                <p class="text-xs font-bold text-red-700 uppercase">💡 Hint / Petunjuk:</p>
+                <p id="hintTextEng" class="text-sm text-red-900 font-semibold"></p>
+                <p id="hintTextMly" class="text-xs text-red-700 italic font-semibold pt-1"></p>
+            </div>
+            <button onclick="closeTrialModal()" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-2xl shadow-lg transition-all active:scale-95">
+                💪 Try Again Now / Cuba Lagi
+            </button>
+        </div>
+    </div>
+
+    <!-- SUCCESS REBEN POPUP overlay (shown briefly for correct answer) -->
+    <div id="successOverlay" class="fixed inset-0 bg-emerald-900/20 backdrop-blur-[1px] z-50 flex items-center justify-center pointer-events-none hidden">
+        <div class="bg-emerald-500 text-white font-bold rounded-full py-4 px-10 shadow-2xl text-2xl md:text-4xl flex items-center space-x-3 correct-sparkle transform translate-y-10 transition-all duration-300">
+            <span>🎉</span>
+            <span>CORRECT / BETUL!</span>
+            <span>🎀</span>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-amber-800 text-amber-100 text-center py-4 rounded-t-3xl text-xs md:text-sm shadow-inner space-y-1">
+        <p>© 2026 Dr. MRAR. All Rights Reserved. Layout & Cover Design by Mohd Rosmizi Abd Rahman.</p>
+        <p class="text-amber-300 italic font-semibold">Educational Kids Edutech Malaysia Initiative. Built with Love & Pure Wisdom.</p>
+    </footer>
+
+    <!-- INTERACTIVE APP SCRIPT -->
+    <script>
+        /******************************************************************
+         * DATABASE OF 40 BILINGUAL QUESTIONS REFLECTING SPECIFIC BOOKS
+         ******************************************************************/
+        const quizDatabase = {
+            // BOOK 1: Human Nature and the Purpose of Life in Hinduism
+            1: [
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, there are two selves. What is the first self shaped by?",
+                    questionMly: "Menurut agama Hindu, terdapat dua diri. Apakah yang membentuk diri pertama?",
+                    options: [
+                        { eng: "Our actions, desires, and experiences", mly: "Tindakan, keinginan, dan pengalaman kita", isCorrect: true },
+                        { eng: "The eternal pure awareness of cosmic space", mly: "Kesedaran abadi murni dari angkasa kosmik", isCorrect: false },
+                        { eng: "Sacred fire and ancient temple carvings", mly: "Api suci dan ukiran kuil kuno", isCorrect: false },
+                        { eng: "The biological cells inherited from parents", mly: "Sel biologi yang diwarisi daripada ibu bapa", isCorrect: false }
+                    ],
+                    hintEng: "The guru explained that this self acts, suffers, rejoices, and is reborn again and again.",
+                    hintMly: "Guru menjelaskan bahawa diri ini bertindak, menderita, gembira, dan dilahirkan semula berulang kali.",
+                    explanationEng: "The first self is shaped by our actions, desires, and experiences. It is also the agent of acts that determine future identity.",
+                    explanationMly: "Diri pertama dibentuk oleh tindakan, keinginan, dan pengalaman kita. Ia juga ejen tindakan yang menentukan identiti masa depan."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that the second Self, which is pure awareness and untouched by birth or death, is called the _______.",
+                    questionMly: "Agama Hindu mengajar bahawa Diri kedua, iaitu kesedaran murni dan tidak disentuh oleh kelahiran atau kematian, dipanggil sebagai _______.",
+                    dragItems: [
+                        { text: "Atman", isCorrect: true },
+                        { text: "Jiva", isCorrect: false },
+                        { text: "Samsara", isCorrect: false }
+                    ],
+                    blankLabel: "[ Place Second Self Here / Letak Diri Kedua Sini ]",
+                    hintEng: "It is the changeless and eternal essence within you, no different from the underlying essence of reality.",
+                    hintMly: "Ia adalah sari pati yang tidak berubah dan abadi dalam diri anda, tidak berbeza dengan hakikat realiti keseluruhan.",
+                    explanationEng: "The second Self is the Atman, which is free from ego, action, and personal individuality.",
+                    explanationMly: "Diri kedua ialah Atman, yang bebas daripada ego, tindakan, dan keperbadian individu."
+                },
+                {
+                    type: "Matching",
+                    questionEng: "Match the concepts with their correct philosophical definitions according to Hinduism:",
+                    questionMly: "Padankan konsep dengan takrifan falsafah yang betul menurut agama Hindu:",
+                    pairs: [
+                        { left: "Atman (Diri Abadi)", right: "Pure changeless essence within / Sari pati murni tidak berubah di dalam" },
+                        { left: "Moksha (Pembebasan)", right: "The state of perfect freedom and peace / Keadaan kebebasan & kedamaian sempurna" },
+                        { left: "Jiva (Jiwa Individu)", right: "Thumb-sized soul that survives death / Jiwa bersaiz ibu jari yang terselamat dari maut" }
+                    ],
+                    hintEng: "Remember that Moksha is the ultimate goal, Atman is the supreme self, and Jiva survival is thumb-sized.",
+                    hintMly: "Ingat bahawa Moksha ialah matlamat akhir, Atman ialah diri yang agung, dan Jiva yang terselamat bersaiz ibu jari.",
+                    explanationEng: "The Jiva is described as thumb-sized, Atman is the unchanging cosmic essence, and Moksha represents absolute liberation.",
+                    explanationMly: "Jiva digambarkan sebagai bersaiz ibu jari, Atman adalah sari pati kosmik yang tidak berubah, dan Moksha mewakili pembebasan mutlak."
+                },
+                {
+                    type: "Blank",
+                    questionEng: "Hindu believes that the critical rites of passage performed in youth to purify and shape our inner being are called _______.",
+                    questionMly: "Umat Hindu percaya bahawa upacara suci peralihan yang dilakukan pada fasa muda untuk menyucikan dan membentuk batin dipanggil _______.",
+                    options: ["Samskaras", "Vedas", "Varnas"],
+                    correctAnswer: "Samskaras",
+                    hintEng: "These rituals create a true refined self out of the raw material of the biological self.",
+                    hintMly: "Ritual ini membina diri yang tulen dan halus daripada bahan mentah diri biologi kita.",
+                    explanationEng: "Samskaras are sacred rites of passage marking critical stages in life, purifying the biological self.",
+                    explanationMly: "Samskaras adalah upacara suci peralihan yang menandakan fasa kritikal, menyucikan diri biologi."
+                },
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, a boy born into the twice-born classes is considered equal to a servant (Shudra) until he undergoes which ceremony?",
+                    questionMly: "Menurut agama Hindu, budak lelaki kasta dua kali lahir dianggap setaraf hamba (Shudra) sehinggalah dia melalui upacara suci apa?",
+                    options: [
+                        { eng: "The Upanayana initiation ceremony", mly: "Upacara inisiasi suci Upanayana", isCorrect: true },
+                        { eng: "The Agnihotra daily sacrifice", mly: "Pengorbanan harian Agnihotra", isCorrect: false },
+                        { eng: "The Sannyasa ascetic path", mly: "Laluan pertapaan Sannyasa", isCorrect: false },
+                        { eng: "The Vivaha marriage milestone", mly: "Pencapaian perkahwinan Vivaha", isCorrect: false }
+                    ],
+                    hintEng: "In this ceremony, the boy is 'born again' not from his mother, but from the sacred Veda.",
+                    hintMly: "Dalam upacara ini, budak lelaki itu 'dilahirkan semula' bukan daripada ibunya, tetapi daripada Veda suci.",
+                    explanationEng: "Before the Upanayana initiation, the boy was seen as not yet responsible and not allowed in Vedic rituals.",
+                    explanationMly: "Sebelum inisiasi Upanayana, budak itu dianggap belum bertanggungjawab dan tidak dibenarkan menyertai ritual Veda."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that the Upanayana ceremony represents a second birth, meaning a birth out of the sacred _______.",
+                    questionMly: "Agama Hindu mengajar bahawa upacara Upanayana melambangkan kelahiran kedua, iaitu kelahiran daripada kitab suci _______.",
+                    dragItems: [
+                        { text: "Veda", isCorrect: true },
+                        { text: "Karma", isCorrect: false },
+                        { text: "Dharma", isCorrect: false }
+                    ],
+                    blankLabel: "[ Sacred Source / Sumber Suci ]",
+                    hintEng: "It represents spiritual learning and responsibility, born out of sacrifice and scriptural knowledge.",
+                    hintMly: "Ia mewakili pembelajaran rohani dan tanggungjawab, lahir daripada pengorbanan dan pengetahuan kitab suci.",
+                    explanationEng: "Upanayana is regarded as a spiritual second birth, 'out of the Veda' or 'out of the sacrifice'.",
+                    explanationMly: "Upanayana dianggap sebagai kelahiran kedua rohani, 'daripada Veda' atau 'daripada pengorbanan'."
+                },
+                {
+                    type: "Matching",
+                    questionEng: "Match the concepts of human progression with their correct definitions in Hindu beliefs:",
+                    questionMly: "Padankan konsep perkembangan manusia dengan takrifan yang betul dalam kepercayaan Hindu:",
+                    pairs: [
+                        { left: "Karma (Tindakan)", right: "Acts that leave an imprint on the soul / Perbuatan yang meninggalkan kesan pada jiwa" },
+                        { left: "Rebirth (Kelahiran Semula)", right: "Soul being born many times based on past deeds / Jiwa lahir semula berdasarkan tindakan lalu" },
+                        { left: "Upanayana (Inisiasi)", right: "Gaining spiritual learning & responsibility / Memperoleh pembelajaran rohani & tanggungjawab" }
+                    ],
+                    hintEng: "Karma translates to action, Rebirth means multiple lifetimes, Upanayana is where spiritual responsibility begins.",
+                    hintMly: "Karma bermaksud tindakan, Kelahiran Semula ialah kitaran hidup, Upanayana memulakan tanggungjawab rohani.",
+                    explanationEng: "Actions leave imprints (Karma), leading to repeated births (Rebirth), guided by early spiritual learning (Upanayana).",
+                    explanationMly: "Tindakan meninggalkan kesan (Karma), membawa kepada kelahiran berulang (Rebirth), dibimbing pembelajaran rohani awal (Upanayana)."
+                },
+                {
+                    type: "Blank",
+                    questionEng: "Hinduism teaches that the supreme, eternal Atman is beyond karma, has no beginning, and is unchanging, meaning it _______.",
+                    questionMly: "Agama Hindu mengajar bahawa Atman abadi melangkaui karma, tiada permulaan, dan tidak berubah, yang bermaksud ia _______.",
+                    options: ["does not act", "is reborn", "seeks power"],
+                    correctAnswer: "does not act",
+                    hintEng: "Look at the dialogue where Arjun asks about Atman: the Guru states it has no beginning, no qualities, and is unchanging.",
+                    hintMly: "Rujuk dialog Arjun bertanya tentang Atman: Guru menyatakan ia tiada permulaan, tiada kualiti, dan tidak berubah.",
+                    explanationEng: "The supreme Self is beyond all changes, does not act, and remains unaffected by good or bad deeds.",
+                    explanationMly: "Diri yang agung melangkaui segala perubahan, tidak bertindak, dan kekal tidak terkesan oleh perbuatan baik atau buruk."
+                },
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, what role do moral rules play for those who have fully realized their higher Self (Atman)?",
+                    questionMly: "Menurut agama Hindu, apakah peranan peraturan moral bagi mereka yang telah menyedari sepenuhnya Diri (Atman) mereka yang tinggi?",
+                    options: [
+                        { eng: "Moral rules no longer apply to them in the same way", mly: "Peraturan moral tidak lagi terpakai kepada mereka dengan cara yang sama", isCorrect: true },
+                        { eng: "They must perform double the sacrificial rituals", mly: "Mereka mesti melakukan pengorbanan ritual dua kali ganda", isCorrect: false },
+                        { eng: "They must renounce their physical body instantly", mly: "Mereka mesti menanggalkan jasad fizikal serta-merta", isCorrect: false },
+                        { eng: "They are isolated from society permanently", mly: "Mereka diasingkan daripada masyarakat secara kekal", isCorrect: false }
+                    ],
+                    hintEng: "Since their actions flow from pure transcendent wisdom beyond desires, they transcend conventional dualities.",
+                    hintMly: "Oleh kerana tindakan mereka mengalir dari kebijaksanaan suci melangkaui keinginan, mereka melangkaui dualiti biasa.",
+                    explanationEng: "For those who realize the higher Self (which is beyond karma), conventional moral rules of lower self do not apply similarly.",
+                    explanationMly: "Bagi mereka yang menyedari Diri yang tinggi (melangkaui karma), peraturan moral biasa diri rendah tidak terpakai dengan cara biasa."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that when a person truly realizes the Atman within, they escape the cycle of rebirth and attain the state of perfect freedom called _______.",
+                    questionMly: "Agama Hindu mengajar bahawa apabila seseorang menyedari Atman di dalam diri, mereka terlepas dari kitaran lahir semula dan mencapai kebebasan mutlak dipanggil _______.",
+                    dragItems: [
+                        { text: "Moksha", isCorrect: true },
+                        { text: "Samsara", isCorrect: false },
+                        { text: "Karma", isCorrect: false }
+                    ],
+                    blankLabel: "[ State of Liberation / Keadaan Pembebasan ]",
+                    hintEng: "This represents the ultimate purpose of life in Hinduism.",
+                    hintMly: "Ini mewakili matlamat akhir kehidupan dalam agama Hindu.",
+                    explanationEng: "The realization of the Atman leads directly to Moksha, bringing perfect freedom and peace.",
+                    explanationMly: "Menyedari Atman membawa terus kepada Moksha, memberikan kebebasan dan kedamaian sempurna."
+                }
+            ],
+
+            // BOOK 2: The Social Virtues in Hinduism
+            2: [
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, what principle guides what we owe to society, representing duty, moral law, or the right way to live?",
+                    questionMly: "Menurut agama Hindu, prinsip apakah yang membimbing tanggungjawab sosial, yang mewakili tugas, undang-undang moral, atau cara hidup betul?",
+                    options: [
+                        { eng: "Dharma", mly: "Dharma", isCorrect: true },
+                        { eng: "Kama", mly: "Kama", isCorrect: false },
+                        { eng: "Artha", mly: "Artha", isCorrect: false },
+                        { eng: "Moksha", mly: "Moksha", isCorrect: false }
+                    ],
+                    hintEng: "This principle guides both a person's public life and private behavior.",
+                    hintMly: "Prinsip ini membimbing kehidupan awam dan peribadi seseorang.",
+                    explanationEng: "Dharma is the foundational social virtue representing cosmic order, duty, truth, and right conduct.",
+                    explanationMly: "Dharma adalah kebajikan sosial asas yang mewakili aturan alam, tanggungjawab, kebenaran, dan tingkah laku betul."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that the social virtues relate to the _______ self, which creates and experiences the results of karma.",
+                    questionMly: "Agama Hindu mengajar bahawa kebajikan sosial berkaitan dengan diri _______, yang mencipta dan mengalami kesan-kesan karma.",
+                    dragItems: [
+                        { text: "lower", isCorrect: true },
+                        { text: "higher", isCorrect: false },
+                        { text: "cosmic", isCorrect: false }
+                    ],
+                    blankLabel: "[ Type of Self / Jenis Diri ]",
+                    hintEng: "This part of us acts, feels desires, and faces rebirth.",
+                    hintMly: "Bahagian diri kita ini bertindak, merasai keinginan, dan berhadapan kitaran lahir semula.",
+                    explanationEng: "Social virtues relate to the lower self, which creates and experiences karmic results, whether good or bad.",
+                    explanationMly: "Kebajikan sosial berkait dengan diri rendah, yang mencipta dan mengalami kesan karma, sama ada baik atau buruk."
+                },
+                {
+                    type: "Matching",
+                    questionEng: "Match the types of Dharma with their definitions according to Hinduism:",
+                    questionMly: "Padankan jenis Dharma dengan takrifannya menurut agama Hindu:",
+                    pairs: [
+                        { left: "General Dharma", right: "Universal values like honesty & nonviolence / Nilai universal seperti jujur & tanpa keganasan" },
+                        { left: "Particular Dharma (Svadharma)", right: "One's personal duty fitting nature & life / Tugas peribadi sesuai sifat diri & kehidupan" },
+                        { left: "Adharma", right: "Going against the order, causing confusion / Menentang aturan suci, membawa kekeliruan" }
+                    ],
+                    hintEng: "Universal value applies to all (General). Personal duty fits nature (Svadharma). Opposition brings confusion (Adharma).",
+                    hintMly: "Nilai universal terpakai semua (General). Tugas peribadi sesuai diri (Svadharma). Penentangan bawa celaru (Adharma).",
+                    explanationEng: "General Dharma applies to all Hindus, while Svadharma is specific, and Adharma represents moral deviation.",
+                    explanationMly: "Dharma Umum terpakai untuk semua, manakala Svadharma adalah khusus, dan Adharma mewakili penyimpangan moral."
+                },
+                {
+                    type: "Blank",
+                    questionEng: "Hindu believes that going beyond the limits of your born role or doing someone else's duty causes _______ in society.",
+                    questionMly: "Umat Hindu percaya bahawa melampaui batasan peranan lahiriah anda atau melakukan tugas orang lain menyebabkan _______ dalam masyarakat.",
+                    options: ["disorder", "harmony", "enlightenment"],
+                    correctAnswer: "disorder",
+                    hintEng: "Guru Anand explained that mixing up the duties of different classes brings confusion and harm.",
+                    hintMly: "Guru Anand menerangkan bahawa mencampurkan tugas kelas kasta yang berbeza membawa kekeliruan dan bahaya.",
+                    explanationEng: "Adharma, or evil, means deviating from one's inborn role, resulting in societal disorder and harm.",
+                    explanationMly: "Adharma, atau kejahatan, bermakna menyimpang dari peranan lahiriah, mengakibatkan kekacauan dan bahaya sosial."
+                },
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, which of the following is a specific example of General (Universal) Dharma?",
+                    questionMly: "Menurut agama Hindu, yang manakah merupakan contoh khusus bagi Dharma Umum (Universal)?",
+                    options: [
+                        { eng: "Speaking the truth and practicing nonviolence", mly: "Bercakap benar dan mengamalkan tanpa keganasan", isCorrect: true },
+                        { eng: "Ruling a state as a warrior king", mly: "Memerintah negara sebagai raja pahlawan", isCorrect: false },
+                        { eng: "Performing highly specialized temple sacrifices", mly: "Melakukan korban kuil yang sangat khusus", isCorrect: false },
+                        { eng: "Retiring to live in the forest as an ascetic", mly: "Bersara untuk tinggal di hutan sebagai pertapa", isCorrect: false }
+                    ],
+                    hintEng: "These are ethics theoretically applicable to all Hindus regardless of their class or caste.",
+                    hintMly: "Ini adalah etika yang secara teori terpakai kepada semua umat Hindu tanpa mengira kelas atau kasta.",
+                    explanationEng: "General Dharma includes virtues like honesty, kindness, nonviolence, patience, and generosity for everyone.",
+                    explanationMly: "Dharma Umum merangkumi kebajikan seperti jujur, baik hati, tanpa kekerasan, sabar, dan murah hati untuk semua."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that everyone's duty is linked with three qualities of nature, collectively called the Three _______.",
+                    questionMly: "Agama Hindu mengajar bahawa tugas setiap orang dikaitkan dengan tiga kualiti alam, yang secara kolektif dipanggil Tiga _______.",
+                    dragItems: [
+                        { text: "Gunas", isCorrect: true },
+                        { text: "Varnas", isCorrect: false },
+                        { text: "Vedas", isCorrect: false }
+                    ],
+                    blankLabel: "[ Nature Qualities / Kualiti Alam ]",
+                    hintEng: "These consist of Sattva (purity), Rajas (passion), and Tamas (laziness).",
+                    hintMly: "Ini terdiri daripada Sattva (kesucian), Rajas (semangat), dan Tamas (kemalasan).",
+                    explanationEng: "The Three Gunas shape an individual's tendencies, which determine their natural work and Svadharma.",
+                    explanationMly: "Tiga Guna membentuk kecenderungan individu, yang menentukan kerja semula jadi dan Svadharma mereka."
+                },
+                {
+                    type: "Matching",
+                    questionEng: "Match the Three Gunas with their psychological properties in Hindu teaching:",
+                    questionMly: "Padankan Tiga Guna dengan sifat psikologi mereka dalam ajaran Hindu:",
+                    pairs: [
+                        { left: "Sattva", right: "Purity and wisdom / Kesucian dan kebijaksanaan" },
+                        { left: "Rajas", right: "Passion and activity / Semangat dan aktiviti" },
+                        { left: "Tamas", right: "Laziness and ignorance / Kemalasan dan kejahilan" }
+                    ],
+                    hintEng: "Sattva is light & clean. Rajas is full of fire & action. Tamas is slow & heavy.",
+                    hintMly: "Sattva adalah suci & terang. Rajas penuh api & tindakan. Tamas lambat & berat.",
+                    explanationEng: "No being is free from these qualities; we must act according to our inborn Guna dominance.",
+                    explanationMly: "Tiada makhluk yang bebas dari kualiti ini; kita mesti bertindak mengikut dominasi Guna lahiriah kita."
+                },
+                {
+                    type: "Blank",
+                    questionEng: "Hinduism teaches that the traditional social structure of four classes is known as the _______ system.",
+                    questionMly: "Agama Hindu mengajar bahawa struktur sosial tradisional yang membahagikan masyarakat kepada empat kelas dikenali sebagai sistem _______.",
+                    options: ["Varna", "Guna", "Samskara"],
+                    correctAnswer: "Varna",
+                    hintEng: "These classes include Brahmins, Kshatriyas, Vaishyas, and Shudras.",
+                    hintMly: "Kelas ini termasuk Brahmin, Kshatriya, Vaishya, dan Shudra.",
+                    explanationEng: "The Varna system describes the functional division of labor and responsibilities in traditional society.",
+                    explanationMly: "Sistem Varna menerangkan pembahagian kerja dan tanggungjawab fungsian dalam masyarakat tradisional."
+                },
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, how does the Vaishya class contribute to maintaining social order?",
+                    questionMly: "Menurut agama Hindu, bagaimanakah golongan kasta Vaishya menyumbang kepada mengekalkan ketenteraman sosial?",
+                    options: [
+                        { eng: "Sustaining society through farming, trade and commerce", mly: "Menyokong masyarakat melalui pertanian, perdagangan dan perniagaan", isCorrect: true },
+                        { eng: "Seeking ultimate truth and conducting sacred rituals", mly: "Mencari kebenaran mutlak dan mengendalikan upacara suci", isCorrect: false },
+                        { eng: "Protecting people and ruling with strength as warriors", mly: "Melindungi rakyat dan memerintah dengan kekuatan sebagai pahlawan", isCorrect: false },
+                        { eng: "Supporting all other classes through physical labor", mly: "Menyokong semua kelas lain melalui kerja buruh fizikal", isCorrect: false }
+                    ],
+                    hintEng: "This class includes merchants, business professionals, and agricultural managers.",
+                    hintMly: "Kelas ini termasuk peniaga, profesional perniagaan, dan pengurus pertanian.",
+                    explanationEng: "In the balanced society, the merchant/Vaishya sustains, the warrior/Kshatriya protects, and the priest/Brahmin seeks truth.",
+                    explanationMly: "Dalam masyarakat seimbang, pedagang/Vaishya menyokong, pahlawan/Kshatriya melindungi, dan pendeta/Brahmin mencari kebenaran."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that it is spiritually better to perform one's own natural duty (Svadharma) imperfectly than another's duty _______.",
+                    questionMly: "Agama Hindu mengajar bahawa adalah lebih baik melakukan tugas semula jadi sendiri (Svadharma) dengan kurang sempurna daripada melakukan tugas orang lain dengan _______.",
+                    dragItems: [
+                        { text: "well", isCorrect: true },
+                        { text: "poorly", isCorrect: false },
+                        { text: "slowly", isCorrect: false }
+                    ],
+                    blankLabel: "[ Comparative Execution / Perlaksanaan Perbandingan ]",
+                    hintEng: "This fundamental rule from the Bhagavad Gita warns against pretending to have another's inborn nature.",
+                    hintMly: "Peraturan asas dari Bhagavad Gita ini memberi amaran terhadap perbuatan berpura-pura memiliki sifat semula jadi orang lain.",
+                    explanationEng: "Performing your own natural duty, even imperfectly, aligns you with truth and avoids the disorder of Adharma.",
+                    explanationMly: "Melaksanakan tugas semula jadi anda, walaupun kurang sempurna, menyelaraskan anda dengan kebenaran dan mengelak kekacauan Adharma."
+                }
+            ],
+
+            // BOOK 3: Personal Virtue in Hinduism
+            3: [
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, while social virtue is about following the duties you are born into, personal virtue is about:",
+                    questionMly: "Menurut agama Hindu, walaupun kebajikan sosial adalah tentang mematuhi tugas kelahiran anda, kebajikan peribadi adalah tentang:",
+                    options: [
+                        { eng: "How you perform your duties, with your attitude and sincerity", mly: "Bagaimana anda melakukan tugas anda, dengan sikap dan keikhlasan anda", isCorrect: true },
+                        { eng: "Changing your caste dynamically through physical wealth", mly: "Menukar kasta anda secara dinamik melalui kekayaan fizikal", isCorrect: false },
+                        { eng: "Overthrowing social classes through physical protests", mly: "Menggulingkan kelas sosial melalui protes fizikal", isCorrect: false },
+                        { eng: "Performing ancient ritual sacrifices better than the priest", mly: "Melakukan korban ritual kuno lebih baik daripada pendeta", isCorrect: false }
+                    ],
+                    hintEng: "It is about the inward quality, discipline, and heart that you bring to your actions.",
+                    hintMly: "Ia adalah tentang kualiti dalaman, disiplin, dan hati yang anda bawa ke dalam tindakan anda.",
+                    explanationEng: "Personal virtue focuses on the attitude, inner discipline, and sincerity of action, rather than just outward compliance.",
+                    explanationMly: "Kebajikan peribadi memberi tumpuan kepada sikap, disiplin dalaman, dan keikhlasan tindakan, bukan sekadar kepatuhan luaran."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that a personally virtuous person keeps their mind _______ even when the world stirs, like a lake after a stone is tossed.",
+                    questionMly: "Agama Hindu mengajar bahawa orang yang berbakti secara peribadi menjaga fikiran mereka _______ walaupun dunia bergolak, seperti tasik selepas batu dicampak.",
+                    dragItems: [
+                        { text: "calm", isCorrect: true },
+                        { text: "restless", isCorrect: false },
+                        { text: "angry", isCorrect: false }
+                    ],
+                    blankLabel: "[ Mental State / Keadaan Minda ]",
+                    hintEng: "Think of the ripple metaphor used by Guru Anand beside the beautiful calm lake.",
+                    hintMly: "Fikirkan metafora riak yang digunakan oleh Guru Anand di tepi tasik tenang yang indah.",
+                    explanationEng: "A key personal virtue is maintaining a balanced, undisturbed mind amidst external challenges.",
+                    explanationMly: "Kebajikan peribadi utama adalah mengekalkan fikiran yang seimbang dan tidak terganggu di tengah cabaran luaran."
+                },
+                {
+                    type: "Matching",
+                    questionEng: "Match the ethical attitudes with their descriptions in Hindu personal virtue:",
+                    questionMly: "Padankan sikap etika dengan huraian mereka dalam kebajikan peribadi Hindu:",
+                    pairs: [
+                        { left: "Detachment (Tanpa Keterikatan)", right: "Doing duty without selfish desire for rewards / Menjalankan tugas tanpa tamak akan hasil" },
+                        { left: "Contentment (Kepuasan)", right: "Being satisfied with your born role & place / Berpuas hati dengan peranan & kasta kelahiran" },
+                        { left: "Discipline (Disiplin diri)", right: "Staying focused on the natural flow of life / Sentiasa fokus kepada aliran semula jadi hayat" }
+                    ],
+                    hintEng: "Detachment means giving up fruit anxiety. Contentment is peace with one's lot. Discipline is focus.",
+                    hintMly: "Detasmen bermakna melepaskan kebimbangan hasil. Kepuasan ialah berdamai dengan nasib. Disiplin ialah fokus.",
+                    explanationEng: "True personal virtue lies in being content, highly disciplined, and completely detached from the results of action.",
+                    explanationMly: "Kebajikan peribadi sebenar terletak pada kepuasan hati, berdisiplin tinggi, dan melepaskan keterikatan kepada hasil tindakan."
+                },
+                {
+                    type: "Blank",
+                    questionEng: "Hindu believes that a warrior must fight when it is right to do so, even if it goes against the ideal of _______.",
+                    questionMly: "Umat Hindu percaya bahawa seorang pahlawan mesti bertarung apabila betul berbuat demikian, walaupun bertentangan dengan ideal _______.",
+                    options: ["nonviolence", "honesty", "study"],
+                    correctAnswer: "nonviolence",
+                    hintEng: "This specific exception is discussed in the Bhagavad Gita regarding kshatriya duty.",
+                    hintMly: "Pengecualian khusus ini dibincangkan dalam Bhagavad Gita mengenai tugas kshatriya.",
+                    explanationEng: "A warrior's personal virtue is fulfilling their duty of battle for justice, which overrides generic nonviolence.",
+                    explanationMly: "Kebajikan peribadi pahlawan adalah memenuhi tugas pertempuran demi keadilan, yang mengatasi tanpa keganasan umum."
+                },
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, why do actions performed with complete detachment create absolutely no binding karma?",
+                    questionMly: "Menurut agama Hindu, mengapakah tindakan yang dilakukan dengan pelepasan keterikatan sepenuhnya langsung tidak mencipta karma mengikat?",
+                    options: [
+                        { eng: "Because binding karma is born from personal desire and selfish motive", mly: "Kerana karma yang mengikat lahir daripada keinginan peribadi dan motif pentingkan diri", isCorrect: true },
+                        { eng: "Because detached actions are performed invisible to gods", mly: "Kerana tindakan tanpa keterikatan dilakukan secara halimunan bagi para dewa", isCorrect: false },
+                        { eng: "Because such actions are automatically deleted by the priests", mly: "Kerana tindakan sedemikian dipadamkan secara automatik oleh para pendeta", isCorrect: false },
+                        { eng: "Because they do not consume physical human energy", mly: "Kerana ia tidak menggunakan tenaga fizikal manusia", isCorrect: false }
+                    ],
+                    hintEng: "Guru Anand explained: if someone acts without desire or selfish motive, their actions create no karma.",
+                    hintMly: "Guru Anand menjelaskan: jika seseorang bertindak tanpa keinginan atau motif mementingkan diri, tindakan mereka tidak mencipta karma.",
+                    explanationEng: "Since desire is the generator of karma, selfless action leaves no spiritual residue on the soul.",
+                    explanationMly: "Oleh kerana keinginan adalah penjana karma, tindakan tanpa pamrih tidak meninggalkan sisa rohani pada jiwa."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that to perform duties with personal virtue, a person must let go of pride, greed, and _______.",
+                    questionMly: "Agama Hindu mengajar bahawa untuk melaksanakan tugas dengan kebajikan peribadi, seseorang mesti melepaskan kesombongan, ketamakan, dan _______.",
+                    dragItems: [
+                        { text: "ambition", isCorrect: true },
+                        { text: "wisdom", isCorrect: false },
+                        { text: "nonviolence", isCorrect: false }
+                    ],
+                    blankLabel: "[ Ego Drive / Dorongan Ego ]",
+                    hintEng: "These represent selfish drives that make one worry about rewards instead of doing duty.",
+                    hintMly: "Ini mewakili dorongan mementingkan diri yang membuatkan seseorang bimbang tentang ganjaran dan bukannya tugas.",
+                    explanationEng: "Letting go of pride, greed, and ambition is critical to achieving a calm, disciplined mind.",
+                    explanationMly: "Melepaskan kesombongan, ketamakan, dan cita-cita adalah penting untuk mencapai fikiran yang tenang dan berdisiplin."
+                },
+                {
+                    type: "Matching",
+                    questionEng: "Match the types of action with their spiritual consequences in Hindu beliefs:",
+                    questionMly: "Padankan jenis tindakan dengan akibat rohani mereka dalam kepercayaan Hindu:",
+                    pairs: [
+                        { left: "Action with desire", right: "Generates binding karma & keeps one in rebirth / Cipta karma mengikat & kitar lahir semula" },
+                        { left: "Action without desire", right: "Leads to freedom from karma & cycles / Membawa kepada kebebasan daripada karma & kitaran" },
+                        { left: "Stopping karma creation", right: "Brings soul closer to final salvation (Moksha) / Dekatkan jiwa kepada pembebasan akhir" }
+                    ],
+                    hintEng: "Desire binds. No desire frees. Zero karma leads straight to salvation.",
+                    hintMly: "Keinginan mengikat. Tiada keinginan membebaskan. Sifar karma bawa terus kepada keselamatan.",
+                    explanationEng: "Selfless action neutralizes karmic binding, eventually ending the cycle of rebirth.",
+                    explanationMly: "Tindakan tanpa mementingkan diri meneutralkan ikatan karma, akhirnya menamatkan kitaran lahir semula."
+                },
+                {
+                    type: "Blank",
+                    questionEng: "Hinduism teaches that a wise person acts without attachment to the _______ of action, staying content and pure in heart.",
+                    questionMly: "Agama Hindu mengajar bahawa orang yang bijak bertindak tanpa berpaut kepada _______ tindakan, kekal puas dan suci hatinya.",
+                    options: ["fruits", "rules", "limits"],
+                    correctAnswer: "fruits",
+                    hintEng: "Think of the common phrase in the Bhagavad Gita regarding actions and rewards.",
+                    hintMly: "Fikirkan frasa biasa dalam Bhagavad Gita mengenai tindakan dan ganjaran.",
+                    explanationEng: "The 'fruits' of action refer to the results, rewards, or recognition arising from performing one's duty.",
+                    explanationMly: "'Buah' tindakan merujuk kepada hasil, ganjaran, atau pengiktirafan yang timbul daripada melaksanakan tugas."
+                },
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, what is the ultimate result of achieving complete freedom from karma through desireless action?",
+                    questionMly: "Menurut agama Hindu, apakah hasil muktamad daripada mencapai kebebasan sepenuhnya daripada karma melalui tindakan tanpa keinginan?",
+                    options: [
+                        { eng: "Final liberation, known as salvation or moksha", mly: "Pembebasan muktamad, dikenali sebagai penyelamatan atau moksha", isCorrect: true },
+                        { eng: "Becoming the physical king of the warrior caste", mly: "Menjadi raja fizikal bagi kasta pahlawan", isCorrect: false },
+                        { eng: "Gaining the supernatural power to create physical gold", mly: "Memperoleh kuasa ghaib untuk mencipta emas fizikal", isCorrect: false },
+                        { eng: "Gaining control over all planetary movements", mly: "Mendapat kawalan ke atas semua pergerakan planet", isCorrect: false }
+                    ],
+                    hintEng: "It is the final escape from the endless circle of birth, death, and rebirth.",
+                    hintMly: "Ia adalah pelepasan terakhir daripada bulatan kelahiran, kematian, dan kelahiran semula yang tidak berkesudahan.",
+                    explanationEng: "DESIRELESS action ends karmic accumulation, thereby facilitating the attainment of final liberation.",
+                    explanationMly: "Tindakan TANPA KEINGINAN menamatkan pengumpulan karma, dengan itu memudahkan pencapaian pembebasan muktamad."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that to live with personal virtue is to do one's duty with a pure _______, without pride.",
+                    questionMly: "Agama Hindu mengajar bahawa hidup dengan kebajikan peribadi adalah melakukan tugas seseorang dengan _______ yang suci, tanpa kesombongan.",
+                    dragItems: [
+                        { text: "heart", isCorrect: true },
+                        { text: "mind", isCorrect: false },
+                        { text: "ego", isCorrect: false }
+                    ],
+                    blankLabel: "[ Core Sincerity / Keikhlasan Teras ]",
+                    hintEng: "Arjun smiled in understanding when the Guru emphasized this emotional seat of virtue.",
+                    hintMly: "Arjun tersenyum faham apabila Guru menekankan kedudukan emosi kebajikan ini.",
+                    explanationEng: "A pure heart represents sincerity and the absence of selfish motives during execution of duty.",
+                    explanationMly: "Hati yang suci mewakili keikhlasan dan ketiadaan motif mementingkan diri semasa melaksanakan tugas."
+                }
+            ],
+
+            // BOOK 4: Good and Bad in Hinduism
+            4: [
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, having good character fundamentally means:",
+                    questionMly: "Menurut agama Hindu, mempunyai watak yang baik pada asasnya bermaksud:",
+                    options: [
+                        { eng: "Live according to your true, inherent nature and abilities (Svadharma)", mly: "Hidup mengikut sifat sebenar, semula jadi dan kebolehan anda (Svadharma)", isCorrect: true },
+                        { eng: "Pretending to have high spiritual virtues you do not possess", mly: "Berpura-pura mempunyai kebajikan rohani yang tinggi yang tidak anda miliki", isCorrect: false },
+                        { eng: "Acquiring extensive formal academic degrees from foreign colleges", mly: "Memperoleh ijazah akademik formal yang luas dari kolej luar negara", isCorrect: false },
+                        { eng: "Strictly avoiding all types of action to escape karma", mly: "Mengelak dengan ketat semua jenis tindakan untuk melarikan diri dari karma", isCorrect: false }
+                    ],
+                    hintEng: "Guru Kiran explained that good character is staying true to your natural qualities and place in life.",
+                    hintMly: "Guru Kiran menjelaskan bahawa watak yang baik adalah kekal setia kepada kualiti semula jadi dan tempat anda dalam kehidupan.",
+                    explanationEng: "Good character in Hindu thought is living in alignment with one's inborn nature and cosmic duty.",
+                    explanationMly: "Watak yang baik dalam pemikiran Hindu adalah hidup selaras dengan sifat semula jadi lahiriah dan tugas kosmik seseorang."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that the only real wrong or 'evil' is to go against who you are meant to be, violating your natural capacity, known as _______.",
+                    questionMly: "Agama Hindu mengajar bahawa satu-satunya kesalahan atau 'kejahatan' sebenar adalah menentang diri anda yang sepatutnya, melanggar kapasiti semula jadi anda, dikenali sebagai _______.",
+                    dragItems: [
+                        { text: "adhikara", isCorrect: true },
+                        { text: "karma", isCorrect: false },
+                        { text: "atman", isCorrect: false }
+                    ],
+                    blankLabel: "[ Natural Capacity / Kapasiti Semula Jadi ]",
+                    hintEng: "This Sanskrit word means natural talent, qualification, or inborn capacity.",
+                    hintMly: "Perkataan Sanskrit ini bermaksud bakat semula jadi, kelayakan, atau kapasiti lahiriah.",
+                    explanationEng: "Violating one's adhikara (natural capability) is considered the only true moral wrong or error.",
+                    explanationMly: "Melanggar adhikara (keupayaan semula jadi) seseorang dianggap sebagai satu-satunya kesalahan atau kesilapan moral yang sebenar."
+                },
+                {
+                    type: "Matching",
+                    questionEng: "Match the moral concepts with their descriptions according to Hinduism:",
+                    questionMly: "Padankan konsep moral dengan penerangannya menurut agama Hindu:",
+                    pairs: [
+                        { left: "Good Character", right: "Expressing and fulfilling your true inherent nature / Menzahirkan & memenuhi sifat semula jadi anda" },
+                        { left: "Bad Character", right: "Going against your nature and pretending to be other / Menentang sifat anda & berpura-pura lain" },
+                        { left: "Atman", right: "The divine inner self guiding righteous acts / Diri dalaman ilahi yang membimbing perbuatan murni" }
+                    ],
+                    hintEng: "Good is alignment. Bad is pretending or hypocrisy. Atman is the inner divine guide.",
+                    hintMly: "Baik adalah penjajaran. Buruk adalah berpura-pura atau hipokrasi. Atman adalah panduan ilahi dalaman.",
+                    explanationEng: "Hypocrisy or pretending to be someone else represents bad character, violating one's organic identity.",
+                    explanationMly: "Hipokrasi atau berpura-pura menjadi orang lain mewakili watak buruk, melanggar identiti organik seseorang."
+                },
+                {
+                    type: "Blank",
+                    questionEng: "Hindu believes that going against your true nature is not a punishment, but a mistake that creates _______ within yourself.",
+                    questionMly: "Umat Hindu percaya bahawa menentang sifat semula jadi anda bukanlah satu hukuman, tetapi kesilapan yang mewujudkan _______ dalam diri anda.",
+                    options: ["imbalance", "sin", "power"],
+                    correctAnswer: "imbalance",
+                    hintEng: "Look at Guru Kiran's explanation: going against nature isn't punishment, but a mistake creating friction.",
+                    hintMly: "Lihat penjelasan Guru Kiran: bertindak bertentangan dengan sifat semula jadi bukan hukuman, tetapi kesilapan membina geseran.",
+                    explanationEng: "Violating Svadharma acts like physical misalignment, disrupting internal harmony and cosmic balance.",
+                    explanationMly: "Melanggar Svadharma bertindak seperti salah jajaran fizikal, mengganggu keharmonian dalaman dan keseimbangan kosmik."
+                },
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, what happens to conventional ideas of good and bad for extraordinary souls seeking direct spiritual liberation?",
+                    questionMly: "Menurut agama Hindu, apakah yang berlaku kepada idea konvensional tentang baik dan buruk bagi jiwa-jiwa luar biasa yang mencari pembebasan rohani secara langsung?",
+                    options: [
+                        { eng: "Ordinary ideas of good and bad no longer apply to them", mly: "Idea biasa tentang baik dan buruk tidak lagi terpakai kepada mereka", isCorrect: true },
+                        { eng: "They are severely punished for violating basic social rules", mly: "Mereka dihukum berat kerana melanggar peraturan asas sosial", isCorrect: false },
+                        { eng: "They must perform double physical labor for Shudras", mly: "Mereka mesti melakukan kerja buruh fizikal berganda untuk Shudra", isCorrect: false },
+                        { eng: "Their past karma multiplies instantly", mly: "Karma lampau mereka berlipat ganda serta-merta", isCorrect: false }
+                    ],
+                    hintEng: "When one attains true wisdom or deep divine love, they rise beyond normal moral distinctions.",
+                    hintMly: "Apabila seseorang mencapai kebijaksanaan sebenar atau kasih sayang ilahi yang mendalam, mereka melangkaui perbezaan moral biasa.",
+                    explanationEng: "Great souls who transcend standard ego operate from direct divine wisdom, surpassing basic dualities of good and bad.",
+                    explanationMly: "Jiwa-jiwa agung yang melangkaui ego standard beroperasi dari kebijaksanaan ilahi langsung, mengatasi dualiti asas baik dan buruk."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that true self-knowledge means recognizing the divine _______ within, which naturally guides righteous action.",
+                    questionMly: "Agama Hindu mengajar bahawa pengetahuan diri yang sebenar bermakna mengenali _______ ilahi di dalam, yang secara semula jadi membimbing tindakan murni.",
+                    dragItems: [
+                        { text: "Atman", isCorrect: true },
+                        { text: "Jiva", isCorrect: false },
+                        { text: "Karma", isCorrect: false }
+                    ],
+                    blankLabel: "[ Divine Inner Self / Diri Ilahi Dalaman ]",
+                    hintEng: "It is the unchanging, supreme spiritual spark within every living entity.",
+                    hintMly: "Ia adalah percikan rohani yang tidak berubah dan agung dalam setiap entiti hidup.",
+                    explanationEng: "Realizing the Atman connects a person directly to righteousness, removing the need for external force.",
+                    explanationMly: "Menyedari Atman menghubungkan seseorang terus kepada kebenaran, menghapuskan keperluan untuk paksaan luaran."
+                },
+                {
+                    type: "Matching",
+                    questionEng: "Match the spiritual paths with their moral results according to Hinduism:",
+                    questionMly: "Padankan jalan rohani dengan keputusan moral mereka menurut agama Hindu:",
+                    pairs: [
+                        { left: "Living by Dharma", right: "Maintains social order, harmony & earns good karma / Kekal ketenteraman, harmoni & dapat karma baik" },
+                        { left: "Living by Adharma", right: "Causes confusion, disorder & suffering / Membawa kekeliruan, kekacauan & penderitaan" },
+                        { left: "Attaining True Wisdom", right: "Ordinary moral distinctions fade away / Perbezaan moral biasa pudar sepenuhnya" }
+                    ],
+                    hintEng: "Dharma maintains cosmic harmony. Adharma leads to chaos. Supreme wisdom transcends dualism.",
+                    hintMly: "Dharma mengekalkan keharmonian kosmik. Adharma membawa kepada huru-hara. Kebijaksanaan agung melangkaui dualisme.",
+                    explanationEng: "Dharma upholds structural stability, whereas Adharma ruptures it, and spiritual wisdom transcends moral metrics.",
+                    explanationMly: "Dharma menegakkan kestabilan struktur, manakala Adharma memecahkannya, dan kebijaksanaan rohani melangkaui metrik moral."
+                },
+                {
+                    type: "Blank",
+                    questionEng: "Hindu believes that a person's character is judged by how faithfully they follow their own _______ and connected virtues.",
+                    questionMly: "Umat Hindu percaya bahawa watak seseorang dinilai berdasarkan sejauh mana mereka mematuhi _______ sendiri dan kebajikan yang berkaitan.",
+                    options: ["duty", "desires", "reputation"],
+                    correctAnswer: "duty",
+                    hintEng: "A person's character is not measured by trying to be someone else, but sticking to their assigned life work.",
+                    hintMly: "Watak seseorang tidak diukur dengan cuba menjadi orang lain, tetapi berpegang pada kerja kehidupan mereka.",
+                    explanationEng: "One's spiritual evaluation depends entirely on Svadharma compliance, which represents individual duty.",
+                    explanationMly: "Penilaian rohani seseorang bergantung sepenuhnya pada pematuhan Svadharma, yang mewakili tugas individu."
+                },
+                {
+                    type: "MCQ",
+                    questionEng: "According to Hinduism, what makes a person have a 'bad character'?",
+                    questionMly: "Menurut agama Hindu, apakah yang menyebabkan seseorang itu mempunyai 'watak buruk'?",
+                    options: [
+                        { eng: "Going against their true nature or pretending to be someone they are not", mly: "Menentang sifat semula jadi mereka atau berpura-pura menjadi seseorang yang bukan diri mereka", isCorrect: true },
+                        { eng: "Failing to acquire vast physical material possessions", mly: "Gagal memperoleh harta benda fizikal yang luas", isCorrect: false },
+                        { eng: "Being unable to chant all Vedas perfectly from memory", mly: "Tidak dapat melantunkan semua kitab Veda dengan sempurna daripada ingatan", isCorrect: false },
+                        { eng: "Performing their assigned caste duties with small imperfections", mly: "Melaksanakan tugas kasta mereka dengan kecacatan kecil", isCorrect: false }
+                    ],
+                    hintEng: "Hypocrisy and pretending represent the core moral failure in the Bhagavad Gita.",
+                    hintMly: "Hipokrasi dan berpura-pura mewakili kegagalan moral teras dalam Bhagavad Gita.",
+                    explanationEng: "Hypocrisy disrupts individual integrity, throwing the personal mind and social fabric into imbalance.",
+                    explanationMly: "Hipokrasi mengganggu integriti individu, menyebabkan minda peribadi dan fabrik sosial mengalami ketidakseimbangan."
+                },
+                {
+                    type: "DragDrop",
+                    questionEng: "Hinduism teaches that for those who have fully realized their higher Self, conventional moral rules no longer apply in the _______ way.",
+                    questionMly: "Agama Hindu mengajar bahawa bagi mereka yang telah menyedari sepenuhnya Diri yang tinggi, peraturan moral konvensional tidak lagi terpakai dengan cara yang _______.",
+                    dragItems: [
+                        { text: "same", isCorrect: true },
+                        { text: "strict", isCorrect: false },
+                        { text: "opposite", isCorrect: false }
+                    ],
+                    blankLabel: "[ Rule Application / Penggunaan Peraturan ]",
+                    hintEng: "Because their actions flow purely from divine wisdom and spontaneous compassion.",
+                    hintMly: "Kerana tindakan mereka mengalir murni dari kebijaksanaan ilahi dan belas kasihan spontan.",
+                    explanationEng: "Enlightened beings act perfectly without rules, as they have transcended personal ego and binding desires.",
+                    explanationMly: "Makhluk yang tercerahkan bertindak dengan sempurna tanpa peraturan, kerana mereka telah melangkaui ego peribadi dan keinginan mengikat."
+                }
+            ]
+        };
+
+        // PRE-POPULATED LEADERBOARD (Malaysian Edutech style)
+        let leaderboard = [
+            { name: "Arjun Krishnan", score: 980 },
+            { name: "Siti Nurhaliza", score: 950 },
+            { name: "Danial Hakimi", score: 910 },
+            { name: "Muthu Ramasamy", score: 870 },
+            { name: "Meena Kumari", score: 840 },
+            { name: "Ravi Shankar", score: 800 }
+        ];
+
+        // STATE MANAGER VARIABLES
+        let activeBook = null;
+        let activeQuestionIndex = 0;
+        let activeScore = 0;
+        let attemptCounter = 0;
+        let selectedDragItem = null;
+        let matchingState = { leftSelected: null, matches: {} };
+        let activeQuestionData = null;
+        let bookProgress = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        let isTransitioning = false; // Prevents double click / fast click race conditions!
+
+        // MUSIC & AUDIO ENGINE (Synthesized via Web Audio API)
+        let audioCtx = null;
+        let musicTimer = null;
+        let melodyStep = 0;
+        let isMusicPlaying = false;
+
+        // Pentatonic scale notes for a super happy, cheerful music box tune
+        const melodyNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33];
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // SAFETY WRAPPER FOR LOCAL STORAGE (Avoid crashes in blocked sandboxes/iframes)
+        function safeGetLocalStorage(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function safeSetLocalStorage(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (e) {}
+        }
+
+        // Play playful music box notes in a loop
+        function startCheerfulMusic() {
+            try {
+                initAudioContext();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                
+                if (musicTimer) clearInterval(musicTimer);
+                
+                melodyStep = 0;
+                musicTimer = setInterval(() => {
+                    playMelodyStep();
+                }, 350);
+            } catch (e) {
+                console.log("Audio synth error: ", e);
+            }
+        }
+
+        function playMelodyStep() {
+            try {
+                if (!audioCtx || audioCtx.state === 'suspended') return;
+                const now = audioCtx.currentTime;
+                
+                // Cheerful Bass pluck on step 0 and 4 to add a playful bounce rhythm
+                if (melodyStep % 4 === 0) {
+                    const bassOsc = audioCtx.createOscillator();
+                    const bassGain = audioCtx.createGain();
+                    bassOsc.connect(bassGain);
+                    bassGain.connect(audioCtx.destination);
+                    
+                    bassOsc.type = 'sine';
+                    const bassFreq = (melodyStep % 8 === 0) ? 130.81 : 196.00;
+                    bassOsc.frequency.setValueAtTime(bassFreq, now);
+                    
+                    bassGain.gain.setValueAtTime(0, now);
+                    bassGain.gain.linearRampToValueAtTime(0.12, now + 0.05);
+                    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                    
+                    bassOsc.start(now);
+                    bassOsc.stop(now + 0.45);
+                }
+
+                // Melodic top sweet pluck
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1400, now);
+
+                osc.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                osc.type = 'triangle';
+                const noteFreq = melodyNotes[melodyStep % melodyNotes.length];
+                osc.frequency.setValueAtTime(noteFreq, now);
+
+                gainNode.gain.setValueAtTime(0, now);
+                gainNode.gain.linearRampToValueAtTime(0.06, now + 0.02);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+                osc.start(now);
+                osc.stop(now + 0.3);
+
+                melodyStep++;
+            } catch (e) {}
+        }
+
+        function stopCheerfulMusic() {
+            if (musicTimer) {
+                clearInterval(musicTimer);
+                musicTimer = null;
+            }
+        }
+
+        function playSynthSound(type) {
+            try {
+                initAudioContext();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    const now = audioCtx.currentTime;
+                    gainNode.gain.setValueAtTime(0.2, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+                    osc.start();
+                    osc.stop(now + 0.6);
+                } else if (type === 'fail') {
+                    const now = audioCtx.currentTime;
+                    gainNode.gain.setValueAtTime(0.3, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(120, now);
+                    osc.frequency.linearRampToValueAtTime(80, now + 0.3);
+                    osc.start();
+                    osc.stop(now + 0.4);
+                } else if (type === 'match') {
+                    const now = audioCtx.currentTime;
+                    gainNode.gain.setValueAtTime(0.15, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, now);
+                    osc.frequency.setValueAtTime(1320, now + 0.08);
+                    osc.start();
+                    osc.stop(now + 0.2);
+                }
+            } catch (e) {}
+        }
+
+        function toggleBackgroundMusic() {
+            initAudioContext();
+            const btn = document.getElementById("musicToggleBtn");
+            const icon = document.getElementById("musicIcon");
+            
+            if (isMusicPlaying) {
+                stopCheerfulMusic();
+                isMusicPlaying = false;
+                icon.innerText = "🎵 MUSIC: OFF";
+                btn.className = "bg-amber-600 hover:bg-amber-700 p-2.5 rounded-full transition-transform active:scale-95 shadow-md flex items-center space-x-1";
+            } else {
+                startCheerfulMusic();
+                isMusicPlaying = true;
+                icon.innerText = "🎵 MUSIC: PLAYING 💃";
+                btn.className = "bg-emerald-600 hover:bg-emerald-700 p-2.5 rounded-full transition-transform active:scale-95 shadow-md flex items-center space-x-1 correct-sparkle";
+            }
+        }
+
+        // LOAD PROGRESS AND LEADERBOARD SAFELY ON WINDOW LOAD
+        window.onload = function() {
+            const prog = safeGetLocalStorage("hinduQuiz_progress");
+            const lead = safeGetLocalStorage("hinduQuiz_leaderboard");
+            
+            if (prog) {
+                try { bookProgress = JSON.parse(prog); } catch (e) {}
+            }
+            if (lead) {
+                try { leaderboard = JSON.parse(lead); } catch (e) {}
+            }
+            updateMenuProgressBars();
+            populateLeaderboard();
+        }
+
+        function updateMenuProgressBars() {
+            for (let i = 1; i <= 4; i++) {
+                const count = bookProgress[i];
+                document.getElementById(`progressText${i}`).innerText = `${count}/10`;
+                const bar = document.getElementById(`progressBar${i}`);
+                bar.style.width = `${count * 10}%`;
+            }
+        }
+
+        function populateLeaderboard() {
+            leaderboard.sort((a, b) => b.score - a.score);
+            const tbody = document.getElementById("leaderboardBody");
+            tbody.innerHTML = "";
+            leaderboard.slice(0, 6).forEach((item, index) => {
+                const tr = document.createElement("tr");
+                tr.className = index % 2 === 0 ? "bg-amber-50/50" : "bg-white";
+                
+                let rankBadge = `${index + 1}`;
+                if (index === 0) rankBadge = "🥇 1st";
+                if (index === 1) rankBadge = "🥈 2nd";
+                if (index === 2) rankBadge = "🥉 3rd";
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-amber-700">${rankBadge}</td>
+                    <td class="py-3 px-4 font-bold">${item.name}</td>
+                    <td class="py-3 px-4 text-right font-black text-amber-600">${item.score} pts</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function resetLeaderboard() {
+            leaderboard = [
+                { name: "Arjun Krishnan", score: 980 },
+                { name: "Siti Nurhaliza", score: 950 },
+                { name: "Danial Hakimi", score: 910 },
+                { name: "Muthu Ramasamy", score: 870 },
+                { name: "Meena Kumari", score: 840 },
+                { name: "Ravi Shankar", score: 800 }
+            ];
+            safeSetLocalStorage("hinduQuiz_leaderboard", JSON.stringify(leaderboard));
+            populateLeaderboard();
+        }
+
+        /******************************************************************
+         * GAME NAVIGATION CORE LOGIC
+         ******************************************************************/
+        function startQuizSet(bookNum) {
+            initAudioContext();
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            activeBook = bookNum;
+            activeQuestionIndex = 0;
+            activeScore = 0;
+            attemptCounter = 0;
+            isTransitioning = false;
+
+            document.getElementById("mainMenuScreen").classList.add("hidden");
+            document.getElementById("congratsScreen").classList.add("hidden");
+            document.getElementById("quizScreen").classList.remove("hidden");
+
+            document.getElementById("quizBadge").innerText = `Book ${bookNum}`;
+            renderQuestion();
+        }
+
+        function backToMainMenu() {
+            isTransitioning = false;
+            document.getElementById("quizScreen").classList.add("hidden");
+            document.getElementById("congratsScreen").classList.add("hidden");
+            document.getElementById("mainMenuScreen").classList.remove("hidden");
+            updateMenuProgressBars();
+            populateLeaderboard();
+        }
+
+        function renderQuestion() {
+            selectedDragItem = null;
+            matchingState = { leftSelected: null, matches: {} };
+            attemptCounter = 0;
+            isTransitioning = false; // Reset transition lock
+            
+            document.getElementById("explanationBox").classList.add("hidden");
+
+            const setQuestions = quizDatabase[activeBook];
+            activeQuestionData = setQuestions[activeQuestionIndex];
+
+            document.getElementById("currentQNum").innerText = activeQuestionIndex + 1;
+            document.getElementById("currentScoreDisplay").innerText = activeScore;
+            document.getElementById("activeQuizProgress").style.width = `${(activeQuestionIndex) * 10}%`;
+
+            document.getElementById("questionTextEng").innerText = activeQuestionData.questionEng;
+            document.getElementById("questionTextMly").innerText = activeQuestionData.questionMly;
+
+            const workspace = document.getElementById("interactionWorkspace");
+            workspace.innerHTML = "";
+
+            if (activeQuestionData.type === "MCQ") {
+                renderMCQWorkspace(workspace);
+            } else if (activeQuestionData.type === "DragDrop") {
+                renderDragDropWorkspace(workspace);
+            } else if (activeQuestionData.type === "Matching") {
+                renderMatchingWorkspace(workspace);
+            } else if (activeQuestionData.type === "Blank") {
+                renderBlankWorkspace(workspace);
+            }
+        }
+
+        /******************************************************************
+         * SPECIFIC QUESTION TYPE INTERACTIVITY BUILDERS
+         ******************************************************************/
+
+        // STYLE 1: MULTIPLE CHOICE QUESTION (MCQ)
+        function renderMCQWorkspace(container) {
+            const grid = document.createElement("div");
+            grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 w-full";
+
+            const shuffledOptions = [...activeQuestionData.options].sort(() => Math.random() - 0.5);
+
+            shuffledOptions.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-left bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 hover:border-amber-400 p-4 rounded-2xl shadow-sm transition-all duration-200 active:scale-98 flex flex-col justify-between bounce-hover";
+                btn.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <span class="bg-amber-500 text-white font-black rounded-full h-6 w-6 flex items-center justify-center text-xs shrink-0">${String.fromCharCode(65 + idx)}</span>
+                        <div class="space-y-1">
+                            <p class="font-bold text-sm md:text-base text-amber-900">${opt.eng}</p>
+                            <p class="text-xs text-amber-700 italic font-medium">${opt.mly}</p>
+                        </div>
+                    </div>
+                `;
+                btn.onclick = () => {
+                    checkAnswer(opt.isCorrect);
+                };
+                grid.appendChild(btn);
+            });
+
+            container.appendChild(grid);
+        }
+
+        // STYLE 2: DRAG & DROP WITH MOBILE DUAL CLICK COMPATIBILITY
+        function renderDragDropWorkspace(container) {
+            const area = document.createElement("div");
+            area.className = "flex flex-col space-y-6 items-center w-full";
+
+            const targetBox = document.createElement("div");
+            targetBox.id = "dragDropTargetZone";
+            targetBox.className = "w-full max-w-md bg-amber-50 border-4 border-dashed border-amber-300 rounded-3xl p-6 text-center shadow-inner transition-all flex flex-col items-center justify-center min-h-[90px]";
+            targetBox.innerHTML = `
+                <p class="text-sm text-amber-500 font-bold" id="targetPlaceholderText">${activeQuestionData.blankLabel}</p>
+            `;
+
+            targetBox.ondragover = (e) => e.preventDefault();
+            targetBox.ondrop = (e) => {
+                e.preventDefault();
+                if (isTransitioning) return;
+                const text = e.dataTransfer.getData("text");
+                const isCorrect = e.dataTransfer.getData("isCorrect") === "true";
+                executeDragDropDrop(text, isCorrect);
+            };
+            targetBox.onclick = () => {
+                if (isTransitioning) return;
+                if (selectedDragItem) {
+                    executeDragDropDrop(selectedDragItem.text, selectedDragItem.isCorrect);
+                }
+            };
+
+            const instructLabel = document.createElement("p");
+            instructLabel.className = "text-xs font-black text-amber-600 animate-pulse text-center";
+            instructLabel.innerText = "👉 Click an option and click the target box, OR drag the card to the target zone! / Klik pilihan dan klik kotak sasaran, ATAU seret kad!";
+
+            const cardsGrid = document.createElement("div");
+            cardsGrid.className = "flex flex-wrap justify-center gap-4 w-full pt-2";
+
+            const shuffledItems = [...activeQuestionData.dragItems].sort(() => Math.random() - 0.5);
+
+            shuffledItems.forEach((item) => {
+                const card = document.createElement("div");
+                card.draggable = true;
+                card.className = "bg-white border-2 border-amber-300 rounded-2xl py-3 px-6 shadow-md cursor-pointer transition-all active:scale-95 text-amber-900 font-black tracking-wide select-none hover:bg-amber-100 bounce-hover";
+                card.innerText = item.text;
+
+                card.ondragstart = (e) => {
+                    if (isTransitioning) {
+                        e.preventDefault();
+                        return;
+                    }
+                    e.dataTransfer.setData("text", item.text);
+                    e.dataTransfer.setData("isCorrect", item.isCorrect);
+                    selectedDragItem = item;
+                };
+
+                card.onclick = (e) => {
+                    e.stopPropagation();
+                    if (isTransitioning) return;
+                    
+                    const children = cardsGrid.children;
+                    for (let c of children) {
+                        c.className = "bg-white border-2 border-amber-300 rounded-2xl py-3 px-6 shadow-md cursor-pointer transition-all active:scale-95 text-amber-900 font-black tracking-wide select-none hover:bg-amber-100 bounce-hover";
+                    }
+                    card.className = "bg-yellow-100 border-4 border-yellow-500 rounded-2xl py-3 px-6 shadow-lg cursor-pointer transition-all active:scale-95 text-amber-900 font-black tracking-wide select-none";
+                    selectedDragItem = item;
+                    playSynthSound('match');
+
+                    // Guide the mobile user with a glowing highlight on the drop target
+                    const tZone = document.getElementById("dragDropTargetZone");
+                    if (tZone) {
+                        tZone.className = "w-full max-w-md bg-yellow-50 border-4 border-dashed border-yellow-400 rounded-3xl p-6 text-center shadow-inner transition-all flex flex-col items-center justify-center min-h-[90px] animate-pulse";
+                    }
+                };
+
+                cardsGrid.appendChild(card);
+            });
+
+            area.appendChild(targetBox);
+            area.appendChild(instructLabel);
+            area.appendChild(cardsGrid);
+            container.appendChild(area);
+        }
+
+        function executeDragDropDrop(text, isCorrect) {
+            const zone = document.getElementById("dragDropTargetZone");
+            zone.className = "w-full max-w-md bg-amber-100 border-4 border-solid border-amber-500 rounded-3xl p-6 text-center shadow-lg flex flex-col items-center justify-center min-h-[90px] correct-sparkle";
+            zone.innerHTML = `<p class="text-lg font-black text-amber-900">${text}</p>`;
+            
+            setTimeout(() => {
+                checkAnswer(isCorrect);
+            }, 500);
+        }
+
+        // STYLE 3: INTERACTIVE MATCHING COLUMNS (Index-based, safe from special character ID bugs)
+        function renderMatchingWorkspace(container) {
+            const master = document.createElement("div");
+            master.className = "flex flex-col space-y-4 w-full";
+
+            const instructions = document.createElement("p");
+            instructions.className = "text-xs font-black text-amber-600 animate-pulse text-center";
+            instructions.innerText = "👉 Tap an orange term on the left, then tap its matching blue description on the right! / Ketik istilah oren di kiri, kemudian ketik huraian biru di kanan!";
+            master.appendChild(instructions);
+
+            const grid = document.createElement("div");
+            grid.className = "grid grid-cols-2 gap-x-8 gap-y-4 w-full relative pt-2";
+
+            const leftCol = document.createElement("div");
+            leftCol.className = "space-y-4 flex flex-col";
+
+            const rightCol = document.createElement("div");
+            rightCol.className = "space-y-4 flex flex-col";
+
+            const leftItems = activeQuestionData.pairs.map(p => p.left);
+            const rightItems = activeQuestionData.pairs.map(p => p.right).sort(() => Math.random() - 0.5);
+
+            // Left items rendering (using safe numerical index values for element IDs)
+            leftItems.forEach((text, idx) => {
+                const itemDiv = document.createElement("button");
+                itemDiv.id = `match-left-${idx}`;
+                itemDiv.className = "w-full text-left bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 p-4 rounded-2xl shadow-sm font-bold text-sm text-amber-900 transition-all active:scale-98 flex items-center justify-between";
+                itemDiv.innerHTML = `<span>${text}</span> <span class="badge ml-2 text-xs opacity-50">⚪ Unmatched</span>`;
+                
+                itemDiv.onclick = () => {
+                    if (isTransitioning) return;
+                    if (matchingState.leftSelected === text) {
+                        matchingState.leftSelected = null;
+                        itemDiv.className = "w-full text-left bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 p-4 rounded-2xl shadow-sm font-bold text-sm text-amber-900 transition-all active:scale-98 flex items-center justify-between";
+                    } else {
+                        matchingState.leftSelected = text;
+                        // Clean unselected styles
+                        leftItems.forEach((item, innerIdx) => {
+                            const other = document.getElementById(`match-left-${innerIdx}`);
+                            if (other && !matchingState.matches[item]) {
+                                other.className = "w-full text-left bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 p-4 rounded-2xl shadow-sm font-bold text-sm text-amber-900 transition-all active:scale-98 flex items-center justify-between";
+                            }
+                        });
+                        itemDiv.className = "w-full text-left bg-amber-200 border-4 border-amber-500 p-4 rounded-2xl shadow-md font-bold text-sm text-amber-900 transition-all flex items-center justify-between scale-102";
+                        playSynthSound('match');
+                    }
+                };
+
+                leftCol.appendChild(itemDiv);
+            });
+
+            const colors = ["bg-emerald-100 border-emerald-500 text-emerald-900", "bg-sky-100 border-sky-500 text-sky-900", "bg-purple-100 border-purple-500 text-purple-900"];
+
+            // Right items rendering
+            rightItems.forEach((text) => {
+                const itemDiv = document.createElement("button");
+                itemDiv.className = "w-full text-left bg-blue-50 hover:bg-blue-100 border-2 border-blue-300 p-4 rounded-2xl shadow-sm font-semibold text-xs md:text-sm text-blue-900 transition-all active:scale-98 flex items-center justify-between";
+                itemDiv.innerHTML = `<span>${text}</span>`;
+
+                itemDiv.onclick = () => {
+                    if (isTransitioning) return;
+                    if (matchingState.leftSelected) {
+                        const lText = matchingState.leftSelected;
+                        
+                        const matchingPair = activeQuestionData.pairs.find(p => p.left === lText);
+                        const isCorrectPair = matchingPair.right === text;
+
+                        if (isCorrectPair) {
+                            matchingState.matches[lText] = text;
+                            
+                            // Visual change on corresponding Left Column Button via Index
+                            const pairIndex = activeQuestionData.pairs.findIndex(p => p.left === lText);
+                            const lBtn = document.getElementById(`match-left-${pairIndex}`);
+                            if (lBtn) {
+                                lBtn.className = `w-full text-left p-4 rounded-2xl shadow-md font-black text-sm transition-all flex items-center justify-between ${colors[Object.keys(matchingState.matches).length - 1]}`;
+                                lBtn.innerHTML = `<span>${lText}</span> <span class="badge ml-2 text-xs text-white bg-emerald-600 px-2 py-0.5 rounded-full">✅ Matched</span>`;
+                                lBtn.disabled = true;
+                            }
+
+                            // Visual change on Right Button
+                            itemDiv.className = `w-full text-left p-4 rounded-2xl shadow-md font-black text-xs md:text-sm transition-all ${colors[Object.keys(matchingState.matches).length - 1]}`;
+                            itemDiv.disabled = true;
+
+                            playSynthSound('correct');
+
+                            if (Object.keys(matchingState.matches).length === activeQuestionData.pairs.length) {
+                                setTimeout(() => {
+                                    checkAnswer(true);
+                                }, 800);
+                            }
+                        } else {
+                            playSynthSound('fail');
+                            itemDiv.className = "w-full text-left bg-red-100 border-4 border-red-500 p-4 rounded-2xl shadow-sm font-semibold text-xs md:text-sm text-red-900 shake-element";
+                            setTimeout(() => {
+                                itemDiv.className = "w-full text-left bg-blue-50 hover:bg-blue-100 border-2 border-blue-300 p-4 rounded-2xl shadow-sm font-semibold text-xs md:text-sm text-blue-900 transition-all active:scale-98 flex items-center justify-between";
+                            }, 800);
+                            
+                            checkAnswer(false);
+                        }
+                        
+                        matchingState.leftSelected = null;
+                    }
+                };
+
+                rightCol.appendChild(itemDiv);
+            });
+
+            grid.appendChild(leftCol);
+            grid.appendChild(rightCol);
+            master.appendChild(grid);
+            container.appendChild(master);
+        }
+
+        // STYLE 4: FILL IN THE BLANK (Floating answer options)
+        function renderBlankWorkspace(container) {
+            const block = document.createElement("div");
+            block.className = "flex flex-col space-y-6 items-center w-full";
+
+            const sentenceBox = document.createElement("div");
+            sentenceBox.className = "bg-amber-100/40 p-6 rounded-2xl border-2 border-amber-300 text-center w-full max-w-lg font-black text-amber-950 text-base md:text-xl shadow-inner";
+            
+            const rawEng = activeQuestionData.questionEng.replace("_______", " [ ❓ ] ");
+            const rawMly = activeQuestionData.questionMly.replace("_______", " [ ❓ ] ");
+
+            sentenceBox.innerHTML = `
+                <p class="text-amber-900">${rawEng}</p>
+                <p class="text-sm md:text-base text-amber-700 italic font-bold pt-3 border-t border-amber-200 mt-3">${rawMly}</p>
+            `;
+
+            const optionsBox = document.createElement("div");
+            optionsBox.className = "flex flex-wrap justify-center gap-4 w-full pt-4";
+
+            activeQuestionData.options.forEach((opt) => {
+                const btn = document.createElement("button");
+                btn.className = "bg-white border-2 border-amber-300 hover:border-amber-500 px-6 py-3 rounded-2xl shadow-md text-base font-bold text-amber-900 hover:bg-amber-100 transition-transform active:scale-95 bounce-hover";
+                btn.innerText = opt;
+
+                btn.onclick = () => {
+                    if (isTransitioning) return;
+                    const isCorrect = opt === activeQuestionData.correctAnswer;
+                    if (isCorrect) {
+                        sentenceBox.innerHTML = `
+                            <p class="text-amber-900">${activeQuestionData.questionEng.replace("_______", `[ ${opt} ]`)}</p>
+                            <p class="text-sm md:text-base text-amber-700 italic font-bold pt-3 border-t border-amber-200 mt-3">${activeQuestionData.questionMly.replace("_______", `[ ${opt} ]`)}</p>
+                        `;
+                    }
+                    setTimeout(() => {
+                        checkAnswer(isCorrect);
+                    }, 600);
+                };
+
+                optionsBox.appendChild(btn);
+            });
+
+            block.appendChild(sentenceBox);
+            block.appendChild(optionsBox);
+            container.appendChild(block);
+        }
+
+        /******************************************************************
+         * SCORING, ATTEMPTS AND TRIAL LOGIC
+         ******************************************************************/
+        function checkAnswer(isCorrect) {
+            // Guard lock: Ignore double clicks/taps while transitioning to next question
+            if (isTransitioning) return;
+
+            if (isCorrect) {
+                isTransitioning = true; // Lock interactions
+                playSynthSound('correct');
+                
+                let bonus = 100;
+                if (attemptCounter === 1) bonus = 70;
+                if (attemptCounter >= 2) bonus = 40;
+                activeScore += bonus;
+
+                triggerFireworks();
+
+                const successOverlay = document.getElementById("successOverlay");
+                successOverlay.classList.remove("hidden");
+
+                const expBox = document.getElementById("explanationBox");
+                document.getElementById("explanationEng").innerText = activeQuestionData.explanationEng;
+                document.getElementById("explanationMly").innerText = activeQuestionData.explanationMly;
+                expBox.classList.remove("hidden");
+
+                setTimeout(() => {
+                    successOverlay.classList.add("hidden");
+                    nextQuestion();
+                }, 3000);
+
+            } else {
+                playSynthSound('fail');
+                attemptCounter++;
+                
+                const qCard = document.getElementById("questionCard");
+                qCard.classList.add("shake-element");
+                setTimeout(() => qCard.classList.remove("shake-element"), 500);
+
+                document.getElementById("hintTextEng").innerText = activeQuestionData.hintEng;
+                document.getElementById("hintTextMly").innerText = activeQuestionData.hintMly;
+                
+                const trialM = document.getElementById("trialModal");
+                trialM.classList.remove("hidden");
+                document.getElementById("trialModalContent").classList.remove("scale-95");
+                document.getElementById("trialModalContent").classList.add("scale-100");
+            }
+        }
+
+        function closeTrialModal() {
+            const trialM = document.getElementById("trialModal");
+            trialM.classList.add("hidden");
+            document.getElementById("trialModalContent").classList.remove("scale-100");
+            document.getElementById("trialModalContent").classList.add("scale-95");
+        }
+
+        function nextQuestion() {
+            activeQuestionIndex++;
+            if (activeQuestionIndex < 10) {
+                renderQuestion();
+            } else {
+                completeQuizSet();
+            }
+        }
+
+        function completeQuizSet() {
+            isTransitioning = false;
+            bookProgress[activeBook] = 10;
+            safeSetLocalStorage("hinduQuiz_progress", JSON.stringify(bookProgress));
+
+            document.getElementById("quizScreen").classList.add("hidden");
+            document.getElementById("congratsScreen").classList.remove("hidden");
+
+            document.getElementById("finalScoreText").innerText = activeScore;
+        }
+
+        function registerScoreOnLeaderboard() {
+            const nameField = document.getElementById("playerNameInput");
+            const rawName = nameField.value.trim();
+            const displayName = rawName ? rawName : "Anonymous Hero";
+
+            leaderboard.push({
+                name: displayName,
+                score: activeScore
+            });
+
+            safeSetLocalStorage("hinduQuiz_leaderboard", JSON.stringify(leaderboard));
+            nameField.value = "";
+            backToMainMenu();
+        }
+
+        /******************************************************************
+         * DYNAMIC FIREWORKS ANIMATION ENGINE (HTML5 Canvas Particle)
+         ******************************************************************/
+        let canvas = null;
+        let ctx = null;
+        let particles = [];
+        let animationFrameId = null;
+
+        function initFireworks() {
+            if (!canvas) {
+                canvas = document.getElementById("fireworksCanvas");
+                if (canvas) {
+                    ctx = canvas.getContext("2d");
+                }
+            }
+        }
+
+        function resizeCanvas() {
+            if (canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        }
+        window.addEventListener("resize", resizeCanvas);
+
+        function triggerFireworks() {
+            initFireworks();
+            if (!canvas || !ctx) return;
+            
+            resizeCanvas();
+            canvas.classList.remove("hidden");
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        Math.random() * (canvas.width * 0.6) + canvas.width * 0.2,
+                        Math.random() * (canvas.height * 0.6) + canvas.height * 0.1
+                    );
+                }, i * 200);
+            }
+
+            if (!animationFrameId) {
+                animateFireworks();
+            }
+
+            setTimeout(() => {
+                canvas.classList.add("hidden");
+                particles = [];
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }, 3000);
+        }
+
+        function createFirework(x, y) {
+            const colors = ["#fbbf24", "#34d399", "#60a5fa", "#c084fc", "#f472b6", "#ff8a65"];
+            const selectedColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            for (let i = 0; i < 60; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color: selectedColor,
+                    size: Math.random() * 4 + 2,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.01
+                });
+            }
+        }
+
+        function animateFireworks() {
+            if (!ctx || !canvas) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.08; 
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            if (particles.length > 0) {
+                animationFrameId = requestAnimationFrame(animateFireworks);
+            } else {
+                animationFrameId = null;
+            }
+        }
+
+    </script>
+</body>
+</html>

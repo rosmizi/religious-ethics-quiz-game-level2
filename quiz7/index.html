@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christian Ethics & Laws - Interactive Quiz Game</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+      min-height: 100vh;
+    }
+    .font-header {
+      font-family: 'Fredoka One', cursive;
+    }
+    .game-card {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      border: 6px solid #ffffff;
+    }
+    .custom-bounce {
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+      50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
+    }
+  </style>
+</head>
+<body class="relative overflow-x-hidden p-3 md:p-6 select-none">
+
+  <!-- Confetti Canvas for Success Effect -->
+  <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none z-50 w-full h-full hidden"></canvas>
+
+  <!-- Main Game Container -->
+  <div class="max-w-4xl mx-auto bg-white/95 rounded-3xl game-card relative overflow-hidden transition-all duration-300">
+    
+    <!-- Top Bar with Scores, Music, and Ever-Present Home Button -->
+    <div class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 p-4 text-white flex flex-wrap justify-between items-center gap-3">
+      <div class="flex items-center gap-2">
+        <button onclick="goHome()" class="bg-amber-400 hover:bg-amber-300 active:scale-95 transition text-slate-900 font-header px-4 py-2 rounded-full shadow-md text-sm flex items-center gap-1">
+          🏠 <span class="hidden sm:inline">Menu Utama / Main Menu</span>
+        </button>
+      </div>
+      
+      <!-- Stars & Score -->
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1 font-header text-yellow-300 text-lg">
+          ⭐ <span id="stars-display">0</span>
+        </div>
+        <div class="font-header text-lg">
+          Score: <span id="score-display">0</span>
+        </div>
+      </div>
+
+      <!-- Sound Settings -->
+      <div class="flex items-center gap-2">
+        <button id="bgm-btn" onclick="toggleBgm()" class="bg-white/20 hover:bg-white/30 p-2 rounded-full transition text-lg" title="Mute/Unmute Music">
+          🎵
+        </button>
+        <button id="sfx-btn" onclick="toggleSfx()" class="bg-white/20 hover:bg-white/30 p-2 rounded-full transition text-lg" title="Mute/Unmute SFX">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN MENU SCREEN -->
+    <div id="screen-menu" class="p-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-header text-indigo-600 mt-4 custom-bounce drop-shadow">
+        CHRISTIAN ETHICS & LAWS
+      </h1>
+      <p class="text-gray-500 font-semibold text-sm md:text-base mt-2">
+        Interactive Kids & Youth Edu-Game | Game Edu-Kuiz Interaktif Dwi-Bahasa
+      </p>
+
+      <!-- Welcome Card Graphic representation -->
+      <div class="my-6 max-w-md mx-auto bg-gradient-to-br from-yellow-100 to-orange-100 p-4 rounded-2xl border-4 border-dashed border-amber-400 flex items-center gap-4 shadow-sm">
+        <div class="text-4xl">📖</div>
+        <div class="text-left">
+          <h3 class="font-header text-amber-800 text-base sm:text-lg">4 Books, 4 Challenges!</h3>
+          <p class="text-xs sm:text-sm text-amber-700 font-medium">Berdasarkan 4 karya Dr. MRAR mengenai Etika & Sifat Baik Agama Kristian.</p>
+        </div>
+      </div>
+
+      <!-- Book Selector Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto my-8">
+        <!-- Book 1 -->
+        <button onclick="startGame(1)" class="group bg-gradient-to-br from-emerald-400 to-teal-500 text-white p-5 rounded-2xl border-b-8 border-teal-700 active:border-b-0 active:translate-y-2 transition-all duration-150 text-left shadow-lg">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-3xl">🌱</span>
+            <span class="bg-white/30 text-xs px-2 py-1 rounded font-bold">SET 1</span>
+          </div>
+          <h2 class="font-header text-lg leading-tight group-hover:underline">Human Nature & Purpose of Life</h2>
+          <p class="text-xs opacity-90 mt-1 italic">Sifat Semulajadi Manusia & Tujuan Hidup</p>
+        </button>
+
+        <!-- Book 2 -->
+        <button onclick="startGame(2)" class="group bg-gradient-to-br from-pink-400 to-rose-500 text-white p-5 rounded-2xl border-b-8 border-rose-700 active:border-b-0 active:translate-y-2 transition-all duration-150 text-left shadow-lg">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-3xl">🤝</span>
+            <span class="bg-white/30 text-xs px-2 py-1 rounded font-bold">SET 2</span>
+          </div>
+          <h2 class="font-header text-lg leading-tight group-hover:underline">The Social Virtues</h2>
+          <p class="text-xs opacity-90 mt-1 italic">Sifat-Sifat Baik Sosial</p>
+        </button>
+
+        <!-- Book 3 -->
+        <button onclick="startGame(3)" class="group bg-gradient-to-br from-sky-400 to-blue-500 text-white p-5 rounded-2xl border-b-8 border-blue-700 active:border-b-0 active:translate-y-2 transition-all duration-150 text-left shadow-lg">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-3xl">🛡️</span>
+            <span class="bg-white/30 text-xs px-2 py-1 rounded font-bold">SET 3</span>
+          </div>
+          <h2 class="font-header text-lg leading-tight group-hover:underline">Personal Virtue</h2>
+          <p class="text-xs opacity-90 mt-1 italic">Sifat Baik Peribadi</p>
+        </button>
+
+        <!-- Book 4 -->
+        <button onclick="startGame(4)" class="group bg-gradient-to-br from-indigo-400 to-purple-500 text-white p-5 rounded-2xl border-b-8 border-purple-700 active:border-b-0 active:translate-y-2 transition-all duration-150 text-left shadow-lg">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-3xl">⚖️</span>
+            <span class="bg-white/30 text-xs px-2 py-1 rounded font-bold">SET 4</span>
+          </div>
+          <h2 class="font-header text-lg leading-tight group-hover:underline">Good and Bad</h2>
+          <p class="text-xs opacity-90 mt-1 italic">Kebaikan dan Keburukan</p>
+        </button>
+      </div>
+
+      <!-- Action Footer -->
+      <div class="flex justify-center gap-4 my-6">
+        <button onclick="showLeaderboard()" class="bg-amber-400 hover:bg-amber-300 active:scale-95 transition text-amber-900 px-6 py-3 rounded-full font-header shadow-md flex items-center gap-2">
+          🏆 Papan Pendahulu / Leaderboard
+        </button>
+      </div>
+    </div>
+
+    <!-- GAMEPLAY SCREEN -->
+    <div id="screen-game" class="p-6 hidden">
+      <!-- Progress Track Header -->
+      <div class="flex justify-between items-center border-b border-gray-200 pb-3 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-500" id="book-title-display">BOOK TITLE</span>
+          <h2 class="font-header text-lg text-slate-800" id="question-index-display">Question 1 of 10</h2>
+        </div>
+        <!-- Progress Bar Indicator -->
+        <div class="w-1/3 bg-gray-200 rounded-full h-3 overflow-hidden shadow-inner">
+          <div id="progress-bar-fill" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full w-0 transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Question Text Block -->
+      <div class="mb-6 bg-indigo-50 rounded-2xl p-5 border-l-8 border-indigo-500 shadow-sm">
+        <!-- English (Primary) -->
+        <h3 id="question-text-en" class="text-xl md:text-2xl font-bold text-indigo-900 leading-snug">
+          Question English Text
+        </h3>
+        <!-- Malay (Secondary) -->
+        <p id="question-text-ms" class="text-sm md:text-base text-indigo-700 mt-2 font-medium italic">
+          Soalan Bahasa Melayu
+        </p>
+      </div>
+
+      <!-- ANSWERING METHOD LAYOUTS (Swapped Dynamically) -->
+      
+      <!-- Style 1: MCQ (Objective Grid) -->
+      <div id="layout-mcq" class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 hidden">
+        <!-- Buttons are injected here dynamically -->
+      </div>
+
+      <!-- Style 2: Drag & Drop (Tap-to-Drop / Click Friendly) -->
+      <div id="layout-dragdrop" class="my-6 hidden">
+        <div class="bg-amber-50 rounded-2xl p-6 border-4 border-dashed border-amber-300 mb-6 text-center">
+          <p id="drag-sentence-en" class="text-lg md:text-xl font-bold text-amber-900">
+            Wait for sentence...
+          </p>
+          <p id="drag-sentence-ms" class="text-sm md:text-base text-amber-700 font-medium italic mt-2">
+            Tunggu ayat...
+          </p>
+        </div>
+        <div class="text-center font-header text-amber-600 text-xs uppercase mb-3 tracking-wider">
+          Ketik jawapan anda di bawah / Tap your answer below:
+        </div>
+        <div id="dragdrop-options" class="flex flex-wrap justify-center gap-3">
+          <!-- Options injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Style 3: Column Matching -->
+      <div id="layout-matching" class="my-6 hidden">
+        <div class="text-center font-header text-indigo-600 text-xs uppercase mb-3 tracking-wider">
+          Suaikan Padanan Kiri dan Kanan / Match Left and Right Items:
+        </div>
+        <div class="grid grid-cols-2 gap-4 max-w-lg mx-auto">
+          <!-- Left Column -->
+          <div id="match-left" class="space-y-3">
+            <!-- Left Items -->
+          </div>
+          <!-- Right Column -->
+          <div id="match-right" class="space-y-3">
+            <!-- Right Items -->
+          </div>
+        </div>
+        <div class="text-center mt-6">
+          <button id="match-submit-btn" onclick="checkMatchingAnswer()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-header px-6 py-3 rounded-full shadow-lg transition duration-150">
+            Sahkan Jawapan / Submit Match
+          </button>
+        </div>
+      </div>
+
+      <!-- Style 4: Fill in the Blanks with floating buttons -->
+      <div id="layout-fillblank" class="my-6 hidden">
+        <div class="bg-sky-50 rounded-2xl p-6 border-4 border-sky-200 mb-6 text-center">
+          <p id="fillblank-sentence-en" class="text-lg md:text-xl font-bold text-sky-900 leading-relaxed">
+            Sentence with [ ___ ]
+          </p>
+          <p id="fillblank-sentence-ms" class="text-sm md:text-base text-sky-700 font-medium italic mt-2 leading-relaxed">
+            Ayat dwi-bahasa [ ___ ]
+          </p>
+        </div>
+        <div class="text-center font-header text-sky-600 text-xs uppercase mb-3 tracking-wider">
+          Pilih perkataan yang sesuai / Select the word to fill:
+        </div>
+        <div id="fillblank-options" class="flex flex-wrap justify-center gap-3">
+          <!-- Buttons injected dynamically -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- WRONG ANSWER POPUP / RETRY (Cuba lagi) -->
+    <div id="screen-wrong" class="fixed inset-0 bg-slate-900/80 z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-6 max-w-md w-full border-8 border-rose-500 text-center shadow-2xl transform scale-95 transition-all duration-300">
+        <div class="text-6xl mb-3 custom-bounce">❌</div>
+        <h2 class="text-3xl font-header text-rose-600">Cuba lagi! / Try Again!</h2>
+        
+        <div class="bg-rose-50 rounded-2xl p-4 my-4 text-left border-l-4 border-rose-500 shadow-inner">
+          <p class="font-header text-rose-800 text-xs sm:text-sm uppercase tracking-wider">Hint / Petunjuk:</p>
+          <p id="wrong-hint-en" class="text-sm font-bold text-slate-700 mt-1">Hint in English</p>
+          <p id="wrong-hint-ms" class="text-xs text-slate-500 font-medium italic mt-1">Hint in Malay</p>
+        </div>
+
+        <button onclick="closeWrongPopup()" class="w-full bg-rose-500 hover:bg-rose-400 text-white font-header py-3 rounded-full shadow-lg active:scale-95 transition">
+          Cuba Semula / Retry
+        </button>
+      </div>
+    </div>
+
+    <!-- CORRECT ANSWER POPUP & NEXT / AUTOMATIC TRANSITION -->
+    <div id="screen-correct" class="fixed inset-0 bg-slate-900/80 z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-6 max-w-lg w-full border-8 border-emerald-500 text-center shadow-2xl transform scale-95 transition-all duration-300">
+        <!-- Success Ribbon -->
+        <div class="text-6xl mb-3 animate-pulse">🎉 🎗️</div>
+        <h2 class="text-3xl font-header text-emerald-600">Betul! / Correct!</h2>
+        
+        <!-- Explanation Block -->
+        <div class="bg-emerald-50 rounded-2xl p-4 my-4 text-left border-l-4 border-emerald-500 max-h-64 overflow-y-auto shadow-inner">
+          <p class="font-header text-emerald-800 text-xs uppercase tracking-wider mb-1">Explanation / Penerangan:</p>
+          <p id="correct-expl-en" class="text-sm font-bold text-slate-700 leading-snug">Correct description</p>
+          <p id="correct-expl-ms" class="text-xs text-slate-500 font-medium italic mt-2 leading-relaxed">Description in Malay</p>
+        </div>
+
+        <!-- Progress Auto Indicator -->
+        <div class="text-xs font-bold text-emerald-600 mb-4 animate-bounce">
+          Auto-loading next question / Beralih ke soalan seterusnya...
+        </div>
+
+        <button onclick="forceNextQuestion()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-white font-header py-3 rounded-full shadow-lg active:scale-95 transition flex justify-center items-center gap-2">
+          Teruskan / Continue ➜
+        </button>
+      </div>
+    </div>
+
+    <!-- END OF GAME RESULTS SCREEN -->
+    <div id="screen-end" class="p-6 text-center hidden">
+      <div class="text-6xl mb-4">🏆🌟✨</div>
+      <h1 class="text-4xl font-header text-indigo-600">Set Selesai! / Set Completed!</h1>
+      <p class="text-slate-500 mt-2">Anda telah berjaya menjawab kesemua soalan untuk set ini.</p>
+
+      <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-3xl p-6 border-4 border-indigo-200 my-6 max-w-md mx-auto shadow-inner">
+        <h3 class="font-header text-indigo-800 text-xl mb-3">Your Stats / Statistik Anda</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white p-3 rounded-2xl border-2 border-indigo-100 shadow-sm">
+            <span class="text-2xl">⭐</span>
+            <p class="text-xs text-slate-400 mt-1 uppercase font-bold">Stars Earned</p>
+            <p id="end-stars" class="text-2xl font-header text-indigo-600">0</p>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border-2 border-indigo-100 shadow-sm">
+            <span class="text-2xl">🔥</span>
+            <p class="text-xs text-slate-400 mt-1 uppercase font-bold">Final Score</p>
+            <p id="end-score" class="text-2xl font-header text-indigo-600">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save to Leaderboard -->
+      <div class="max-w-md mx-auto my-6 p-4 bg-yellow-50 rounded-2xl border border-yellow-300">
+        <h4 class="font-header text-yellow-800 text-sm">Save your score / Simpan Rekod Anda:</h4>
+        <div class="mt-3 flex gap-2">
+          <input type="text" id="leaderboard-name" placeholder="Nama Anda / Your Name" class="flex-1 px-4 py-2 rounded-full border border-yellow-300 text-center font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+          <button onclick="saveScore()" class="bg-yellow-500 hover:bg-yellow-400 active:scale-95 transition text-white px-6 py-2 rounded-full font-header shadow-md">
+            Simpan / Save
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-3">
+        <button onclick="goHome()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition text-white font-header px-6 py-3 rounded-full shadow-lg">
+          🏠 Kembali Ke Menu / Back to Menu
+        </button>
+        <button onclick="showLeaderboard()" class="bg-amber-400 hover:bg-amber-300 active:scale-95 transition text-amber-900 font-header px-6 py-3 rounded-full shadow-lg">
+          🏆 Lihat Papan Pendahulu / View Leaderboard
+        </button>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD VIEW SCREEN -->
+    <div id="screen-leaderboard" class="p-6 hidden">
+      <h1 class="text-3xl font-header text-indigo-600 text-center mb-6">🏆 PAPAN PENDAHULU / LEADERBOARD</h1>
+      
+      <div class="max-w-md mx-auto bg-white rounded-2xl border-4 border-indigo-100 overflow-hidden shadow-lg mb-6">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-indigo-500 text-white font-header text-sm">
+              <th class="p-3 text-center">Rank</th>
+              <th class="p-3">Nama / Name</th>
+              <th class="p-3 text-right">Score</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-rows" class="font-bold text-slate-700">
+            <!-- Dynamic rows loaded here -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="text-center">
+        <button onclick="goHome()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition text-white font-header px-6 py-3 rounded-full shadow-lg">
+          🏠 Kembali Ke Menu / Back to Menu
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Educational Disclaimer Footer -->
+  <div class="text-center text-white text-xs mt-6 max-w-lg mx-auto opacity-80 leading-relaxed font-semibold">
+    Copyright &copy; 2026. Berasaskan Siri E-Book Pendidikan Dr. MRAR.<br/>
+    Dicipta khas sebagai alat bantu belajar interaktif penganut Kristian serta pemahaman akademik etika.
+  </div>
+
+  <!-- GAME LOGIC SCRIPT -->
+  <script>
+    // Sound Synth Settings
+    let audioCtx = null;
+    let sfxEnabled = true;
+    let bgmEnabled = true;
+    let bgmInterval = null;
+
+    // Game Variables
+    let currentBook = 1;
+    let currentQuestionIndex = 0;
+    let currentScore = 0;
+    let currentStars = 0;
+    let questions = [];
+    let currentAnswersState = {}; // Used for Matching Column State
+
+    // Local Storage Key for Leaderboard
+    const LEADERBOARD_KEY = "christian_ethics_leaderboard";
+
+    // 10 QUESTIONS PER BOOK (Total 40 Questions)
+    // Structure: { style, questionEn, questionMs, hintEn, hintMs, explanationEn, explanationMs, options/matchings/blanks, correct }
+    const allBooksQuestions = {
+      1: [
+        // Book 1: Human Nature & Purpose of Life
+        {
+          style: "MCQ",
+          questionEn: "According to Christianity, why does God love every person unconditionally?",
+          questionMs: "Menurut Kristian, mengapakah Tuhan mengasihi setiap orang tanpa syarat?",
+          options: [
+            { en: "Because God is inherently loving and merciful, not because of what people do", ms: "Kerana Tuhan sememangnya pengasih dan penyayang, bukan kerana apa yang manusia lakukan" },
+            { en: "Because they must perform great deeds first", ms: "Kerana mereka perlu melakukan amalan yang hebat dahulu" },
+            { en: "Because they say perfect prayers every day", ms: "Kerana mereka membaca doa dengan sempurna setiap hari" },
+            { en: "Because they obey every rule perfectly without failing", ms: "Kerana mereka mematuhi semua peraturan tanpa gagal" }
+          ],
+          correct: 0,
+          hintEn: "Think about God's grace - is it earned by human performance, or is it a free gift of who God is?",
+          hintMs: "Fikirkan tentang kasih kurnia Tuhan - adakah ia diraih melalui usaha manusia atau pemberian percuma?",
+          explanationEn: "Christianity teaches that God already loves every person unconditionally. Good actions are done out of gratitude and faith, not to earn God's approval.",
+          explanationMs: "Kristian mengajar bahawa Tuhan sudah mengasihi semua orang tanpa syarat. Amalan baik dilakukan sebagai tanda syukur dan iman, bukan untuk meraih kelulusan Tuhan."
+        },
+        {
+          style: "FillBlanks",
+          questionEn: "According to Christianity, salvation is a ___ from God, received through faith and not earned by our own efforts.",
+          questionMs: "Menurut Kristian, penyelamatan adalah ___ daripada Tuhan, yang diterima melalui iman dan bukan diperoleh melalui usaha sendiri.",
+          options: [
+            { textEn: "Gift", textMs: "Hadiah", correct: true },
+            { textEn: "Wage", textMs: "Upah", correct: false },
+            { textEn: "Debt", textMs: "Hutang", correct: false }
+          ],
+          hintEn: "The PDF states that salvation is something freely given, not a result of human achievements.",
+          hintMs: "Fail PDF menyatakan penyelamatan diberikan secara percuma, bukan hasil pencapaian manusia.",
+          explanationEn: "In Christianity, salvation is described as a precious gift from God. It is received through faith and shows that God's mercy is greater than human achievements.",
+          explanationMs: "Dalam Kristian, penyelamatan digambarkan sebagai hadiah yang berharga daripada Tuhan. Ia diterima melalui iman dan menunjukkan kemurahan hati-Nya."
+        },
+        {
+          style: "Matching",
+          questionEn: "Christian teaches that the perfect love of God was shown in different ways. Match the historical event to its meaning.",
+          questionMs: "Kristian mengajar bahawa kasih sempurna Tuhan ditunjukkan dalam pelbagai cara. Suaikan peristiwa sejarah dengan maksudnya.",
+          leftItems: [
+            { id: "L1", textEn: "Jesus' Life", textMs: "Kehidupan Jesus" },
+            { id: "L2", textEn: "Jesus' Death", textMs: "Kematian Jesus" },
+            { id: "L3", textEn: "Jesus' Resurrection", textMs: "Kebangkitan Jesus" }
+          ],
+          rightItems: [
+            { id: "R1", textEn: "Taught compassion & forgiveness", textMs: "Mengajar belas kasihan & kemaafan" },
+            { id: "R2", textEn: "Gave Himself for salvation", textMs: "Menyerahkan Diri-Nya untuk penyelamatan" },
+            { id: "R3", textEn: "Triumphed over sin and death", textMs: "Menang ke atas dosa dan maut" }
+          ],
+          matches: { "L1": "R1", "L2": "R2", "L3": "R3" },
+          hintEn: "One of these events showed active teachings, another was a sacrifice on the cross, and the last conquered death.",
+          hintMs: "Salah satu peristiwa menunjukkan pengajaran aktif, satu lagi pengorbanan di salib, dan yang terakhir menakluki maut.",
+          explanationEn: "According to Christianity, God's love was shown clearly through Jesus Christ's life (teaching compassion), His death on the cross (for salvation), and His resurrection (over sin and death).",
+          explanationMs: "Menurut Kristian, kasih Tuhan ditunjukkan dengan jelas melalui kehidupan Jesus Christ (mengajar belas kasihan), kematian-Nya di salib (untuk keselamatan), dan kebangkitan-Nya (ke atas dosa dan maut)."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "Christian believes that God's love is like a [ ___ ] that never goes out.",
+          questionMs: "Kristian percaya bahawa kasih Tuhan adalah seperti [ ___ ] yang tidak pernah padam.",
+          options: [
+            { textEn: "light", textMs: "cahaya", correct: true },
+            { textEn: "candle", textMs: "lilin", correct: false },
+            { textEn: "firewood", textMs: "kayu api", correct: false }
+          ],
+          hintEn: "Think of something that shines bright, warm, constant and cannot be dimmed by mistakes.",
+          hintMs: "Fikirkan sesuatu yang menyala terang, hangat, tetap dan tidak boleh dimalapkan oleh kesilapan.",
+          explanationEn: "The PDF explains that God's love is like a light that continues to shine no matter how dark life may seem, offering guidance and comfort.",
+          explanationMs: "Buku PDF menerangkan bahawa kasih Tuhan adalah seperti cahaya yang terus menyinar walau betapa gelap pun kehidupan, menawarkan panduan dan kelegaan."
+        },
+        {
+          style: "MCQ",
+          questionEn: "Christian teaches that when making hard decisions, we should respond to God's love by asking:",
+          questionMs: "Kristian mengajar bahawa apabila membuat keputusan sukar, kita harus membalas kasih Tuhan dengan bertanya:",
+          options: [
+            { en: "\"What would Jesus have done?\" and \"Is my decision guided by love?\"", ms: "\"Apakah yang akan dilakukan oleh Jesus?\" dan \"Adakah keputusan saya dipandu oleh kasih?\"" },
+            { en: "\"How can I make the most money?\"", ms: "\"Bagaimana saya boleh menjana wang paling banyak?\"" },
+            { en: "\"Will this make everyone praise me?\"", ms: "\"Adakah ini akan membuatkan semua orang memuji saya?\"" },
+            { en: "\"How can I avoid getting any blame?\"", ms: "\"Bagaimana saya boleh mengelak daripada dipersalahkan?\"" }
+          ],
+          correct: 0,
+          hintEn: "Recall the two vital questions mentioned near the end of Book 3.1.",
+          hintMs: "Ingat kembali dua soalan penting yang dinyatakan hampir di akhir Buku 3.1.",
+          explanationEn: "Since God has given His love freely, Christians don't try to earn it. Instead, they respond by asking: 'What would Jesus have done?' and 'Is my decision guided by love?'",
+          explanationMs: "Oleh kerana Tuhan memberi kasih-Nya secara percuma, penganut Kristian tidak cuba meraihnya. Sebaliknya, mereka bertindak balas dengan bertanya: 'Apakah yang akan dilakukan oleh Jesus?' dan 'Adakah keputusan saya dipandu oleh kasih?'"
+        },
+        {
+          style: "FillBlanks",
+          questionEn: "According to Christianity, humans were created good, but [ ___ ] entered the world and made people's hearts a little darker.",
+          questionMs: "Menurut Kristian, manusia dicipta baik, tetapi [ ___ ] memasuki dunia dan menjadikan hati manusia sedikit gelap.",
+          options: [
+            { textEn: "sin", textMs: "dosa", correct: true },
+            { textEn: "sadness", textMs: "kesedihan", correct: false },
+            { textEn: "confusion", textMs: "kekeliruan", correct: false }
+          ],
+          hintEn: "This is sometimes called Original Sin in Christianity.",
+          hintMs: "Ini kadangkala dipanggil Dosa Warisan (Original Sin) dalam Kristian.",
+          explanationEn: "In Christianity, humans were created good, but sin (sometimes called Original Sin) entered the world, complicating human nature.",
+          explanationMs: "Dalam Kristian, manusia dicipta baik, tetapi dosa (kadangkala dipanggil Dosa Warisan) memasuki dunia, merosakkan sifat semulajadi manusia."
+        },
+        {
+          style: "MCQ",
+          questionEn: "Christian believes that the event where God became a human being in Jesus is called the...",
+          questionMs: "Kristian percaya bahawa peristiwa di mana Tuhan menjadi manusia dalam diri Jesus dikenali sebagai...",
+          options: [
+            { en: "Incarnation", ms: "Incarnation (Penjelmaan)" },
+            { en: "Resurrection", ms: "Resurrection (Kebangkitan)" },
+            { en: "Ascension", ms: "Ascension (Kenaikan)" },
+            { en: "Crucifixion", ms: "Crucifixion (Penyaliban)" }
+          ],
+          correct: 0,
+          hintEn: "The word means 'becoming flesh' or taking human form.",
+          hintMs: "Perkataan ini bermaksud 'menjadi daging' atau mengambil bentuk manusia.",
+          explanationEn: "The Incarnation refers to God becoming man in Jesus Christ, choosing to live among humanity, sharing joys and struggles.",
+          explanationMs: "Incarnation merujuk kepada tindakan Tuhan menjadi manusia dalam diri Jesus Christ, memilih untuk tinggal bersama manusia serta berkongsi kegembiraan dan kesukaran."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "Through Jesus, Christians believe that everyone can be [ ___ ], meaning set free from sin and brought back to friendship with God.",
+          questionMs: "Melalui Jesus, Kristian percaya bahawa semua orang boleh [ ___ ], bermaksud dibebaskan daripada dosa dan dikembalikan ke dalam persahabatan dengan Tuhan.",
+          options: [
+            { textEn: "redeemed", textMs: "ditebus", correct: true },
+            { textEn: "defeated", textMs: "dikalahkan", correct: false },
+            { textEn: "abandoned", textMs: "diabaikan", correct: false }
+          ],
+          hintEn: "Look for the term that means being set free or bought back.",
+          hintMs: "Cari istilah yang membawa maksud dibebaskan atau dibeli semula.",
+          explanationEn: "Redemption means being set free from the bondage of sin and restored to a friendly relationship with the Creator.",
+          explanationMs: "Penebusan (Redemption) bermaksud dibebaskan daripada belenggu dosa dan dipulihkan hubungan persahabatan dengan Pencipta."
+        },
+        {
+          style: "Matching",
+          questionEn: "According to Christianity, match the question with its spiritual guide/resource:",
+          questionMs: "Menurut Kristian, suaikan soalan dengan sumber bimbingan kerohanian:",
+          leftItems: [
+            { id: "L1", textEn: "To seek direct guidance", textMs: "Mencari petunjuk langsung" },
+            { id: "L2", textEn: "To read God's recorded Word", textMs: "Membaca Firman Tuhan" },
+            { id: "L3", textEn: "To learn historic wisdom", textMs: "Mempelajari hikmah sejarah" }
+          ],
+          rightItems: [
+            { id: "R1", textEn: "Pray for guidance", textMs: "Berdoa meminta panduan" },
+            { id: "R2", textEn: "Consult the Bible", textMs: "Merujuk Alkitab (Bible)" },
+            { id: "R3", textEn: "Wisdom of the Church", textMs: "Hikmah Gereja" }
+          ],
+          matches: { "L1": "R1", "L2": "R2", "L3": "R3" },
+          hintEn: "One is direct communication with God, one is the sacred book, and one is the Christian assembly.",
+          hintMs: "Satu adalah komunikasi langsung dengan Tuhan, satu adalah buku suci, dan satu lagi perhimpunan jemaah Kristian.",
+          explanationEn: "When Christians need help deciding what is right, they pray, consult the Bible, and learn from the wisdom of the Church.",
+          explanationMs: "Apabila penganut Kristian memerlukan bantuan untuk menentukan apa yang betul, mereka berdoa, merujuk Bible, dan belajar daripada hikmah Gereja."
+        },
+        {
+          style: "MCQ",
+          questionEn: "According to Christian teachings, what is the ultimate sign that God's love and life are stronger than death?",
+          questionMs: "Menurut ajaran Kristian, apakah tanda mutlak bahawa kasih dan kehidupan Tuhan adalah lebih kuat daripada maut?",
+          options: [
+            { en: "Jesus rising from the dead (The Resurrection)", ms: "Jesus bangkit dari kematian (Kebangkitan)" },
+            { en: "Following rules perfectly", ms: "Mematuhi undang-undang dengan sempurna" },
+            { en: "Building a beautiful church building", ms: "Membina bangunan gereja yang indah" },
+            { en: "Gaining worldly status and power", ms: "Mendapat status dan kuasa duniawi" }
+          ],
+          correct: 0,
+          hintEn: "This event happened three days after Jesus' death.",
+          hintMs: "Peristiwa ini berlaku tiga hari selepas kematian Jesus.",
+          explanationEn: "The Resurrection of Jesus Christ is the ultimate sign for Christians that God's love and life are stronger than death.",
+          explanationMs: "Kebangkitan Jesus Christ adalah tanda mutlak bagi penganut Kristian bahawa kasih dan kehidupan Tuhan adalah lebih kuat daripada maut."
+        }
+      ],
+      2: [
+        // Book 2: The Social Virtues
+        {
+          style: "MCQ",
+          questionEn: "According to Christianity, what did the wise old man Elias say was the most important virtue to live by?",
+          questionMs: "Menurut Kristian, apakah sifat baik yang paling penting untuk diamalkan menurut lelaki tua yang bijak, Elias?",
+          options: [
+            { en: "Humility (Kerendahan hati)", ms: "Humility (Kerendahan hati)" },
+            { en: "Great Wealth (Kekayaan yang besar)", ms: "Kekayaan yang besar" },
+            { en: "Physical Strength (Kekuatan fizikal)", ms: "Kekuatan fizikal" },
+            { en: "Worldly Fame (Kemasyhuran duniawi)", ms: "Kemasyhuran duniawi" }
+          ],
+          correct: 0,
+          hintEn: "Without this virtue, love cannot grow, and without love, faith cannot live.",
+          hintMs: "Tanpa sifat baik ini, kasih tidak boleh tumbuh, dan tanpa kasih, iman tidak boleh hidup.",
+          explanationEn: "Elias taught that humility is the most fundamental virtue, as love and faith depend on it to flourish.",
+          explanationMs: "Elias mengajar bahawa kerendahan hati adalah sifat baik yang paling asas, kerana kasih dan iman bergantung kepadanya untuk berkembang."
+        },
+        {
+          style: "FillBlanks",
+          questionEn: "Christian teaches that humility is not weakness, but a great ___ strength.",
+          questionMs: "Kristian mengajar bahawa kerendahan hati bukanlah kelemahan, tetapi kekuatan ___ yang besar.",
+          options: [
+            { textEn: "spiritual", textMs: "kerohanian", correct: true },
+            { textEn: "political", textMs: "politik", correct: false },
+            { textEn: "financial", textMs: "kewangan", correct: false }
+          ],
+          hintEn: "It is a strength that helps choose patience over anger and forgiveness over revenge.",
+          hintMs: "Ia adalah kekuatan yang membantu memilih kesabaran berbanding kemarahan dan kemaafan berbanding dendam.",
+          explanationEn: "In Christianity, humility represents immense spiritual strength because it masters selfish desires and impulses.",
+          explanationMs: "Dalam Kristian, kerendahan hati mewakili kekuatan kerohanian yang amat besar kerana ia menguasai keinginan dan dorongan pentingkan diri sendiri."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "Christian believes that Augustine preached: 'Life in this world is certainly the time of our [ ___ ]' in Sermon 206.1.",
+          questionMs: "Kristian percaya bahawa Augustine berkhutbah: 'Kehidupan di dunia ini pastinya masa untuk [ ___ ] kita' dalam Khutbah 206.1.",
+          options: [
+            { textEn: "humiliation", textMs: "perendahan diri", correct: true },
+            { textEn: "celebration", textMs: "perayaan", correct: false },
+            { textEn: "domination", textMs: "penguasaan", correct: false }
+          ],
+          hintEn: "The word is related to being humble or lowered in status on earth.",
+          hintMs: "Perkataan ini berkait rapat dengan tindakan merendah diri atau diturunkan status di bumi.",
+          explanationEn: "Augustine taught that earthly life is a period of temporary trials and humiliation, preparing us for God's eternal kingdom.",
+          explanationMs: "Augustine mengajar bahawa kehidupan duniawi adalah tempoh ujian dan kerendahan sementara, menyediakan kita untuk kerajaan kekal Tuhan."
+        },
+        {
+          style: "MCQ",
+          questionEn: "According to Christianity, a truly humble heart behaves in which of the following ways?",
+          questionMs: "Menurut Kristian, bagaimanakah hati yang benar-benar rendah hati berkelakuan?",
+          options: [
+            { en: "It listens before it speaks and happily seeks peace instead of praise", ms: "Ia mendengar sebelum bercakap dan dengan gembira mencari kedamaian berbanding pujian" },
+            { en: "It speaks loudly to ensure it is heard first", ms: "Ia bercakap dengan kuat untuk memastikan suaranya didengari dahulu" },
+            { en: "It demands recognition for every good deed done", ms: "Ia menuntut pengiktirafan untuk setiap perbuatan baik yang dilakukan" },
+            { en: "It seeks revenge whenever it is insulted", ms: "Ia membalas dendam setiap kali dirinya dihina" }
+          ],
+          correct: 0,
+          hintEn: "A humble person values peace and serving others more than worldly praise.",
+          hintMs: "Seorang yang rendah hati menghargai kedamaian dan melayani orang lain lebih daripada pujian duniawi.",
+          explanationEn: "The PDF points out that a truly humble heart listens before speaking, seeks peace instead of praise, and finds joy in serving others.",
+          explanationMs: "Buku PDF menyatakan bahawa hati yang rendah hati mendengar sebelum bercakap, mencari kedamaian berbanding pujian, dan gembira melayani orang lain."
+        },
+        {
+          style: "Matching",
+          questionEn: "Christian believes that social virtues lead to action. Match the actions to their description of active humility:",
+          questionMs: "Kristian percaya bahawa sifat baik sosial membawa kepada tindakan. Suaikan tindakan dengan huraian kerendahan hati aktif:",
+          leftItems: [
+            { id: "L1", textEn: "Helping the poor", textMs: "Membantu orang miskin" },
+            { id: "L2", textEn: "Comforting the lonely", textMs: "Menghiburkan yang sunyi" },
+            { id: "L3", textEn: "Submitting to opponents", textMs: "Akur kepada pihak lawan" }
+          ],
+          rightItems: [
+            { id: "R1", textEn: "Lifting others physically", textMs: "Mengangkat darjat orang lain secara fizikal" },
+            { id: "R2", textEn: "Sharing peace with the sad", textMs: "Berkongsi kedamaian dengan yang sedih" },
+            { id: "R3", textEn: "Following Jesus' example", textMs: "Mengikut teladan Jesus" }
+          ],
+          matches: { "L1": "R1", "L2": "R2", "L3": "R3" },
+          hintEn: "Look at the target group of each action to match logically.",
+          hintMs: "Lihat kumpulan sasaran bagi setiap tindakan untuk memadankannya secara logik.",
+          explanationEn: "For Christianity, humility is not just a feeling; it is active. It is about lifting others, helping the poor, comforting the lonely, and copying the humility of Christ.",
+          explanationMs: "Bagi Kristian, kerendahan hati bukan sekadar perasaan; ia aktif. Ia merujuk kepada tindakan mengangkat orang lain, membantu si miskin, menghiburkan yang sunyi, dan mencontohi kerendahan hati Jesus."
+        },
+        {
+          style: "MCQ",
+          questionEn: "Christian teaches that: 'The proud may stand tall for a time, but the humble...'",
+          questionMs: "Kristian mengajar bahawa: 'Orang yang sombong mungkin berdiri tegak seketika, tetapi orang yang rendah hati...'",
+          options: [
+            { en: "...stand firm forever, rooted in goodness and grace", ms: "...berdiri teguh selamanya, berakar dalam kebaikan dan kasih kurnia" },
+            { en: "...will soon fall and be forgotten", ms: "...akan segera jatuh dan dilupakan" },
+            { en: "...should try to become proud to survive", ms: "...harus cuba menjadi sombong untuk terus hidup" },
+            { en: "...must remain hidden away from public view", ms: "...mesti terus bersembunyi daripada pandangan orang ramai" }
+          ],
+          correct: 0,
+          hintEn: "This is a direct wisdom quote by Elias on page 15.",
+          hintMs: "Ini adalah petikan kebijaksanaan langsung oleh Elias pada halaman 15.",
+          explanationEn: "Elias explained that true stability and spiritual survival belong to the humble, who stand firm forever in God's grace.",
+          explanationMs: "Elias menerangkan bahawa kestabilan sejati dan kelangsungan kerohanian adalah milik orang yang rendah hati, yang berdiri teguh selamanya dalam kasih kurnia Tuhan."
+        },
+        {
+          style: "FillBlanks",
+          questionEn: "According to Christianity, humility is the path to ___.",
+          questionMs: "Menurut Kristian, kerendahan hati adalah jalan kepada ___.",
+          options: [
+            { textEn: "salvation", textMs: "penyelamatan", correct: true },
+            { textEn: "conquest", textMs: "penaklukan", correct: false },
+            { textEn: "destruction", textMs: "kemusnahan", correct: false }
+          ],
+          hintEn: "It is a way of drawing closer to God's kingdom where love is complete.",
+          hintMs: "Ia adalah cara mendekatkan diri ke kerajaan Tuhan di mana kasih adalah lengkap.",
+          explanationEn: "Humility is recognized as the path to salvation and the ultimate key to drawing closer to God.",
+          explanationMs: "Kerendahan hati diakui sebagai jalan kepada keselamatan dan kunci utama untuk mendekatkan diri kepada Tuhan."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "Christians see that when we live humbly, we let God [ ___ ] our hearts.",
+          questionMs: "Penganut Kristian melihat bahawa apabila kita hidup dengan rendah hati, kita membiarkan Tuhan [ ___ ] hati kita.",
+          options: [
+            { textEn: "shape", textMs: "membentuk", correct: true },
+            { textEn: "ignore", textMs: "mengabaikan", correct: false },
+            { textEn: "frighten", textMs: "menakutkan", correct: false }
+          ],
+          hintEn: "Think of a potter moulding and transforming clay into something beautiful.",
+          hintMs: "Fikirkan seorang tukang periuk yang membentuk tanah liat menjadi sesuatu yang indah.",
+          explanationEn: "Living humbly allows God to transform and shape our hearts to match His divine plan of love and service.",
+          explanationMs: "Hidup dengan rendah hati membolehkan Tuhan mengubah dan membentuk hati kita untuk memenuhi rancangan kasih dan pelayanan-Nya."
+        },
+        {
+          style: "MCQ",
+          questionEn: "According to Christianity, what spiritual path do loving and devoted followers of Christ walk?",
+          questionMs: "Menurut Kristian, jalan kerohanian apakah yang dilalui oleh pengikut Christ yang penyayang dan setia?",
+          options: [
+            { en: "A path that leads beyond this world and into God's kingdom", ms: "Jalan yang membawa melangkaui dunia ini dan masuk ke dalam kerajaan Tuhan" },
+            { en: "A path that leads to fame in this temporary world", ms: "Jalan yang membawa kepada kemasyhuran di dunia sementara ini" },
+            { en: "A path to gather the most physical wealth possible", ms: "Jalan untuk mengumpul seberapa banyak kekayaan fizikal yang mungkin" },
+            { en: "A path that is completely free of any difficulty", ms: "Jalan yang bebas sepenuhnya daripada sebarang kesulitan" }
+          ],
+          correct: 0,
+          hintEn: "Augustine taught this path leads somewhere eternal and spiritual, not worldly.",
+          hintMs: "Augustine mengajar jalan ini membawa kepada sesuatu yang kekal dan rohani, bukan duniawi.",
+          explanationEn: "Augustine taught that devoted followers walk a spiritual path that leads beyond the temporary limitations of this earth into God's eternal kingdom.",
+          explanationMs: "Augustine mengajar bahawa pengikut yang setia melalui jalan kerohanian yang membawa melangkaui batasan sementara bumi ini ke dalam kerajaan kekal Tuhan."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "According to Christianity, Elias explained that without humility, love cannot grow, and without love, [ ___ ] cannot live.",
+          questionMs: "Menurut ajaran Kristian, Elias menerangkan bahawa tanpa kerendahan hati, kasih tidak boleh tumbuh, dan tanpa kasih, [ ___ ] tidak boleh hidup.",
+          options: [
+            { textEn: "faith", textMs: "iman", correct: true },
+            { textEn: "money", textMs: "wang", correct: false },
+            { textEn: "anger", textMs: "kemarahan", correct: false }
+          ],
+          hintEn: "This refers to trust or belief in God, which is dead without love.",
+          hintMs: "Ini merujuk kepada kepercayaan kepada Tuhan, yang mati tanpa kasih sayang.",
+          explanationEn: "Elias taught that faith requires love to stay alive, and love requires humility to grow. They are completely linked.",
+          explanationMs: "Elias mengajar bahawa iman memerlukan kasih untuk terus hidup, dan kasih memerlukan kerendahan hati untuk tumbuh. Kedua-duanya saling berkait rapat."
+        }
+      ],
+      3: [
+        // Book 3: Personal Virtue
+        {
+          style: "MCQ",
+          questionEn: "According to Christianity, Augustine teaches in Sermon 205.1 that the Christian life carries both...",
+          questionMs: "Menurut ajaran Kristian, Augustine mengajar dalam Khutbah 205.1 bahawa kehidupan Kristian membawa kedua-dua...",
+          options: [
+            { en: "pain and hope", ms: "pain (kesakitan) dan hope (harapan)" },
+            { en: "wealth and poverty", ms: "kekayaan dan kemiskinan" },
+            { en: "anger and revenge", ms: "kemarahan dan balas dendam" },
+            { en: "fame and confusion", ms: "kemasyhuran dan kekeliruan" }
+          ],
+          correct: 0,
+          hintEn: "The life is painful due to struggle, but hopeful due to drawing closer to God.",
+          hintMs: "Kehidupan terasa sakit kerana perjuangan, tetapi penuh harapan kerana mendekatkan diri kepada Tuhan.",
+          explanationEn: "Augustine explained that Christian life is painful because of the struggle against selfish desires, but full of hope because this struggle draws us closer to God.",
+          explanationMs: "Augustine menerangkan bahawa kehidupan Kristian adalah sakit kerana perjuangan menentang keinginan mementingkan diri, tetapi penuh harapan kerana perjuangan itu mendekatkan kita kepada Tuhan."
+        },
+        {
+          style: "FillBlanks",
+          questionEn: "According to Christianity, our ___ desires make it hard for us to fully feel and love God.",
+          questionMs: "Menurut Kristian, keinginan ___ kita menjadikannya sukar untuk kita merasai dan mengasihi Tuhan sepenuhnya.",
+          options: [
+            { textEn: "selfish", textMs: "mementingkan diri", correct: true },
+            { textEn: "generous", textMs: "murah hati", correct: false },
+            { textEn: "noble", textMs: "mulia", correct: false }
+          ],
+          hintEn: "These desires focus on 'what we want' rather than 'what God wants'.",
+          hintMs: "Keinginan ini memberi tumpuan kepada 'apa yang kita mahu' dan bukannya 'apa yang Tuhan mahu'.",
+          explanationEn: "Selfish desires form a barrier that makes it difficult for humans to experience God's love fully.",
+          explanationMs: "Keinginan mementingkan diri membentuk penghalang yang menyukarkan manusia untuk merasai kasih Tuhan sepenuhnya."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "Christian teaches that when we face hardship, we form our own '[ ___ ]' to let the death of selfishness bring us closer to God.",
+          questionMs: "Kristian mengajar bahawa apabila kita menghadapi kesukaran, kita membentuk '[ ___ ]' kita sendiri untuk membiarkan kematian mementingkan diri mendekatkan kita kepada Tuhan.",
+          options: [
+            { textEn: "cross", textMs: "salib", correct: true },
+            { textEn: "shield", textMs: "perisai", correct: false },
+            { textEn: "crown", textMs: "mahkota", correct: false }
+          ],
+          hintEn: "It is a symbol of self-sacrifice and following Jesus' path.",
+          hintMs: "Ia adalah simbol pengorbanan diri dan mengikut jalan Jesus.",
+          explanationEn: "By facing pain and putting away selfish desires, Christians form their own symbolic 'cross', mirroring Jesus' sacrifice.",
+          explanationMs: "Dengan menghadapi penderitaan dan mematikan keinginan mementingkan diri, penganut Kristian membentuk 'salib' simbolik mereka sendiri, menyamai pengorbanan Jesus."
+        },
+        {
+          style: "MCQ",
+          questionEn: "According to Christianity, what are St. Paul's Fruits of the Spirit?",
+          questionMs: "Menurut Kristian, apakah Buah-Buah Roh Kudus yang diajar oleh St. Paul?",
+          options: [
+            { en: "Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control", ms: "Kasih, sukacita, kedamaian, kesabaran, kemurahan, kebaikan, kesetiaan, kelemahlembutan, dan penguasaan diri" },
+            { en: "Pride, anger, power, physical wealth, fame, and fast speed", ms: "Kebanggaan, kemarahan, kuasa, kekayaan fizikal, kemasyhuran, dan kelajuan" },
+            { en: "Knowledge, business success, political victory, and status", ms: "Pengetahuan, kejayaan perniagaan, kemenangan politik, and status" },
+            { en: "Strict rules, punishment, isolation, and constant fear", ms: "Peraturan ketat, hukuman, pengasingan, dan ketakutan berterusan" }
+          ],
+          correct: 0,
+          hintEn: "Look for the nine lovely positive virtues mentioned by Uncle Marcus from his Bible on page 23.",
+          hintMs: "Cari sembilan sifat baik positif yang disebut oleh Uncle Marcus dari Bible beliau pada halaman 23.",
+          explanationEn: "St. Paul taught that the Fruits of the Spirit are the good qualities that grow naturally in us when we live close to the Holy Spirit.",
+          explanationMs: "St. Paul mengajar bahawa Buah-Buah Roh Kudus adalah sifat baik yang tumbuh secara semula jadi dalam diri kita apabila kita hidup dekat dengan Roh Kudus."
+        },
+        {
+          style: "Matching",
+          questionEn: "Christian teaches that the Seven Virtues are divided into two main categories. Match the category with its correct virtues.",
+          questionMs: "Kristian mengajar bahawa Tujuh Kebajikan (Seven Virtues) dibahagikan kepada dua kategori utama. Suaikan kategori dengan kebajikan yang betul.",
+          leftItems: [
+            { id: "L1", textEn: "Theological Virtues", textMs: "Kebajikan Teologi" },
+            { id: "L2", textEn: "Cardinal Virtues", textMs: "Kebajikan Kardinal" }
+          ],
+          rightItems: [
+            { id: "R1", textEn: "Faith, Hope, and Love", textMs: "Iman, Harapan, dan Kasih" },
+            { id: "R2", textEn: "Prudence, Justice, Temperance, Fortitude", textMs: "Prudence, Justice, Temperance, Fortitude" }
+          ],
+          matches: { "L1": "R1", "L2": "R2" },
+          hintEn: "Theological virtues are directly about trusting God. Cardinal virtues help us make daily ethical choices.",
+          hintMs: "Kebajikan teologi adalah tentang mempercayai Tuhan. Kebajikan kardinal membantu kita membuat pilihan etika harian.",
+          explanationEn: "The Theological Virtues (Faith, Hope, Love) focus on relationship with God. The Cardinal Virtues (Prudence, Justice, Temperance, Fortitude) guide human conduct and moral bravery.",
+          explanationMs: "Kebajikan Teologi (Iman, Harapan, Kasih) memfokuskan kepada hubungan dengan Tuhan. Kebajikan Kardinal (Kebijaksanaan, Keadilan, Kesederhanaan, Keberanian) membimbing tingkah laku manusia."
+        },
+        {
+          style: "MCQ",
+          questionEn: "According to Christianity, what did St. Augustine say about the 'flesh' or human desires?",
+          questionMs: "Menurut Kristian, apakah yang dikatakan oleh St. Augustine mengenai 'daging' atau keinginan manusia?",
+          options: [
+            { en: "They can lead us to selfish actions and vices if uncontrolled", ms: "Ia boleh membawa kita kepada tindakan pentingkan diri dan keburukan jika tidak dikawal" },
+            { en: "They are completely divine and perfect", ms: "Ia adalah ilahi sepenuhnya dan sempurna" },
+            { en: "They should be worshiped and followed always", ms: "Ia harus disembah dan diikuti sentiasa" },
+            { en: "They have absolutely no influence on our moral character", ms: "Ia tidak mempunyai sebarang pengaruh langsung ke atas watak moral kita" }
+          ],
+          correct: 0,
+          hintEn: "Think about the source of selfish actions and vices mentioned by Uncle Marcus on page 13.",
+          hintMs: "Fikirkan tentang punca tindakan pentingkan diri dan keburukan moral yang disebut oleh Uncle Marcus pada halaman 13.",
+          explanationEn: "Augustine explained that human desires ('the flesh') can tempt us into selfish actions, but recognizing our true selves in God helps us overcome them.",
+          explanationMs: "Augustine menerangkan bahawa keinginan manusia ('daging') boleh menggoda kita ke arah mementingkan diri, tetapi mengenali diri sejati dalam Tuhan membantu kita mengatasinya."
+        },
+        {
+          style: "FillBlanks",
+          questionEn: "Christian teaches that when we let go of being selfish, we find the ___ selves God always intended us to be.",
+          questionMs: "Kristian mengajar bahawa apabila kita melepaskan sifat mementingkan diri, kita menemui diri kita yang lebih ___ seperti yang Tuhan rancangkan.",
+          options: [
+            { textEn: "truer and kinder", textMs: "benar dan baik", correct: true },
+            { textEn: "proud and famous", textMs: "sombong dan terkenal", correct: false },
+            { textEn: "lazy and comfortable", textMs: "malas dan selesa", correct: false }
+          ],
+          hintEn: "Letting go of selfishness reveals our real identity reflecting God's love.",
+          hintMs: "Melepaskan sifat mementingkan diri mendedahkan identiti sebenar kita yang mencerminkan kasih Tuhan.",
+          explanationEn: "The PDF states that dropping selfish pursuits allows the kinder, truer, God-intended self to shine forth.",
+          explanationMs: "Buku PDF menyatakan bahawa melepaskan keinginan mementingkan diri membolehkan diri yang lebih baik, benar, dan dikehendaki Tuhan menyinar keluar."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "According to Christianity, pride, anger, and greed are like heavy [ ___ ] that pull us away from God.",
+          questionMs: "Menurut Kristian, kebanggaan, kemarahan, dan ketamakan adalah seperti [ ___ ] berat yang menarik kita menjauhi Tuhan.",
+          options: [
+            { textEn: "burdens", textMs: "bebanan", correct: true },
+            { textEn: "balloons", textMs: "belon", correct: false },
+            { textEn: "tools", textMs: "peralatan", correct: false }
+          ],
+          hintEn: "These are weights that we must learn to carry and overcome.",
+          hintMs: "Ini adalah pemberat yang mesti kita belajar untuk pikul dan atasi.",
+          explanationEn: "Vices like pride and anger are heavy spiritual burdens that disrupt our path toward a perfect connection with God.",
+          explanationMs: "Keburukan seperti kesombongan dan kemarahan adalah beban kerohanian yang berat yang mengganggu laluan kita ke arah hubungan yang sempurna dengan Tuhan."
+        },
+        {
+          style: "MCQ",
+          questionEn: "Christian believes that the Three Theological Virtues of Faith, Hope, and Love are primarily about...",
+          questionMs: "Kristian percaya bahawa Tiga Kebajikan Teologi iaitu Iman, Harapan, dan Kasih adalah terutamanya tentang...",
+          options: [
+            { en: "Trusting God completely", ms: "Mempercayai Tuhan sepenuhnya" },
+            { en: "Avoiding all human contact", ms: "Mengelak daripada sebarang hubungan sesama manusia" },
+            { en: "Following rules blindly without thinking", ms: "Mengikut peraturan secara buta tuli tanpa berfikir" },
+            { en: "Earning points to buy spiritual items", ms: "Mengumpul mata untuk membeli barang kerohanian" }
+          ],
+          correct: 0,
+          hintEn: "Uncle Marcus explained these three specific virtues on page 29 of the Book.",
+          hintMs: "Uncle Marcus menerangkan tiga kebajikan khusus ini pada halaman 29 Buku tersebut.",
+          explanationEn: "In Christianity, Faith, Hope, and Love are the theological foundations of trusting God and receiving His grace.",
+          explanationMs: "Dalam Kristian, Iman, Harapan, dan Kasih adalah asas teologi untuk mempercayai Tuhan dan menerima kasih kurnia-Nya."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "According to Christianity, St. Paul teaches that the Fruit of the Spirit includes love, joy, peace, and [ ___ ].",
+          questionMs: "Menurut ajaran Kristian, St. Paul mengajar bahawa Buah-Buah Roh Kudus termasuklah kasih, sukacita, kedamaian, dan [ ___ ].",
+          options: [
+            { textEn: "patience", textMs: "kesabaran", correct: true },
+            { textEn: "envy", textMs: "keberangan", correct: false },
+            { textEn: "laziness", textMs: "kemalasan", correct: false }
+          ],
+          hintEn: "This is a quality of holding back anger and being tolerant.",
+          hintMs: "Ini adalah kualiti menahan kemarahan dan bersikap toleran.",
+          explanationEn: "Patience (Kesabaran) is an essential fruit of the Spirit, showing transformation and self-control under pressure.",
+          explanationMs: "Kesabaran (Patience) adalah buah Roh Kudus yang penting, menunjukkan transformasi dan penguasaan diri di bawah tekanan."
+        }
+      ],
+      4: [
+        // Book 4: Good and Bad
+        {
+          style: "MCQ",
+          questionEn: "According to Christianity, where does true goodness come from?",
+          questionMs: "Menurut Kristian, dari manakah datangnya kebaikan yang sejati?",
+          options: [
+            { en: "God Himself", ms: "Tuhan sendiri" },
+            { en: "Human rules and clever laws", ms: "Peraturan manusia dan undang-undang yang bijak" },
+            { en: "Gathering expensive things", ms: "Mengumpulkan barang-barang yang mahal" },
+            { en: "Pretending to be good", ms: "Berpura-pura menjadi baik" }
+          ],
+          correct: 0,
+          hintEn: "True goodness is not human-made; it is found in His love, truth, and kindness.",
+          hintMs: "Kebaikan sejati bukan buatan manusia; ia ditemui dalam kasih, kebenaran, dan belas kasihan-Nya.",
+          explanationEn: "Christianity teaches that true goodness originates from God Himself. Living a Christian life means imitating His divine, loving nature.",
+          explanationMs: "Kristian mengajar bahawa kebaikan sejati berasal daripada Tuhan sendiri. Kehidupan Kristian bermaksud mencontohi sifat ilahi-Nya yang pengasih."
+        },
+        {
+          style: "FillBlanks",
+          questionEn: "Christian teaches that from the beginning, God created humans in His own ___ so that we could reflect His goodness.",
+          questionMs: "Kristian mengajar bahawa sejak permulaan, Tuhan menciptakan manusia mengikut ___ -Nya sendiri supaya kita dapat mencerminkan kebaikan-Nya.",
+          options: [
+            { textEn: "image", textMs: "gambar/citra", correct: true },
+            { textEn: "shadow", textMs: "bayang", correct: false },
+            { textEn: "dream", textMs: "impian", correct: false }
+          ],
+          hintEn: "This term means we represent and mirror His qualities of love and mercy.",
+          hintMs: "Istilah ini bermaksud kita mewakili dan mencerminkan kualiti kasih dan belas kasihan-Nya.",
+          explanationEn: "Being made in the 'image of God' (Imago Dei) means humans are designed to mirror God's moral attributes like love, truth, and justice.",
+          explanationMs: "Dicipta dalam 'citra Tuhan' bermaksud manusia direka untuk mencerminkan sifat moral Tuhan seperti kasih, kebenaran, dan keadilan."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "According to Christianity, pretending to be good without truly meaning it is called [ ___ ] and is a major character weakness.",
+          questionMs: "Menurut Kristian, berpura-pura baik tanpa benar-benar berniat ikhlas dipanggil [ ___ ] dan merupakan kelemahan watak yang utama.",
+          options: [
+            { textEn: "insincerity", textMs: "ketidakikhlasan", correct: true },
+            { textEn: "patience", textMs: "kesabaran", correct: false },
+            { textEn: "humility", textMs: "kerendahan hati", correct: false }
+          ],
+          hintEn: "It is the opposite of sincerity and honesty.",
+          hintMs: "Ia adalah lawan kepada keikhlasan dan kejujuran.",
+          explanationEn: "Insincerity, or pretending to be good, is viewed as a major failure in Christian character. True Christian living must come from a sincere heart.",
+          explanationMs: "Ketidakikhlasan, atau berpura-pura baik, dilihat sebagai kegagalan utama dalam watak Kristian. Kehidupan Kristian yang sebenar mesti datang dari hati yang ikhlas."
+        },
+        {
+          style: "MCQ",
+          questionEn: "According to Christian teachings, what is sin and how did it affect humanity?",
+          questionMs: "Menurut ajaran Kristian, apakah itu dosa dan bagaimanakah ia memberi kesan kepada manusia?",
+          options: [
+            { en: "It is what separates us from God; it flawed human nature starting from Genesis", ms: "Ia adalah perkara yang memisahkan kita daripada Tuhan; merosakkan sifat manusia bermula dari kitab Kejadian" },
+            { en: "It is a minor mistake that does not matter to God at all", ms: "Ia adalah kesilapan kecil yang langsung tidak penting bagi Tuhan" },
+            { en: "It is a set of hard rules that everyone must obey to be happy", ms: "Ia adalah satu set peraturan ketat yang mesti dipatuhi oleh semua orang untuk gembira" },
+            { en: "It is a physical disease that only doctors can cure", ms: "Ia adalah penyakit fizikal yang hanya boleh diubati oleh doktor" }
+          ],
+          correct: 0,
+          hintEn: "Think of what separated humans from God in the Garden of Eden.",
+          hintMs: "Fikirkan tentang perkara yang memisahkan manusia daripada Tuhan di Taman Eden.",
+          explanationEn: "Sin is defined as what separates human hearts from God. It began with disobedience in the Book of Genesis, leaving a flawed nature (original sin) in every generation.",
+          explanationMs: "Dosa ditakrifkan sebagai perkara yang memisahkan hati manusia daripada Tuhan. Ia bermula dengan keingkaran dalam Kitab Kejadian, meninggalkan kesan (dosa asal) dalam setiap generasi."
+        },
+        {
+          style: "Matching",
+          questionEn: "According to Christianity, match the moral action with its spiritual root/origin:",
+          questionMs: "Menurut Kristian, suaikan tindakan moral dengan akar/asal kerohaniannya:",
+          leftItems: [
+            { id: "L1", textEn: "True Goodness", textMs: "Kebaikan Sejati" },
+            { id: "L2", textEn: "Evil & Hatred", textMs: "Kejahatan & Kebencian" },
+            { id: "L3", textEn: "Pure Thoughts & Words", textMs: "Fikiran & Kata-kata Murni" }
+          ],
+          rightItems: [
+            { id: "R1", textEn: "Comes from God Himself", textMs: "Datang daripada Tuhan sendiri" },
+            { id: "R2", textEn: "Turning away from God", textMs: "Berpaling daripada Tuhan" },
+            { id: "R3", textEn: "Imitating God's holiness", textMs: "Mencontohi kekudusan Tuhan" }
+          ],
+          matches: { "L1": "R1", "L2": "R2", "L3": "R3" },
+          hintEn: "One comes from the Creator, one comes from rejecting Him, and one comes from mimicking His purity.",
+          hintMs: "Satu datang dari Pencipta, satu lagi akibat menolak-Nya, dan satu lagi kerana mencontohi kesucian-Nya.",
+          explanationEn: "True goodness is rooted in God, while evil, war, and hatred stem from turning away from Him. Christians are called to mimic God by keeping words and thoughts pure.",
+          explanationMs: "Kebaikan sejati berakar dalam Tuhan, manakala kejahatan, perang, dan kebencian berpunca daripada berpaling daripada-Nya. Penganut Kristian dipanggil untuk mencontohi Tuhan dengan menjaga kekudusan kata dan fikiran."
+        },
+        {
+          style: "MCQ",
+          questionEn: "Christian believes that every time we choose forgiveness, truth, and kindness, we...",
+          questionMs: "Kristian percaya bahawa setiap kali kita memilih kemaafan, kebenaran, dan kebaikan, kita...",
+          options: [
+            { en: "...bring more of God's goodness into the world", ms: "...membawa lebih banyak kebaikan Tuhan ke dalam dunia" },
+            { en: "...earn money from the church leadership", ms: "...mendapat wang daripada kepimpinan gereja" },
+            { en: "...make our lives incredibly complex and stressful", ms: "...menjadikan hidup kita sangat rumit dan penuh tekanan" },
+            { en: "...become divine beings ourselves", ms: "...menjadi makhluk ilahi dengan sendirinya" }
+          ],
+          correct: 0,
+          hintEn: "Recall Uncle Marcus' quote on page 21 about planting positive seeds.",
+          hintMs: "Ingat kembali kata-kata Uncle Marcus pada halaman 21 tentang menanam benih positif.",
+          explanationEn: "Each choice of forgiveness, truth, and kindness serves as a vessel to bring God's active love and goodness into our societies.",
+          explanationMs: "Setiap pilihan kemaafan, kebenaran, dan kebaikan berfungsi sebagai saluran untuk membawa kasih dan kebaikan aktif Tuhan ke dalam masyarakat kita."
+        },
+        {
+          style: "FillBlanks",
+          questionEn: "Christian teaches that war, crime, and hatred are signs of people forgetting their true selves as [ ___ ] of God.",
+          questionMs: "Kristian mengajar bahawa peperangan, jenayah, dan kebencian adalah tanda manusia melupakan diri sejati mereka sebagai [ ___ ] Tuhan.",
+          options: [
+            { textEn: "children", textMs: "anak-anak", correct: true },
+            { textEn: "enemies", textMs: "musuh-musuh", correct: false },
+            { textEn: "captives", textMs: "tawanan", correct: false }
+          ],
+          hintEn: "Think of a warm family relationship where God is the loving Father.",
+          hintMs: "Fikirkan hubungan kekeluargaan yang hangat di mana Tuhan adalah Bapa yang penyayang.",
+          explanationEn: "The PDF teaches that worldly conflict happens when people forget their true spiritual identity as children of God.",
+          explanationMs: "Buku PDF mengajar bahawa konflik dunia berlaku apabila manusia melupakan identiti kerohanian sebenar mereka sebagai anak-anak Tuhan."
+        },
+        {
+          style: "MCQ",
+          questionEn: "According to Christianity, does the Gospel teach that humans are meant to become divine?",
+          questionMs: "Menurut Kristian, adakah Injil mengajar bahawa manusia ditakdirkan untuk menjadi ilahi?",
+          options: [
+            { en: "No, they are not meant to become divine, but are called to live like God by following His example", ms: "Tidak, mereka tidak bertujuan menjadi ilahi, tetapi dipanggil hidup seperti Tuhan dengan mengikuti teladan-Nya" },
+            { en: "Yes, Christians believe humans eventually become equal to God", ms: "Ya, penganut Kristian percaya manusia akhirnya akan menjadi setaraf dengan Tuhan" },
+            { en: "Yes, but only if they perform miracles", ms: "Ya, tetapi hanya jika mereka melakukan mukjizat" },
+            { en: "No, the Gospel teaches that humans are inherently evil and cannot change", ms: "Tidak, Injil mengajar bahawa manusia sememangnya jahat dan tidak boleh berubah" }
+          ],
+          correct: 0,
+          hintEn: "Look at page 11: 'humans are not meant to become divine, but...'",
+          hintMs: "Lihat halaman 11: 'manusia bukan bertujuan untuk menjadi ilahi, tetapi...'",
+          explanationEn: "The Gospel clarifies that humans remain human, but are called to imitate God's goodness, mercy, and love in their daily behavior.",
+          explanationMs: "Injil menjelaskan bahawa manusia tetap manusia, tetapi dipanggil untuk mencontohi kebaikan, belas kasihan, dan kasih Tuhan dalam tingkah laku seharian."
+        },
+        {
+          style: "DragDrop",
+          questionEn: "According to Christianity, through God's love and [ ___ ], we can always find our way back to Him.",
+          questionMs: "Menurut Kristian, melalui kasih dan [ ___ ] Tuhan, kita sentiasa boleh mencari jalan kembali kepada-Nya.",
+          options: [
+            { textEn: "forgiveness", textMs: "kemaafan", correct: true },
+            { textEn: "punishment", textMs: "hukuman", correct: false },
+            { textEn: "forgetfulness", textMs: "kealpaan", correct: false }
+          ],
+          hintEn: "It is the act of pardoning sins and welcoming back a sincere heart.",
+          hintMs: "Ia adalah tindakan mengampuni dosa dan menyambut kembali hati yang ikhlas.",
+          explanationEn: "No matter the mistakes made, Christianity holds that God's constant, unconditional love offers forgiveness to anyone returning with a sincere heart.",
+          explanationMs: "Walau apa pun kesilapan yang dilakukan, Kristian berpegang bahawa kasih Tuhan yang berterusan menawarkan kemaafan kepada sesiapa yang kembali dengan hati yang ikhlas."
+        },
+        {
+          style: "MCQ",
+          questionEn: "Christian believes that actions most like God's are those that are completely free from:",
+          questionMs: "Kristian percaya bahawa tindakan yang paling menyerupai tindakan Tuhan adalah yang bebas sepenuhnya daripada:",
+          options: [
+            { en: "evil, selfishness, and hurtfulness", ms: "kejahatan, mementingkan diri, dan kecederaan" },
+            { en: "human emotion and feeling", ms: "emosi dan perasaan manusia" },
+            { en: "physical movement and activity", ms: "pergerakan dan aktiviti fizikal" },
+            { en: "social interaction with others", ms: "interaksi sosial dengan orang lain" }
+          ],
+          correct: 0,
+          hintEn: "Review page 15 of Book 3.4 about keeping thoughts, words, and deeds pure.",
+          hintMs: "Rujuk halaman 15 Buku 3.4 tentang memastikan fikiran, perkataan, dan perbuatan sentiasa murni.",
+          explanationEn: "Actions mirroring God's character are pure and completely free of malicious intent, selfishness, or unkindness.",
+          explanationMs: "Tindakan yang mencerminkan watak Tuhan adalah murni dan bebas daripada niat jahat, pentingkan diri, atau ketidakikhlasan."
+        }
+      ]
+    };
+
+    // Synthesize Audio using Web Audio API
+    function getAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    // Play Synth sound for Feedback
+    function playSfx(type) {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (ctx.state === 'suspended') ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+
+        if (type === 'correct') {
+          // Play a joyful rising arpeggio C4, E4, G4, C5
+          const freqs = [261.63, 329.63, 392.00, 523.25];
+          osc.type = 'triangle';
+          gain.gain.setValueAtTime(0.25, now); // Increased volume for rich feedback
+          
+          freqs.forEach((f, idx) => {
+            osc.frequency.setValueAtTime(f, now + idx * 0.1);
+          });
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+          osc.start(now);
+          osc.stop(now + 0.5);
+
+        } else if (type === 'wrong') {
+          // Play a sad dropping discordant buzzer sound
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.linearRampToValueAtTime(90, now + 0.3);
+          gain.gain.setValueAtTime(0.35, now); // Stronger buzzer sound
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+
+        } else if (type === 'victory') {
+          // Play triumphant flourish
+          const melody = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0.25, now);
+          melody.forEach((m, idx) => {
+            osc.frequency.setValueAtTime(m, now + idx * 0.08);
+          });
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        }
+      } catch (e) {
+        console.log("Audio play error", e);
+      }
+    }
+
+    // Background Melodic Synth Loop
+    function startBgm() {
+      if (bgmInterval) clearInterval(bgmInterval);
+      if (!bgmEnabled) return;
+
+      const progression = [
+        [261.63, 329.63, 392.00], // C major
+        [293.66, 349.23, 440.00], // D minor
+        [329.63, 392.00, 493.88], // E minor
+        [349.23, 440.00, 523.25]  // F major
+      ];
+      let step = 0;
+
+      bgmInterval = setInterval(() => {
+        if (!bgmEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          if (ctx.state === 'suspended') ctx.resume();
+
+          const now = ctx.currentTime;
+          // Soft ambient organ-like chord. Louder gain at 0.08 (originally 0.015)
+          progression[step].forEach(f => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.08, now + 0.5); // Richer sound
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+            
+            osc.start(now);
+            osc.stop(now + 2.6);
+          });
+          step = (step + 1) % progression.length;
+        } catch (e) {}
+      }, 3000);
+    }
+
+    function toggleBgm() {
+      bgmEnabled = !bgmEnabled;
+      document.getElementById('bgm-btn').innerText = bgmEnabled ? "🎵" : "🔇";
+      if (bgmEnabled) {
+        startBgm();
+      } else {
+        if (bgmInterval) clearInterval(bgmInterval);
+      }
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfx-btn').innerText = sfxEnabled ? "🔊" : "🔇";
+    }
+
+    // Screens management
+    function showScreen(screenId) {
+      document.getElementById('screen-menu').classList.add('hidden');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-end').classList.add('hidden');
+      document.getElementById('screen-leaderboard').classList.add('hidden');
+      
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    function goHome() {
+      showScreen('screen-menu');
+      if (bgmInterval) clearInterval(bgmInterval);
+      if (bgmEnabled) startBgm();
+    }
+
+    // Game initialization
+    function startGame(bookNum) {
+      currentBook = bookNum;
+      currentQuestionIndex = 0;
+      currentScore = 0;
+      currentStars = 0;
+      
+      // Shuffle deep copy of questions to keep the flow fresh
+      questions = JSON.parse(JSON.stringify(allBooksQuestions[bookNum]));
+      shuffleArray(questions);
+
+      // Reset DOM displays
+      updateTopBar();
+      
+      // Load first question
+      loadQuestion();
+      showScreen('screen-game');
+    }
+
+    function updateTopBar() {
+      document.getElementById('stars-display').innerText = currentStars;
+      document.getElementById('score-display').innerText = currentScore;
+    }
+
+    // Load dynamic styled layouts
+    function loadQuestion() {
+      const q = questions[currentQuestionIndex];
+      
+      // Title representation
+      const titles = {
+        1: "BOOK 1: Human Nature & Purpose of Life",
+        2: "BOOK 2: The Social Virtues",
+        3: "BOOK 3: Personal Virtue",
+        4: "BOOK 4: Good and Bad"
+      };
+      document.getElementById('book-title-display').innerText = titles[currentBook];
+      document.getElementById('question-index-display').innerText = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+      
+      // Progress bar fill
+      const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+      document.getElementById('progress-bar-fill').style.width = `${progressPercent}%`;
+
+      // Question Text En & Ms
+      document.getElementById('question-text-en').innerText = q.questionEn;
+      document.getElementById('question-text-ms').innerText = q.questionMs;
+
+      // Reset layouts visibility
+      document.getElementById('layout-mcq').classList.add('hidden');
+      document.getElementById('layout-dragdrop').classList.add('hidden');
+      document.getElementById('layout-matching').classList.add('hidden');
+      document.getElementById('layout-fillblank').classList.add('hidden');
+
+      // Setup specific layout
+      if (q.style === "MCQ") {
+        setupMcq(q);
+      } else if (q.style === "DragDrop") {
+        setupDragDrop(q);
+      } else if (q.style === "Matching") {
+        setupMatching(q);
+      } else if (q.style === "FillBlanks") {
+        setupFillBlank(q);
+      }
+    }
+
+    // MCQ Style Setup (Successfully Shuffled)
+    function setupMcq(q) {
+      const mcqDiv = document.getElementById('layout-mcq');
+      mcqDiv.innerHTML = '';
+      mcqDiv.classList.remove('hidden');
+
+      // Create indexed options to track correct one through shuffle
+      let optionsWithIndex = q.options.map((opt, i) => ({ ...opt, originalIdx: i }));
+      shuffleArray(optionsWithIndex);
+
+      optionsWithIndex.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = "bg-white hover:bg-indigo-50 border-4 border-indigo-200 hover:border-indigo-400 active:scale-95 text-left p-4 rounded-2xl shadow-md transition duration-150 flex flex-col justify-center";
+        btn.onclick = () => {
+          if (opt.originalIdx === q.correct) {
+            handleCorrect();
+          } else {
+            handleWrong();
+          }
+        };
+
+        const enSpan = document.createElement('span');
+        enSpan.className = "font-bold text-slate-800 text-sm sm:text-base";
+        enSpan.innerText = opt.en;
+
+        const msSpan = document.createElement('span');
+        msSpan.className = "text-xs sm:text-sm text-indigo-500 font-medium italic mt-1";
+        msSpan.innerText = opt.ms;
+
+        btn.appendChild(enSpan);
+        btn.appendChild(msSpan);
+        mcqDiv.appendChild(btn);
+      });
+    }
+
+    // Drag and Drop (Proper Option Shuffling added!)
+    function setupDragDrop(q) {
+      const container = document.getElementById('layout-dragdrop');
+      container.classList.remove('hidden');
+
+      // Construct sentence template replacement with blank placeholder
+      const blankPlaceholder = "_______";
+      const sentenceEn = q.questionEn.replace("[ ___ ]", blankPlaceholder);
+      const sentenceMs = q.questionMs.replace("[ ___ ]", blankPlaceholder);
+
+      document.getElementById('drag-sentence-en').innerText = sentenceEn;
+      document.getElementById('drag-sentence-ms').innerText = sentenceMs;
+
+      const optionsDiv = document.getElementById('dragdrop-options');
+      optionsDiv.innerHTML = '';
+
+      // Shuffle options to prevent correct answer from always being first!
+      let shuffledOpts = [...q.options];
+      shuffleArray(shuffledOpts);
+
+      shuffledOpts.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = "bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 active:scale-95 text-slate-800 font-bold px-5 py-3 rounded-2xl shadow-md transition duration-150 text-center flex flex-col items-center min-w-[100px]";
+        btn.onclick = () => {
+          // Visual change in block
+          if (opt.correct) {
+            document.getElementById('drag-sentence-en').innerText = q.questionEn.replace("[ ___ ]", `[ ${opt.textEn.toUpperCase()} ]`);
+            document.getElementById('drag-sentence-ms').innerText = q.questionMs.replace("[ ___ ]", `[ ${opt.textMs.toUpperCase()} ]`);
+            setTimeout(() => { handleCorrect(); }, 600);
+          } else {
+            handleWrong();
+          }
+        };
+
+        const enSpan = document.createElement('span');
+        enSpan.className = "font-extrabold text-sm sm:text-base";
+        enSpan.innerText = opt.textEn;
+
+        const msSpan = document.createElement('span');
+        msSpan.className = "text-xs text-amber-700 italic";
+        msSpan.innerText = opt.textMs;
+
+        btn.appendChild(enSpan);
+        btn.appendChild(msSpan);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    // Matching Columns Setup
+    function setupMatching(q) {
+      const container = document.getElementById('layout-matching');
+      container.classList.remove('hidden');
+
+      const leftCol = document.getElementById('match-left');
+      const rightCol = document.getElementById('match-right');
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
+
+      currentAnswersState = {
+        selectedLeft: null,
+        selectedRight: null,
+        pairs: {} // stores L-ID -> R-ID selections
+      };
+
+      // Populate left items (Fixed list order)
+      q.leftItems.forEach((item) => {
+        const div = document.createElement('div');
+        div.id = `match-${item.id}`;
+        div.className = "bg-white border-2 border-slate-200 p-3 rounded-xl shadow-sm text-center cursor-pointer select-none transition active:scale-95 hover:bg-indigo-50 flex flex-col justify-center min-h-[80px]";
+        div.onclick = () => selectMatchItem('left', item.id);
+
+        const enP = document.createElement('p');
+        enP.className = "font-bold text-xs sm:text-sm text-slate-800";
+        enP.innerText = item.textEn;
+
+        const msP = document.createElement('p');
+        msP.className = "text-[10px] sm:text-xs text-slate-500 italic font-semibold";
+        msP.innerText = item.textMs;
+
+        div.appendChild(enP);
+        div.appendChild(msP);
+        leftCol.appendChild(div);
+      });
+
+      // Populate right items (Shuffled)
+      let shuffledRight = [...q.rightItems];
+      shuffleArray(shuffledRight);
+
+      shuffledRight.forEach((item) => {
+        const div = document.createElement('div');
+        div.id = `match-${item.id}`;
+        div.className = "bg-white border-2 border-slate-200 p-3 rounded-xl shadow-sm text-center cursor-pointer select-none transition active:scale-95 hover:bg-indigo-50 flex flex-col justify-center min-h-[80px]";
+        div.onclick = () => selectMatchItem('right', item.id);
+
+        const enP = document.createElement('p');
+        enP.className = "font-bold text-xs sm:text-sm text-slate-800";
+        enP.innerText = item.textEn;
+
+        const msP = document.createElement('p');
+        msP.className = "text-[10px] sm:text-xs text-slate-500 italic font-semibold";
+        msP.innerText = item.textMs;
+
+        div.appendChild(enP);
+        div.appendChild(msP);
+        rightCol.appendChild(div);
+      });
+    }
+
+    // Highlight and logical pairing selection
+    function selectMatchItem(side, itemId) {
+      const q = questions[currentQuestionIndex];
+      const state = currentAnswersState;
+
+      if (side === 'left') {
+        // Reset previously selected left styles
+        if (state.selectedLeft) {
+          document.getElementById(`match-${state.selectedLeft}`).classList.remove('border-indigo-500', 'bg-indigo-100/60');
+        }
+        state.selectedLeft = itemId;
+        document.getElementById(`match-${itemId}`).classList.add('border-indigo-500', 'bg-indigo-100/60');
+      } else {
+        // Reset previously selected right styles
+        if (state.selectedRight) {
+          document.getElementById(`match-${state.selectedRight}`).classList.remove('border-indigo-500', 'bg-indigo-100/60');
+        }
+        state.selectedRight = itemId;
+        document.getElementById(`match-${itemId}`).classList.add('border-indigo-500', 'bg-indigo-100/60');
+      }
+
+      // If both side items are selected, create pair connection
+      if (state.selectedLeft && state.selectedRight) {
+        // Clear past associations to this left or right item
+        for (let lKey in state.pairs) {
+          if (state.pairs[lKey] === state.selectedRight) {
+            delete state.pairs[lKey];
+          }
+        }
+        state.pairs[state.selectedLeft] = state.selectedRight;
+
+        // Visual update on board for matching feedback
+        visualizeMatchedPairs(q, state);
+        
+        // Reset current choice values for next select
+        state.selectedLeft = null;
+        state.selectedRight = null;
+      }
+    }
+
+    // Color code matched pair blocks
+    function visualizeMatchedPairs(q, state) {
+      // Restore all block defaults first
+      q.leftItems.forEach(item => {
+        document.getElementById(`match-${item.id}`).className = "bg-white border-2 border-slate-200 p-3 rounded-xl shadow-sm text-center cursor-pointer select-none transition active:scale-95 hover:bg-indigo-50 flex flex-col justify-center min-h-[80px]";
+      });
+      q.rightItems.forEach(item => {
+        document.getElementById(`match-${item.id}`).className = "bg-white border-2 border-slate-200 p-3 rounded-xl shadow-sm text-center cursor-pointer select-none transition active:scale-95 hover:bg-indigo-50 flex flex-col justify-center min-h-[80px]";
+      });
+
+      // Apply distinct background/border matching color sets
+      const colorSchemes = ["border-amber-400 bg-amber-50", "border-teal-400 bg-teal-50", "border-purple-400 bg-purple-50"];
+      let idx = 0;
+
+      for (let leftId in state.pairs) {
+        const rightId = state.pairs[leftId];
+        const scheme = colorSchemes[idx % colorSchemes.length];
+
+        const leftEl = document.getElementById(`match-${leftId}`);
+        const rightEl = document.getElementById(`match-${rightId}`);
+
+        if (leftEl) leftEl.className = `border-4 ${scheme} p-3 rounded-xl shadow-md text-center cursor-pointer select-none transition flex flex-col justify-center min-h-[80px]`;
+        if (rightEl) rightEl.className = `border-4 ${scheme} p-3 rounded-xl shadow-md text-center cursor-pointer select-none transition flex flex-col justify-center min-h-[80px]`;
+        
+        idx++;
+      }
+    }
+
+    // Confirm Match Validity
+    function checkMatchingAnswer() {
+      const q = questions[currentQuestionIndex];
+      const state = currentAnswersState;
+
+      // Count pairs made
+      const totalPairsCount = Object.keys(state.pairs).length;
+      const requiredCount = Object.keys(q.matches).length;
+
+      if (totalPairsCount < requiredCount) {
+        alert("Sila siapkan kesemua padanan sebelum menghantar! / Please complete all matches before submitting!");
+        return;
+      }
+
+      // Verify alignment
+      let isAllCorrect = true;
+      for (let leftId in q.matches) {
+        if (state.pairs[leftId] !== q.matches[leftId]) {
+          isAllCorrect = false;
+          break;
+        }
+      }
+
+      if (isAllCorrect) {
+        handleCorrect();
+      } else {
+        handleWrong();
+      }
+    }
+
+    // Fill in the Blanks Style Setup (Proper Option Shuffling added!)
+    function setupFillBlank(q) {
+      const container = document.getElementById('layout-fillblank');
+      container.classList.remove('hidden');
+
+      const blankPlaceholder = "_______";
+      const sentenceEn = q.questionEn.replace("[ ___ ]", blankPlaceholder);
+      const sentenceMs = q.questionMs.replace("[ ___ ]", blankPlaceholder);
+
+      document.getElementById('fillblank-sentence-en').innerText = sentenceEn;
+      document.getElementById('fillblank-sentence-ms').innerText = sentenceMs;
+
+      const optionsDiv = document.getElementById('fillblank-options');
+      optionsDiv.innerHTML = '';
+
+      // Shuffle option array so correct answers aren't always at index 0 (the top/first button)
+      let shuffledOpts = [...q.options];
+      shuffleArray(shuffledOpts);
+
+      shuffledOpts.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = "bg-sky-100 hover:bg-sky-200 border-2 border-sky-400 active:scale-95 text-slate-800 font-bold px-5 py-3 rounded-2xl shadow-md transition duration-150 text-center flex flex-col items-center min-w-[100px]";
+        btn.onclick = () => {
+          if (opt.correct) {
+            document.getElementById('fillblank-sentence-en').innerText = q.questionEn.replace("[ ___ ]", `[ ${opt.textEn.toUpperCase()} ]`);
+            document.getElementById('fillblank-sentence-ms').innerText = q.questionMs.replace("[ ___ ]", `[ ${opt.textMs.toUpperCase()} ]`);
+            setTimeout(() => { handleCorrect(); }, 600);
+          } else {
+            handleWrong();
+          }
+        };
+
+        const enSpan = document.createElement('span');
+        enSpan.className = "font-extrabold text-sm sm:text-base";
+        enSpan.innerText = opt.textEn;
+
+        const msSpan = document.createElement('span');
+        msSpan.className = "text-xs text-sky-700 italic";
+        msSpan.innerText = opt.textMs;
+
+        btn.appendChild(enSpan);
+        btn.appendChild(msSpan);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    // Correct Answer Handler
+    let transitionTimeout = null;
+    function handleCorrect() {
+      playSfx('correct');
+      triggerConfetti();
+
+      // Update values
+      currentScore += 10;
+      currentStars += 1;
+      updateTopBar();
+
+      // Populate Explanation popup
+      const q = questions[currentQuestionIndex];
+      document.getElementById('correct-expl-en').innerText = q.explanationEn;
+      document.getElementById('correct-expl-ms').innerText = q.explanationMs;
+
+      // Show CORRECT popup
+      document.getElementById('screen-correct').classList.remove('hidden');
+
+      // Auto transition setup - 2.2 seconds
+      transitionTimeout = setTimeout(() => {
+        forceNextQuestion();
+      }, 2200);
+    }
+
+    // Force proceed to next question manually or via countdown
+    function forceNextQuestion() {
+      if (transitionTimeout) clearTimeout(transitionTimeout);
+      document.getElementById('screen-correct').classList.add('hidden');
+      
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        loadQuestion();
+      } else {
+        endGame();
+      }
+    }
+
+    // Wrong Answer Handler
+    function handleWrong() {
+      playSfx('wrong');
+      const q = questions[currentQuestionIndex];
+      
+      document.getElementById('wrong-hint-en').innerText = q.hintEn;
+      document.getElementById('wrong-hint-ms').innerText = q.hintMs;
+
+      document.getElementById('screen-wrong').classList.remove('hidden');
+    }
+
+    // Close Wrong Modal popup
+    function closeWrongPopup() {
+      document.getElementById('screen-wrong').classList.add('hidden');
+    }
+
+    // Game completed setup
+    function endGame() {
+      playSfx('victory');
+      showScreen('screen-end');
+      document.getElementById('end-stars').innerText = currentStars;
+      document.getElementById('end-score').innerText = currentScore;
+    }
+
+    // Save user score locally
+    function saveScore() {
+      const nameInput = document.getElementById('leaderboard-name');
+      const name = nameInput.value.trim() || "Anonymous Player";
+      
+      let records = [];
+      const stored = localStorage.getItem(LEADERBOARD_KEY);
+      if (stored) {
+        try { records = JSON.parse(stored); } catch (e) {}
+      }
+
+      records.push({
+        name: name,
+        score: currentScore,
+        stars: currentStars,
+        book: currentBook,
+        date: new Date().toLocaleDateString()
+      });
+
+      // Sort by score
+      records.sort((a, b) => b.score - a.score);
+      // Limit to 10
+      records = records.slice(0, 10);
+
+      localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(records));
+      nameInput.value = "";
+      
+      showLeaderboard();
+    }
+
+    // View dynamic leaderboard
+    function showLeaderboard() {
+      showScreen('screen-leaderboard');
+      const tableBody = document.getElementById('leaderboard-rows');
+      tableBody.innerHTML = '';
+
+      let records = [];
+      const stored = localStorage.getItem(LEADERBOARD_KEY);
+      if (stored) {
+        try { records = JSON.parse(stored); } catch (e) {}
+      }
+
+      if (records.length === 0) {
+        const tr = document.createElement('tr');
+        tr.className = "border-b border-indigo-100";
+        tr.innerHTML = `<td colspan="3" class="p-4 text-center text-slate-400 italic">Tiada rekod lagi. Jom jadi yang pertama bermain! / No records yet. Be the first to play!</td>`;
+        tableBody.appendChild(tr);
+        return;
+      }
+
+      records.forEach((record, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = `border-b border-indigo-100 hover:bg-indigo-50/50 ${idx === 0 ? "bg-amber-50" : ""}`;
+        
+        // Dynamic medal markers
+        let rankBadge = `${idx + 1}`;
+        if (idx === 0) rankBadge = "👑 1";
+        else if (idx === 1) rankBadge = "🥈 2";
+        else if (idx === 2) rankBadge = "🥉 3";
+
+        tr.innerHTML = `
+          <td class="p-3 text-center font-header text-indigo-600">${rankBadge}</td>
+          <td class="p-3">
+            <div class="font-bold text-slate-800">${record.name}</div>
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Book Set ${record.book} | ${record.date}</div>
+          </td>
+          <td class="p-3 text-right font-header text-amber-500">⭐ ${record.stars} (${record.score} pts)</td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    // Helper functions
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    // Particle/Confetti Engine
+    let confettiActive = false;
+    let confettiParticles = [];
+    const colors = ['#f43f5e', '#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b'];
+
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      confettiParticles = [];
+      for (let i = 0; i < 70; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 4 + 3,
+          speedX: Math.random() * 2 - 1,
+          rot: Math.random() * 360,
+          rotSpeed: Math.random() * 5 - 2.5
+        });
+      }
+
+      if (!confettiActive) {
+        confettiActive = true;
+        animateConfetti(ctx, canvas);
+      }
+    }
+
+    function animateConfetti(ctx, canvas) {
+      if (confettiParticles.length === 0) {
+        confettiActive = false;
+        canvas.classList.add('hidden');
+        return;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      confettiParticles.forEach((p, idx) => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rot += p.rotSpeed;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+
+        // Clear out-of-screen particles
+        if (p.y > canvas.height) {
+          confettiParticles.splice(idx, 1);
+        }
+      });
+
+      requestAnimationFrame(() => animateConfetti(ctx, canvas));
+    }
+
+    // Screen resize adaptation
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    // Auto load ambient music once on page interaction
+    window.addEventListener('click', () => {
+      if (!audioCtx) {
+        getAudioContext();
+        if (bgmEnabled) startBgm();
+      }
+    }, { once: true });
+
+  </script>
+</body>
+</html>
